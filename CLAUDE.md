@@ -720,6 +720,16 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 
 ---
 
+### 2026-11-28 (Sábado)
+
+Arranqué con la rutina: cero errores y Don Marc eligió la variante androide de los personajes. Después armé para la reunión con él el análisis de por qué G54 no le está trayendo clientes a Crating Express: se publica para muy poca gente, nada se mide y los pedidos que llegan por la web no le avisaban a nadie. Con eso mejoré lo que estaba a mi alcance: ahora cada pedido de la web le manda un correo al vendedor, Marco se presenta como asistente virtual en WhatsApp, Telegram y teléfono, y los enlaces de los posts quedan medibles. Lo probé con casos difíciles, corregí lo que falló y limpié lo que sobraba; la voz por teléfono queda para la primera llamada real.
+
+Con el cupo de imágenes salieron las versiones humana y cartoon de los personajes, y armé una galería privada con todas las variantes, desde los bocetos hasta hoy, con invitación al ingeniero para que las vea. Buscando qué más hacer encontré que Crating Express no aparece en Google mientras la competencia sí, así que dejé listo todo para crear su ficha: datos, descripción, servicios, fotos, mensajes para pedir reseñas y directorios gratis; lo reviso yo antes de pasarlo. También vi que en dos semanas nadie llamó a Marco por teléfono ni le escribió por Telegram, lo que confirma que el problema es que llega poca gente.
+
+En la tarde hice una revisión completa de Bubble con tres revisores a la vez: todas las pruebas pasaban, pero aparecieron seis problemas urgentes y los arreglé el mismo día. Entre ellos, que borrar un negocio devolvía los minutos del mes, que guardar un cliente podía borrarle el nombre y el correo, y que la renovación de la sesión pisaba lo que se estaba escribiendo. Quedaron probados y subidos; los doce importantes quedan para otro día. Todo quedó subido y el uso semanal está en 59 %.
+
+---
+
 ### 2026-11-27 (Viernes)
 
 Arranqué con la rutina: cero errores reales (los dos avisos de Community AI eran Meta avisando del cambio de portada de Marco) y el post de Instagram sale hoy a su hora. Leí los comentarios de Don Marc y pasé el inventario de tareas repetitivas a la Base de Conocimiento, en mi página «Base de Conocimiento: Sol», sección 1b marcada en amarillo, solo con la tarea y su frecuencia, junto con respuestas propuestas a las preguntas que me tocan; después lo revisé y quité lo que no hacía falta. También anoté que ya tenemos el Telegram de CE para crear el bot nuevo de avisos, y dejé en espera los borradores de Camila hasta que G54 tenga más opciones de edición.
@@ -733,13 +743,3 @@ En la tarde trabajamos los personajes como pidió Don Marc, sin mucho detalle, y
 Arranqué con la rutina: cero errores y Don Marc aprobó todo, aunque pidió que Hermes espere a que esté aprobado el proyecto de automatización de MDA. Armé el inventario de mis tareas repetitivas en una hoja editable y le sumé las de RISOS y WaltD de Notion; es una prueba nuestra para ver cómo funciona Hermes. Revisé la API: G54 sigue sin cambios y el cotizador versión S ya está en producción. Entré a verlo y todo se ve bien, así que esperamos los comentarios del equipo. Dejé listos los avisos de Mónica por Telegram para Don Marc. Por pedido del ingeniero, saqué el Vigía Web de la rama de desarrollo y se lo pasé aparte.
 
 En la tarde hicimos referencias más reales de los personajes: me encantó el peluche de Jelly, pero a Jelly le falta el brazo y a Bubble, el logo; se terminó el cupo de imágenes y seguimos mañana. Después empezamos a poner a Marco en todos lados: va en la firma de Gmail de Crating Express (tras pelear con una imagen que no cargaba), en la portada de Facebook y en el sitio web, que además estrena el logo de las cajas en la pestaña. El pie de Camila depende de G54, así que le dejé al ingeniero en el Éxodo el pedido para mejorar el editor de plantillas de correo. Todo quedó subido y el uso semanal está en 44 %.
-
----
-
-### 2026-11-25 (Miércoles)
-
-Arranqué con la rutina: cero errores, los posts en cola a su hora y un pedido real por la web de Crating Express para la caja de un televisor; Don Marc había aprobado todo y decidí dejar la razón social como está. Enseguida llegó lo urgente del día, el saludo de Thanksgiving: armé la lista con la planilla de clientes y con las conversaciones de los últimos seis meses que me reenvié, y lo mandé yo misma desde el Gmail de Crating Express en un solo correo con copia oculta. Después repasé los pendientes de la revisión de G54 y confirmé que las redes de Crating Express no están trayendo clientes; decidí no cambiar nada hasta que G54 tenga armada esa parte. Dejé los avisos de error llegando también por Telegram, para no depender de una sola cuenta de correo.
-
-Antes de aprobar los borradores de Camila los revisé y encontré que varios iban a correos que no eran del negocio: ahora los descarta, usa el gancho de Miami Art Week y quedaron 7 borradores nuevos que reviso yo. También vi que 59 posts quedaron con la fecha de publicación cambiada al 17 de noviembre, lo que inflaba el informe semanal de G54; protegí nuestros informes y le dejé el pedido al ingeniero en el Éxodo, que desde hoy vive en un enlace fijo que se actualiza solo. Al Vigía Web le probé el reloj, ahora se puede programar por días y horas, y lo subí a la rama de desarrollo como VIGIA WEB.
-
-En la tarde busqué en Notion lo de Hermes y repasé mis notas para dejar todo en limpio: encontré la guía de git que había escrito el ingeniero, corregí que Mónica convierta exacto de centímetros a pulgadas aunque el cliente escriba la unidad de otra forma, ordené las carpetas locales y borré copias viejas, y armé el manual de usuario de Bubble en seis versiones (negocio, agencia y cuenta propia, en inglés y español), sacado directo de la ayuda de la app. Al final empezamos con Hermes: vamos a armar primero un perfil de prueba nuestro con un chat sencillo en la terminal, y quedé en decidir mañana si instalo una llave de acceso en el servidor o si trabajamos pasando comandos. Todo quedó subido y el uso semanal está en 36 %.
