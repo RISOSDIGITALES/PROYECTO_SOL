@@ -39,7 +39,7 @@ los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` 
 | Agente | ID | Activo | Última edición | Archivo |
 |---|---|---|---|---|
 | ?? CE Gmail Monitor - Detectar Respuestas de Leads | `cJZV7jcwlbFoW5qJ` | no | 2026-07-23 | [ce-gmail-monitor-detectar-respuestas-de-leads.json](marco-crating-express/ce-gmail-monitor-detectar-respuestas-de-leads.json) |
-| CE Cotizaciones - CF7 → Airtable + Leads | `FU8QG1BVmT4r5Kjw` | sí | 2026-11-28 | [ce-cotizaciones-cf7-airtable-leads.json](marco-crating-express/ce-cotizaciones-cf7-airtable-leads.json) |
+| CE Cotizaciones — Formulario web → CRM G54 + aviso al vendedor | `FU8QG1BVmT4r5Kjw` | sí | 2026-11-28 | [ce-cotizaciones-formulario-web-crm-g54-aviso-al-vendedor.json](marco-crating-express/ce-cotizaciones-formulario-web-crm-g54-aviso-al-vendedor.json) |
 | CE Telegram Engine — Marco | `HaSG63Q9C2tGOLH3` | sí | 2026-11-18 | [ce-telegram-engine-marco.json](marco-crating-express/ce-telegram-engine-marco.json) |
 | CE WhatsApp Engine — Marco | `zAhV8gEsXD8dCrXq` | sí | 2026-11-18 | [ce-whatsapp-engine-marco.json](marco-crating-express/ce-whatsapp-engine-marco.json) |
 | Marco CE — 01 Clasificador | `1PXcg3dOQBt8hrrT` | sí | 2026-11-28 | [marco-ce-01-clasificador.json](marco-crating-express/marco-ce-01-clasificador.json) |
