@@ -722,6 +722,14 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 
 ---
 
+### 2026-11-30 (Lunes)
+
+Arranqué con la rutina: cero errores, ningún pedido real por la web (las ejecuciones eran nuestras pruebas del sábado) y la cola de Crating Express vacía, sin ideas aprobadas para la última semana de la rotación de horarios. Leí los comentarios de Don Marc y los pasé a pendientes: armar los parámetros de validación de Crating Express como caso de estudio de G54, esperar el acceso a Google Analytics por el Workspace que arma el ingeniero, dejar el inventario en la Base de Conocimiento y pensar con calma qué personajes necesita G54.
+
+Después leí la tarea nueva de Validación de G54 y su página sobre qué es validar: me quedó claro que la métrica principal son las ventas, comparando 90 días antes, durante y después, y que las metas se escriben antes de medir. La página de los 4 niveles de autonomía no la pude abrir porque está en otro espacio de Notion. Mi conclusión es que en lo técnico vamos bien, pero en resultados todavía no: casi nadie ve los posts, no llegan pedidos, no tenemos ventas de antes ni metas con cifra para comparar, y Orison, el segundo caso, sigue en pausa. Por eso el siguiente paso es armar el contexto de lo que hace G54 en su primera fase para que Don Marc lo revise antes de seguir. Todo quedó subido y el uso semanal está en 2 %.
+
+---
+
 ### 2026-11-28 (Sábado)
 
 Arranqué con la rutina: cero errores y Don Marc eligió la variante androide de los personajes. Después armé para la reunión con él el análisis de por qué G54 no le está trayendo clientes a Crating Express: se publica para muy poca gente, nada se mide y los pedidos que llegan por la web no le avisaban a nadie. Con eso mejoré lo que estaba a mi alcance: ahora cada pedido de la web le manda un correo al vendedor, Marco se presenta como asistente virtual en WhatsApp, Telegram y teléfono, y los enlaces de los posts quedan medibles. Lo probé con casos difíciles, corregí lo que falló y limpié lo que sobraba; la voz por teléfono queda para la primera llamada real.
@@ -737,11 +745,3 @@ En la tarde hice una revisión completa de Bubble con tres revisores a la vez: t
 Arranqué con la rutina: cero errores reales (los dos avisos de Community AI eran Meta avisando del cambio de portada de Marco) y el post de Instagram sale hoy a su hora. Leí los comentarios de Don Marc y pasé el inventario de tareas repetitivas a la Base de Conocimiento, en mi página «Base de Conocimiento: Sol», sección 1b marcada en amarillo, solo con la tarea y su frecuencia, junto con respuestas propuestas a las preguntas que me tocan; después lo revisé y quité lo que no hacía falta. También anoté que ya tenemos el Telegram de CE para crear el bot nuevo de avisos, y dejé en espera los borradores de Camila hasta que G54 tenga más opciones de edición.
 
 En la tarde trabajamos los personajes como pidió Don Marc, sin mucho detalle, y sumé una tercera variante: androide realista, con los colores, rasgos, logos y accesorios de cada uno. Primero lo intentamos con el modelo gratis de siempre, pero salieron con cara seria, G54 no funcionó y se acabó el cupo, así que lo hice en Gemini con indicaciones preparadas y salieron los tres juntos, sonriendo, con Bubbli en la gorra, sus logos y el peluche de Jelly. Lo dejo como primer boceto; abajo van las tres variantes (normal, tierna y androide) para elegir por estilo. Todo quedó subido y el uso semanal está en 48 %.
-
----
-
-### 2026-11-26 (Jueves, Thanksgiving)
-
-Arranqué con la rutina: cero errores y Don Marc aprobó todo, aunque pidió que Hermes espere a que esté aprobado el proyecto de automatización de MDA. Armé el inventario de mis tareas repetitivas en una hoja editable y le sumé las de RISOS y WaltD de Notion; es una prueba nuestra para ver cómo funciona Hermes. Revisé la API: G54 sigue sin cambios y el cotizador versión S ya está en producción. Entré a verlo y todo se ve bien, así que esperamos los comentarios del equipo. Dejé listos los avisos de Mónica por Telegram para Don Marc. Por pedido del ingeniero, saqué el Vigía Web de la rama de desarrollo y se lo pasé aparte.
-
-En la tarde hicimos referencias más reales de los personajes: me encantó el peluche de Jelly, pero a Jelly le falta el brazo y a Bubble, el logo; se terminó el cupo de imágenes y seguimos mañana. Después empezamos a poner a Marco en todos lados: va en la firma de Gmail de Crating Express (tras pelear con una imagen que no cargaba), en la portada de Facebook y en el sitio web, que además estrena el logo de las cajas en la pestaña. El pie de Camila depende de G54, así que le dejé al ingeniero en el Éxodo el pedido para mejorar el editor de plantillas de correo. Todo quedó subido y el uso semanal está en 44 %.
