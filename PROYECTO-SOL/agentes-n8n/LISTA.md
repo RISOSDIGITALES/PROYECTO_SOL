@@ -1,4 +1,4 @@
-# Agentes de n8n — copia del 2026-11-28
+# Agentes de n8n — copia del 2026-12-01
 
 Generado con `python PROYECTO-SOL/scripts/exportar-agentes.py`. Secretos tapados (`REDACTED_...`);
 los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` ni `staticData`.
@@ -40,11 +40,11 @@ los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` 
 |---|---|---|---|---|
 | ?? CE Gmail Monitor - Detectar Respuestas de Leads | `cJZV7jcwlbFoW5qJ` | no | 2026-07-23 | [ce-gmail-monitor-detectar-respuestas-de-leads.json](marco-crating-express/ce-gmail-monitor-detectar-respuestas-de-leads.json) |
 | CE Cotizaciones — Formulario web → CRM G54 + aviso al vendedor | `FU8QG1BVmT4r5Kjw` | sí | 2026-11-28 | [ce-cotizaciones-formulario-web-crm-g54-aviso-al-vendedor.json](marco-crating-express/ce-cotizaciones-formulario-web-crm-g54-aviso-al-vendedor.json) |
-| CE Telegram Engine — Marco | `HaSG63Q9C2tGOLH3` | sí | 2026-11-18 | [ce-telegram-engine-marco.json](marco-crating-express/ce-telegram-engine-marco.json) |
-| CE WhatsApp Engine — Marco | `zAhV8gEsXD8dCrXq` | sí | 2026-11-18 | [ce-whatsapp-engine-marco.json](marco-crating-express/ce-whatsapp-engine-marco.json) |
+| CE Telegram Engine — Marco | `HaSG63Q9C2tGOLH3` | sí | 2026-12-01 | [ce-telegram-engine-marco.json](marco-crating-express/ce-telegram-engine-marco.json) |
+| CE WhatsApp Engine — Marco | `zAhV8gEsXD8dCrXq` | sí | 2026-12-01 | [ce-whatsapp-engine-marco.json](marco-crating-express/ce-whatsapp-engine-marco.json) |
 | Marco CE — 01 Clasificador | `1PXcg3dOQBt8hrrT` | sí | 2026-11-28 | [marco-ce-01-clasificador.json](marco-crating-express/marco-ce-01-clasificador.json) |
 | Marco CE — 02 Contexto y Lead | `s1Z7jKoFzy5x7XvC` | sí | 2026-11-17 | [marco-ce-02-contexto-y-lead.json](marco-crating-express/marco-ce-02-contexto-y-lead.json) |
-| Marco CE — 03 Generador IA | `J8qbKOF7t4GnhRDT` | sí | 2026-11-28 | [marco-ce-03-generador-ia.json](marco-crating-express/marco-ce-03-generador-ia.json) |
+| Marco CE — 03 Generador IA | `J8qbKOF7t4GnhRDT` | sí | 2026-12-01 | [marco-ce-03-generador-ia.json](marco-crating-express/marco-ce-03-generador-ia.json) |
 | Marco CE — 05 Guardar Lead | `PqbfMghL0E7xKflC` | sí | 2026-11-17 | [marco-ce-05-guardar-lead.json](marco-crating-express/marco-ce-05-guardar-lead.json) |
 | Marco CE — 06 Procesador de Medios | `5GU89AeWsBZ86FWa` | sí | 2026-11-17 | [marco-ce-06-procesador-de-medios.json](marco-crating-express/marco-ce-06-procesador-de-medios.json) |
 | 📞 CE Voice Agent — Marco (Fusionado) | `FYKfTJBfgwsMpJV7` | sí | 2026-11-17 | [ce-voice-agent-marco-fusionado.json](marco-crating-express/ce-voice-agent-marco-fusionado.json) |
