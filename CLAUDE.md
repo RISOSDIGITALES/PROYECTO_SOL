@@ -731,6 +731,16 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 
 ---
 
+### 2026-12-01 (Martes)
+
+Arranqué con la rutina: cero errores, los cuatro posts de la última semana de la rotación en cola y apagué la tarea que programaba cada lunes, porque la rotación ya terminó. Después trabajé a Mónica para que escriba como Lea Sandoval: analicé sus correos reales y ahora cada borrador lleva su saludo, su cierre y su firma, los bloques fijos de las cotizaciones (incluye, no incluye, procesamiento de órdenes) y los términos y condiciones. Al ver el ejemplo pedí que el cliente nunca vea el costo de material ni las medidas infladas por el margen de la madera, solo sus propias medidas y los precios, y que no prometa nada fuera de las condiciones de Lea (como el certificado gratis); lo probé con correos reales en la casilla de prueba y lo subí para el ingeniero.
+
+Con lo que pidió Don Marc armé el documento de parámetros de validación de Crating Express como caso de estudio de G54: ventas como métrica principal, 90 días antes, durante y después, metas mínimas y qué venta cuenta para G54. Para poder medir de dónde vienen las ventas, Marco y Mónica ahora preguntan «¿cómo nos conociste?» y lo anotan para el CRM; en la prueba encontré y corregí un error mío que habría mostrado el precio en $0 en el aviso al vendedor.
+
+En la tarde retomé Hermes y dejé listos los comandos para revisar el servidor, pero me avisaron que Mónica, en un caso real, había vuelto a cotizar cuando el cliente solo quería verificar el servicio. Como ya lo habían corregido a mano, revisé sin el correo: Mónica leía también el correo anterior citado y solo reconocía las conversaciones que ella empezó. Lo arreglé para que lea solo lo nuevo y reconozca los hilos de Crating Express, lo probé y lo subí; falta que el ingeniero lo importe. Todo quedó subido y el uso semanal está en 9 %.
+
+---
+
 ### 2026-11-30 (Lunes)
 
 Arranqué con la rutina: cero errores, ningún pedido real por la web (las ejecuciones eran nuestras pruebas del sábado) y la cola de Crating Express vacía, sin ideas aprobadas para la última semana de la rotación de horarios. Leí los comentarios de Don Marc y los pasé a pendientes: armar los parámetros de validación de Crating Express como caso de estudio de G54, esperar el acceso a Google Analytics por el Workspace que arma el ingeniero, dejar el inventario en la Base de Conocimiento y pensar con calma qué personajes necesita G54.
@@ -746,11 +756,3 @@ Arranqué con la rutina: cero errores y Don Marc eligió la variante androide de
 Con el cupo de imágenes salieron las versiones humana y cartoon de los personajes, y armé una galería privada con todas las variantes, desde los bocetos hasta hoy, con invitación al ingeniero para que las vea. Buscando qué más hacer encontré que Crating Express no aparece en Google mientras la competencia sí, así que dejé listo todo para crear su ficha: datos, descripción, servicios, fotos, mensajes para pedir reseñas y directorios gratis; lo reviso yo antes de pasarlo. También vi que en dos semanas nadie llamó a Marco por teléfono ni le escribió por Telegram, lo que confirma que el problema es que llega poca gente.
 
 En la tarde hice una revisión completa de Bubble con tres revisores a la vez: todas las pruebas pasaban, pero aparecieron seis problemas urgentes y los arreglé el mismo día. Entre ellos, que borrar un negocio devolvía los minutos del mes, que guardar un cliente podía borrarle el nombre y el correo, y que la renovación de la sesión pisaba lo que se estaba escribiendo. Quedaron probados y subidos; los doce importantes quedan para otro día. Todo quedó subido y el uso semanal está en 59 %.
-
----
-
-### 2026-11-27 (Viernes)
-
-Arranqué con la rutina: cero errores reales (los dos avisos de Community AI eran Meta avisando del cambio de portada de Marco) y el post de Instagram sale hoy a su hora. Leí los comentarios de Don Marc y pasé el inventario de tareas repetitivas a la Base de Conocimiento, en mi página «Base de Conocimiento: Sol», sección 1b marcada en amarillo, solo con la tarea y su frecuencia, junto con respuestas propuestas a las preguntas que me tocan; después lo revisé y quité lo que no hacía falta. También anoté que ya tenemos el Telegram de CE para crear el bot nuevo de avisos, y dejé en espera los borradores de Camila hasta que G54 tenga más opciones de edición.
-
-En la tarde trabajamos los personajes como pidió Don Marc, sin mucho detalle, y sumé una tercera variante: androide realista, con los colores, rasgos, logos y accesorios de cada uno. Primero lo intentamos con el modelo gratis de siempre, pero salieron con cara seria, G54 no funcionó y se acabó el cupo, así que lo hice en Gemini con indicaciones preparadas y salieron los tres juntos, sonriendo, con Bubbli en la gorra, sus logos y el peluche de Jelly. Lo dejo como primer boceto; abajo van las tres variantes (normal, tierna y androide) para elegir por estilo. Todo quedó subido y el uso semanal está en 48 %.
