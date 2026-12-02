@@ -718,6 +718,8 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 
 743. **Mónica: resaltados de color de Lea** (2026-12-02), pedido de Don Marc («si saliera en colores sería bárbaro»). La usuaria aclaró que se refería a los «subrayados» que ya tienen los correos de Lea; revisada su cotización real «(EN) Cotizaciones-Crates» (correo de CE del 25-nov): son fondos de color, no subrayados, y el ítem 738 había copiado texto y negritas pero no los colores. Parche `parche_resaltados.py` (en `agente-correo-monica-SOL`): azul en INCLUYE, rojo en NO INCLUYE y Procesamiento de Órdenes, verde en Atención, amarillo en cada servicio extra y en «Si necesitas algún tipo de Crate…»; en los términos, verde, amarillo (7 % Sales Tax) y azul con letra blanca. El texto no cambia. La versión en español usa el mismo esquema (la de CE llegó citada y sin colores). Aplicado en `BPmfavlb7SaUPDpM` (apagado, respaldo en el scratchpad; 7 nodos) y en `DESARROLLO_SOL` (`59787c0`); código de los nodos validado. **Prueba real** (2-dic, autorizada, ~6 llamadas de OpenAI de CE): la primera la tomó como hilo de la prueba de ayer (mismo asunto) y no cotizó; la segunda (ejecución con borrador `r-8032788425867096253` en risosadmi, cotización de $172) salió con los 15 resaltados y Gmail los guardó. Quedó sin leer en risosadmi un correo «PRUEBA SOL pedido crate para máquina de coser» (receptor apagado). **Falta:** que el ingeniero reimporte; el resaltado de la frase de la IA («quote for wood boxing services») no se agregó porque ese texto lo escribe la IA.
 
+744. **Notas a la propuesta de avatares, galería del ingeniero y versión robot limpia** (2026-12-02). Notas para la reunión con Don Marc sobre la propuesta de 7 agentes humanos de G54: https://claude.ai/artifact/NWP86zLcxkN4Bk2EiDhUXA (firma visual propia, misma cara en todas las piezas, frases «más que bots», regla de agentes del cliente; Don Marc ahora prefiere humanos). Galería: el ingeniero no podía entrar; invitada también su cuenta `wgarcia6508`. Versión robot limpia de los tres: FLUX Kontext salió mal y se agotó el cupo diario; la usuaria la hizo en ChatGPT con una lámina de referencias (`robots-2dic/` en Bubble-54 y `9-robots-2dic/` en la galería, grupo y Bubble sola). Cierre: 0 errores, API sin cambios, `rrss_reel` sigue fuera del catálogo.
+
 ## Error conocido
 
 `API Error: 400 messages: text content blocks must be non-empty` — ocurre en la interfaz web de Claude Code (no en n8n) cuando el historial de conversación tiene bloques de texto vacíos tras llamadas a herramientas. Es un bug de la plataforma. Si ocurre: iniciar nueva sesión; este archivo CLAUDE.md proporciona todo el contexto necesario automáticamente.
@@ -731,6 +733,16 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 ## Reportes Diarios
 
 > Solo los últimos 3 reportes (regla cambiada el 2026-10-30, antes 7 días, para gastar menos uso: CLAUDE.md se carga entero en cada sesión). Al agregar uno, mover el más viejo a `PROYECTO-SOL/historial/reportes/AAAA-MM-DD.md`.
+
+---
+
+### 2026-12-02 (Miércoles)
+
+Arranqué con la rutina: cero errores y Don Marc pidió que los correos de Mónica salieran en colores. Revisé la cotización real de Lea y vi que sus «subrayados» son fondos de color en INCLUYE, NO INCLUYE, Atención y los servicios extra, y que yo solo había copiado el texto y las negritas; los calqué tal cual, lo probé con un correo real en la casilla de prueba y lo subí. Más tarde supe que el ingeniero ya lo cargó, así que ahora lo prueba Don Marc.
+
+Después preparé la reunión con Don Marc sobre los papeles de Marco, Mónica, Lea y el Carpinterito, que es la cara de Marco desde los primeros bocetos. Revisé mi propuesta de los siete agentes de G54 y dejé un documento de notas para la reunión: una firma visual propia para no parecer de stock, cómo mantener la misma cara en todas las piezas, frases que digan «más que bots» sin que se lean como negar la IA y una regla para los agentes de cada cliente. De paso supe que Don Marc ahora prefiere personajes humanos. También destrabé la galería de personajes, a la que el ingeniero no podía entrar, invitando su otra cuenta.
+
+En la tarde quise sacar una versión limpia de los tres robots con fondo blanco: el primer intento con la herramienta de siempre salió muy mal y se acabó el cupo diario, así que la hice yo en ChatGPT con una lámina que juntaba las referencias, corregí el JELLY54 de la manga y la subí con una versión de Bubble sola. Cerré con una revisión general: cero errores, nadie escribió de verdad hoy, la API sin novedades y la clave de los Reels sigue sin estar en G54. Todo quedó subido y el uso semanal está en 15 %.
 
 ---
 
@@ -749,13 +761,3 @@ En la tarde retomé Hermes y dejé listos los comandos para revisar el servidor,
 Arranqué con la rutina: cero errores, ningún pedido real por la web (las ejecuciones eran nuestras pruebas del sábado) y la cola de Crating Express vacía, sin ideas aprobadas para la última semana de la rotación de horarios. Leí los comentarios de Don Marc y los pasé a pendientes: armar los parámetros de validación de Crating Express como caso de estudio de G54, esperar el acceso a Google Analytics por el Workspace que arma el ingeniero, dejar el inventario en la Base de Conocimiento y pensar con calma qué personajes necesita G54.
 
 Después leí la tarea nueva de Validación de G54 y su página sobre qué es validar: me quedó claro que la métrica principal son las ventas, comparando 90 días antes, durante y después, y que las metas se escriben antes de medir. La página de los 4 niveles de autonomía no la pude abrir porque está en otro espacio de Notion. Mi conclusión es que en lo técnico vamos bien, pero en resultados todavía no: casi nadie ve los posts, no llegan pedidos, no tenemos ventas de antes ni metas con cifra para comparar, y Orison, el segundo caso, sigue en pausa. Por eso el siguiente paso es armar el contexto de lo que hace G54 en su primera fase para que Don Marc lo revise antes de seguir. Todo quedó subido y el uso semanal está en 2 %.
-
----
-
-### 2026-11-28 (Sábado)
-
-Arranqué con la rutina: cero errores y Don Marc eligió la variante androide de los personajes. Después armé para la reunión con él el análisis de por qué G54 no le está trayendo clientes a Crating Express: se publica para muy poca gente, nada se mide y los pedidos que llegan por la web no le avisaban a nadie. Con eso mejoré lo que estaba a mi alcance: ahora cada pedido de la web le manda un correo al vendedor, Marco se presenta como asistente virtual en WhatsApp, Telegram y teléfono, y los enlaces de los posts quedan medibles. Lo probé con casos difíciles, corregí lo que falló y limpié lo que sobraba; la voz por teléfono queda para la primera llamada real.
-
-Con el cupo de imágenes salieron las versiones humana y cartoon de los personajes, y armé una galería privada con todas las variantes, desde los bocetos hasta hoy, con invitación al ingeniero para que las vea. Buscando qué más hacer encontré que Crating Express no aparece en Google mientras la competencia sí, así que dejé listo todo para crear su ficha: datos, descripción, servicios, fotos, mensajes para pedir reseñas y directorios gratis; lo reviso yo antes de pasarlo. También vi que en dos semanas nadie llamó a Marco por teléfono ni le escribió por Telegram, lo que confirma que el problema es que llega poca gente.
-
-En la tarde hice una revisión completa de Bubble con tres revisores a la vez: todas las pruebas pasaban, pero aparecieron seis problemas urgentes y los arreglé el mismo día. Entre ellos, que borrar un negocio devolvía los minutos del mes, que guardar un cliente podía borrarle el nombre y el correo, y que la renovación de la sesión pisaba lo que se estaba escribiendo. Quedaron probados y subidos; los doce importantes quedan para otro día. Todo quedó subido y el uso semanal está en 59 %.
