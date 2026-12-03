@@ -746,6 +746,16 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 
 ---
 
+### 2026-12-03 (Jueves)
+
+Arranqué con la rutina: cero errores y Don Marc dio el visto bueno al día anterior. Después revisé los videos que mandó sobre una biblioteca de piezas para Claude Code; de casi 1900 instalé solo dos: una que valida los flujos de n8n antes de subirlos y un ajuste para gastar menos uso, y queda repetirlo en la otra computadora. Para el caso de estudio de Crating Express elegí las 5 búsquedas fijas de Google y dejé listo el plan de la ficha de Google y las reseñas; ahí encontré que CE no aparece en ningún directorio y que usa dos teléfonos distintos, así que espera el sí de Don Marc.
+
+Luego probé a Marco por Telegram: entendió bien las notas de voz y leyó un PDF completo, pero en una consulta inventó un precio de $260 cuando el cotizador daba $159. Le puse una traba en el código para que ningún monto que no salga del cotizador le llegue al cliente, y la misma traba, pensada para cualquier empresa, en los agentes de comentarios y de chat de G54.
+
+En la tarde retomé Hermes. Como el perfil oficial espera que se apruebe el proyecto de automatización, armé una prueba en mi PC: un asistente para mí con humor y algo de sarcasmo, por ahora llamado Grillo, con el contexto de mi trabajo, Gemini gratis y acceso a archivos, terminal e internet. En las pruebas no mostró secretos, pero la primera vez intentó borrar una carpeta sin preguntar; reforcé la regla y ahora pide permiso. Costó abrirlo porque había quedado instalado dentro de la carpeta privada de la app de Claude, así que lo reinstalé desde mi PowerShell y ya lo tengo andando y en español. Todo quedó subido y el uso semanal está en 22 %.
+
+---
+
 ### 2026-12-02 (Miércoles)
 
 Arranqué con la rutina: cero errores y Don Marc pidió que los correos de Mónica salieran en colores. Revisé la cotización real de Lea y vi que sus «subrayados» son fondos de color en INCLUYE, NO INCLUYE, Atención y los servicios extra, y que yo solo había copiado el texto y las negritas; los calqué tal cual, lo probé con un correo real en la casilla de prueba y lo subí. Más tarde supe que el ingeniero ya lo cargó, así que ahora lo prueba Don Marc.
@@ -763,11 +773,3 @@ Arranqué con la rutina: cero errores, los cuatro posts de la última semana de 
 Con lo que pidió Don Marc armé el documento de parámetros de validación de Crating Express como caso de estudio de G54: ventas como métrica principal, 90 días antes, durante y después, metas mínimas y qué venta cuenta para G54. Para poder medir de dónde vienen las ventas, Marco y Mónica ahora preguntan «¿cómo nos conociste?» y lo anotan para el CRM; en la prueba encontré y corregí un error mío que habría mostrado el precio en $0 en el aviso al vendedor.
 
 En la tarde retomé Hermes y dejé listos los comandos para revisar el servidor, pero me avisaron que Mónica, en un caso real, había vuelto a cotizar cuando el cliente solo quería verificar el servicio. Como ya lo habían corregido a mano, revisé sin el correo: Mónica leía también el correo anterior citado y solo reconocía las conversaciones que ella empezó. Lo arreglé para que lea solo lo nuevo y reconozca los hilos de Crating Express, lo probé y lo subí; falta que el ingeniero lo importe. Todo quedó subido y el uso semanal está en 9 %.
-
----
-
-### 2026-11-30 (Lunes)
-
-Arranqué con la rutina: cero errores, ningún pedido real por la web (las ejecuciones eran nuestras pruebas del sábado) y la cola de Crating Express vacía, sin ideas aprobadas para la última semana de la rotación de horarios. Leí los comentarios de Don Marc y los pasé a pendientes: armar los parámetros de validación de Crating Express como caso de estudio de G54, esperar el acceso a Google Analytics por el Workspace que arma el ingeniero, dejar el inventario en la Base de Conocimiento y pensar con calma qué personajes necesita G54.
-
-Después leí la tarea nueva de Validación de G54 y su página sobre qué es validar: me quedó claro que la métrica principal son las ventas, comparando 90 días antes, durante y después, y que las metas se escriben antes de medir. La página de los 4 niveles de autonomía no la pude abrir porque está en otro espacio de Notion. Mi conclusión es que en lo técnico vamos bien, pero en resultados todavía no: casi nadie ve los posts, no llegan pedidos, no tenemos ventas de antes ni metas con cifra para comparar, y Orison, el segundo caso, sigue en pausa. Por eso el siguiente paso es armar el contexto de lo que hace G54 en su primera fase para que Don Marc lo revise antes de seguir. Todo quedó subido y el uso semanal está en 2 %.
