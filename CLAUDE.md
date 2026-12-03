@@ -466,6 +466,8 @@ Trigger Manual o Domingo 8am
 
 Para listar workflows: `GET /api/v1/workflows` con header `X-N8N-API-KEY: <token>`
 
+**n8n-mcp (instalado el 3-dic, ítem 746):** consulta la documentación de cada nodo y valida un flujo completo (`validate_workflow`) antes de subirlo. Va **sin clave de n8n**, así que solo trae 7 herramientas de consulta y no puede tocar nada en n8n; telemetría apagada. Validar antes de cada PUT grande. **En la otra computadora**, correr una vez: `npx -y n8n-mcp@2.101.4 telemetry disable` y `claude mcp add --scope user n8n-mcp -e MCP_MODE=stdio -e N8N_MCP_TELEMETRY_DISABLED=true -e LOG_LEVEL=error -- npx -y n8n-mcp@2.101.4`. Ahí también va el ahorro de uso (`claude-lean-slim`): en `~/.claude/settings.json`, bloque `env` con `CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false`, `CLAUDE_CODE_ENABLE_AWAY_SUMMARY=0`, `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1`, `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES=1`, `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0`.
+
 **Nota importante:** Usar siempre `X-N8N-API-KEY` como header (NO `Authorization: Bearer`). Si el PUT retorna 401 con GET funcionando, es porque el token anterior fue invalidado — generar uno nuevo en Settings → API.
 
 ## WhatsApp — Crating Express (Marco)
@@ -711,6 +713,8 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 744. **Notas a la propuesta de avatares, galería del ingeniero y versión robot limpia** (2026-12-02). Notas para la reunión con Don Marc sobre la propuesta de 7 agentes humanos de G54: https://claude.ai/artifact/NWP86zLcxkN4Bk2EiDhUXA (firma visual propia, misma cara en todas las piezas, frases «más que bots», regla de agentes del cliente; Don Marc ahora prefiere humanos). Galería: el ingeniero no podía entrar; invitada también su cuenta `wgarcia6508`. Versión robot limpia de los tres: FLUX Kontext salió mal y se agotó el cupo diario; la usuaria la hizo en ChatGPT con una lámina de referencias (`robots-2dic/` en Bubble-54 y `9-robots-2dic/` en la galería, grupo y Bubble sola). Cierre: 0 errores, API sin cambios, `rrss_reel` sigue fuera del catálogo.
 
 745. **Corte de día 3-dic — diagnóstico limpio; Don Marc da visto bueno al 2-dic** (2026-12-03): 42 flujos (37 activos), 0 errores desde el 2-dic 12:00 UTC. El post 226 (LI) salió el 2-dic a las 17:00 Miami; quedan 225 FB (hoy 19:00) y 227 IG (vie 08:00). Las ejecuciones de Mónica v15 (SOL) son nuestra prueba de los resaltados (2-dic 13:20 UTC); el resto, los disparadores de cada hora. Panel, docs y firma de Meta sin cambios. Don Marc (Notion, 2-dic; «MUY BIEN», «GRACIAS por el RESUMEN»): todo ok; sobre los papeles de Marco, Mónica, Lea y el Carpinterito, «vamos a pulir esto también», y las notas de avatares las revisan en la reunión; agradeció que la usuaria cubriera el counter por Silvia. Sin pedidos nuevos. Ítems 737-741 archivados.
+
+746. **Dos piezas de aitmpl.com instaladas (Claude Code Templates)** (2026-12-03), a partir de los videos que mandó Don Marc. Revisado el catálogo (~1900 piezas): se instalaron solo n8n-mcp (sin clave, solo consulta y validación, telemetría apagada; Marco valida bien con 3 avisos menores de `continueOnFail` viejo) y `claude-lean-slim` (5 opciones que apagan pedidos en segundo plano). Descartado: Notion y Gmail (ya hay conectores), su detector de secretos (riesgo alto; ya tenemos el nuestro), publicadores y avisos externos. `seo-aeo-geo` queda para el módulo 2 de G54, previa revisión de quién lo opera. **Falta:** repetir la instalación en la otra computadora (comandos en la sección de n8n).
 
 ## Error conocido
 
