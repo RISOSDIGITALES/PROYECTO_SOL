@@ -1,23 +1,33 @@
-# Perfil de prueba de MDA (3-dic): personalidad en SOUL.md, IA de Groq.
+# Perfil de prueba de MDA (3-dic): personalidad en SOUL.md, IA de Gemini (gratis) con Groq de respaldo.
 providers:
   groq:
     api: https://api.groq.com/openai/v1
     key_env: GROQ_API_KEY
 
 model:
-  default: openai/gpt-oss-120b
-  provider: custom:groq
+  default: gemini-4-hydrogen
+  provider: gemini
 
-# Tareas de fondo en el modelo chico (otro límite de Groq) para no gastar el del modelo principal.
+# Si Gemini se queda sin cuota o está saturado: otros modelos de Gemini (cada uno tiene su cupo).
+# Groq quedó fuera: con las herramientas prendidas no entra en su límite gratis de 8 000 tokens/min.
+fallback_providers:
+  - provider: gemini
+    model: gemini-flash-latest
+  - provider: gemini
+    model: gemini-3.5-flash
+  - provider: gemini
+    model: gemini-flash-lite-latest
+
+# Tareas de fondo en el modelo chico para no gastar la cuota del principal.
 auxiliary:
   title_generation:
     enabled: false
   background_review:
-    provider: custom:groq
-    model: openai/gpt-oss-20b
+    provider: gemini
+    model: gemini-flash-lite-latest
   compression:
-    provider: custom:groq
-    model: openai/gpt-oss-20b
+    provider: gemini
+    model: gemini-flash-lite-latest
 
 auth:
   # No usar la sesión de Claude Code ni otras ajenas (se cerrarían entre sí).
@@ -31,7 +41,14 @@ _config_version: 56
 platform_toolsets:
   cli:
     - clarify
+    - cronjob
+    - file
     - memory
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - web
 known_plugin_toolsets:
   cli:
     - a2a
