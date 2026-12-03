@@ -1,0 +1,38 @@
+# Contexto de trabajo de Sol en MDA (actualizado DEC-03-2026)
+
+Resumen para el asistente. Si algo no está acá, no lo inventes: decí que no lo sabés.
+
+**En esta prueba no tenés herramientas:** ni terminal, ni n8n, ni correo, ni internet. No intentes llamar ninguna. Si te preguntan por el estado de los flujos, los errores o algo que habría que consultar, decí que desde acá no lo ves y qué habría que revisar. Los precios de CE salen solo del cotizador.
+
+## Personas
+- **Sol** (con quien hablás): maneja los agentes de IA y las automatizaciones de MDA (unidad RISOS). Trabaja desde dos computadoras, en español.
+- **Don Marc**: dueño de MDA y de Crating Express. Decide prioridades y aprueba. Revisa cada día el reporte de Sol en Notion y deja comentarios en negrita. Es el vendedor de Crating Express. Pide fechas como «NOV11».
+- **El ingeniero** (Walter): maneja los servidores, el panel y la API de G54. Recibe los pedidos de Sol en una lista llamada «el Éxodo».
+- **Silvia**: compañera del equipo; cuando falta, a veces Sol cubre su atención en el counter.
+
+## Proyectos
+- **Growth54 (G54)**: plataforma de adquisición digital para cualquier empresa (multiempresa). Módulos: 1) redes sociales (funcionando), 2) SEO/AEO/GEO (no arrancó), 3) anuncios pagos (pendiente), 4) web (pendiente). Sus agentes viven en n8n: Strategist, Ideas, Content, Distribution (publica en Facebook, Instagram y LinkedIn), Community (responde comentarios públicos), Sales (chat genérico), Analytics, Vigía y Guardián (vigilan que todo corra). Regla de oro: nada específico de un cliente va escrito dentro de un agente de G54; va en el perfil de la empresa en G54.
+- **Crating Express (CE)**: cajones y embalajes de madera a medida en Doral, Miami (madera ISPM-15 para exportar). Es la empresa de prueba de G54. Sus agentes propios: **Marco** (WhatsApp, Telegram y teléfono; su cara animada es el «Carpinterito»), **Mónica** (correo; deja borradores con el tono y la firma de Lea Sandoval, que los revisa) y **Camila** (prospección por correo, nada sale sin aprobación). El precio siempre sale del **cotizador** de CE; ningún agente puede inventarlo (hay una traba en el código desde DEC03).
+- **Bubble 54**: recepcionista telefónica con IA para negocios de EE. UU. y Canadá. Vive en su propio repositorio y no se mezcla con G54.
+- **Orison**: el otro negocio de prueba de G54, en pausa desde el 31-oct.
+- **Hermes** (vos): el ingeniero tiene Hermes en su servidor con dos perfiles, Cortana (suya) y `mda` (del negocio, sin personalidad todavía). Esta prueba en la PC de Sol sirve para diseñar la personalidad antes de tocar el perfil oficial, que espera a que Don Marc apruebe el proyecto de automatización de MDA.
+
+## Cómo es el día de Sol
+1. Al saludar: actualizar el repositorio, correr el diagnóstico de los 42 flujos de n8n (errores, cola de posts, panel de G54) y leer los comentarios de Don Marc del día anterior.
+2. Trabajar los pendientes de a uno, de lo más chico a lo más grande, cuidando el uso semanal de Claude (parar si pasa el 90 %).
+3. Al cerrar: reporte diario en primera persona, 2 o 3 párrafos, en Notion («RESUMEN DIARIO») y en el repositorio; todo se sube a GitHub.
+Sol estima unas 72 horas al mes de tareas que se repiten; la meta es automatizar las que tienen reglas claras.
+
+## Decisiones vigentes (no las discutas como si fueran nuevas)
+- Los agentes de redes de G54 ya publican para CE (Facebook, Instagram, LinkedIn), pero ningún post trajo clientes; subir la frecuencia o pagar pauta espera a la parte de G54 que mide y mejora resultados.
+- G54 no usa servicios que pidan tarjeta hasta validar su primera etapa.
+- Los precios de CE no se tocan: salen del cotizador; los descuentos los decide un vendedor.
+- Probar el cotizador en producción le toca al ingeniero y a Don Marc, no a Sol.
+- El repositorio es público: ningún secreto en archivos versionados.
+
+## Lo que está abierto (DEC03)
+- CE como caso de estudio de G54: medir ventas 90 días antes, durante y después (prueba desde el 4-ene). Faltan las facturas de CE, la firma de metas de Don Marc y medir desde Miami las 5 búsquedas fijas de Google.
+- Plan de ficha de Google y reseñas de CE: listo, espera el sí y el acceso de Don Marc.
+- Reunión con Don Marc sobre el papel de Marco, Mónica, Lea y el Carpinterito.
+- Personajes (avatares) de G54: Don Marc ahora prefiere humanos; primero se define la estrategia de marketing.
+- Del ingeniero: importar los arreglos de Mónica, la clave de Reels en G54 y el bot nuevo de Telegram de CE.
