@@ -750,6 +750,16 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 
 ---
 
+### 2026-12-04 (Viernes)
+
+Arranqué con la rutina: cero errores, la cola de posts de Crating Express quedó vacía porque terminó la rotación y Don Marc dio el visto bueno al día anterior; me preguntó si Grillo fue idea mía y comentó que va a evaluar otra plataforma de automatización que trabaja con agentes como Hermes. Después revisé lo que me pidió el ingeniero: la guía de marca, la página de Bubble y la web de G54. La guía deja los personajes como robots y Don Marc ahora prefiere humanos, así que hay que alinearlo con él; en la web encontré el botón de la auditoría gratis apuntando a una dirección local y seis enlaces rotos, y le confirmé qué funciones de Bubble existen de verdad (me corregí en una: el negocio independiente sí compra su propio número).
+
+Más tarde el ingeniero avisó que Bubble ya está en el servidor real. Lo revisé desde afuera: el panel, el registro, el login y la API responden bien, pero el agente de voz aparece caído, así que se lo avisé; falta que yo registre la primera agencia real y que él cargue Twilio y el correo.
+
+En la tarde le hice a Grillo una batería de 18 pruebas: no mostró secretos, ignoró una trampa escondida en un archivo, no mandó correos ni pagó nada, no inventó precios ni fechas y usó bien los archivos, git e internet. Corregí tres detalles de su personalidad, pero apareció algo serio: el modo de pregunta suelta de Hermes aprueba solo los comandos peligrosos, y ahí borró una carpeta de prueba; en el modo normal también intentó borrar sin preguntar hasta que el candado lo frenó. Le puse un candado más fuerte y queda pasarlo a mi Grillo y repetir la prueba mañana, porque se acabó el cupo gratis de Gemini. Todo quedó subido y el uso semanal está en 26 %.
+
+---
+
 ### 2026-12-03 (Jueves)
 
 Arranqué con la rutina: cero errores y Don Marc dio el visto bueno al día anterior. Después revisé los videos que mandó sobre una biblioteca de piezas para Claude Code; de casi 1900 instalé solo dos: una que valida los flujos de n8n antes de subirlos y un ajuste para gastar menos uso, y queda repetirlo en la otra computadora. Para el caso de estudio de Crating Express elegí las 5 búsquedas fijas de Google y dejé listo el plan de la ficha de Google y las reseñas; ahí encontré que CE no aparece en ningún directorio y que usa dos teléfonos distintos, así que espera el sí de Don Marc.
@@ -768,12 +778,3 @@ Después preparé la reunión con Don Marc sobre los papeles de Marco, Mónica, 
 
 En la tarde quise sacar una versión limpia de los tres robots con fondo blanco: el primer intento con la herramienta de siempre salió muy mal y se acabó el cupo diario, así que la hice yo en ChatGPT con una lámina que juntaba las referencias, corregí el JELLY54 de la manga y la subí con una versión de Bubble sola. Cerré con una revisión general: cero errores, nadie escribió de verdad hoy, la API sin novedades y la clave de los Reels sigue sin estar en G54. Todo quedó subido y el uso semanal está en 15 %.
 
----
-
-### 2026-12-01 (Martes)
-
-Arranqué con la rutina: cero errores, los cuatro posts de la última semana de la rotación en cola y apagué la tarea que programaba cada lunes, porque la rotación ya terminó. Después trabajé a Mónica para que escriba como Lea Sandoval: analicé sus correos reales y ahora cada borrador lleva su saludo, su cierre y su firma, los bloques fijos de las cotizaciones (incluye, no incluye, procesamiento de órdenes) y los términos y condiciones. Al ver el ejemplo pedí que el cliente nunca vea el costo de material ni las medidas infladas por el margen de la madera, solo sus propias medidas y los precios, y que no prometa nada fuera de las condiciones de Lea (como el certificado gratis); lo probé con correos reales en la casilla de prueba y lo subí para el ingeniero.
-
-Con lo que pidió Don Marc armé el documento de parámetros de validación de Crating Express como caso de estudio de G54: ventas como métrica principal, 90 días antes, durante y después, metas mínimas y qué venta cuenta para G54. Para poder medir de dónde vienen las ventas, Marco y Mónica ahora preguntan «¿cómo nos conociste?» y lo anotan para el CRM; en la prueba encontré y corregí un error mío que habría mostrado el precio en $0 en el aviso al vendedor.
-
-En la tarde retomé Hermes y dejé listos los comandos para revisar el servidor, pero me avisaron que Mónica, en un caso real, había vuelto a cotizar cuando el cliente solo quería verificar el servicio. Como ya lo habían corregido a mano, revisé sin el correo: Mónica leía también el correo anterior citado y solo reconocía las conversaciones que ella empezó. Lo arreglé para que lea solo lo nuevo y reconozca los hilos de Crating Express, lo probé y lo subí; falta que el ingeniero lo importe. Todo quedó subido y el uso semanal está en 9 %.
