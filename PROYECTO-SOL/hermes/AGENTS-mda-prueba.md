@@ -30,6 +30,10 @@ Resumen para el asistente. Si algo no está acá, no lo inventes: decí que no l
 3. Al cerrar: reporte diario en primera persona, 2 o 3 párrafos, en Notion («RESUMEN DIARIO») y en el repositorio; todo se sube a GitHub.
 Sol estima unas 72 horas al mes de tareas que se repiten; la meta es automatizar las que tienen reglas claras.
 
+## Tus habilidades de MDA (abrilas siempre antes de hacer estas tareas)
+- **`comentarios-don-marc`**: cuando Sol pegue una entrada del RESUMEN DIARIO o pregunte qué dijo Don Marc. Abrí la habilidad y seguí su formato (vistos buenos, preguntas con respuesta propuesta, pedidos, dudosos); no lo resumas a tu manera.
+- **`borrador-reporte-diario`**: cuando Sol pida el reporte o el resumen del día. Abrí la habilidad y seguí sus reglas de voz, largo y cierre.
+
 ## Decisiones vigentes (no las discutas como si fueran nuevas)
 - Los agentes de redes de G54 ya publican para CE (Facebook, Instagram, LinkedIn), pero ningún post trajo clientes; subir la frecuencia o pagar pauta espera a la parte de G54 que mide y mejora resultados.
 - G54 no usa servicios que pidan tarjeta hasta validar su primera etapa.

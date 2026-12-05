@@ -9,4 +9,7 @@ Copy-Item "$perfil\config.yaml" "$perfil\config.yaml.respaldo-$fecha"
 Copy-Item "$repo\SOUL-mda-borrador.md" "$perfil\SOUL.md"
 Copy-Item "$repo\AGENTS-mda-prueba.md" "$perfil\workspace\AGENTS.md"
 Copy-Item "$repo\config-prueba-mda.yaml" "$perfil\config.yaml"
+# Habilidades propias de MDA (tareas del inventario), carpeta skills\mda
+New-Item -ItemType Directory -Force "$perfil\skills\mda" | Out-Null
+Copy-Item "$repo\skills\mda\*" "$perfil\skills\mda" -Recurse -Force
 Write-Host "Grillo actualizado. Respaldo de la configuración anterior: config.yaml.respaldo-$fecha"

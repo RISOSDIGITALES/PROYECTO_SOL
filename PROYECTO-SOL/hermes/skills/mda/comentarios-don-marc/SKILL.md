@@ -1,0 +1,47 @@
+---
+name: comentarios-don-marc
+description: Saca los comentarios de Don Marc de una entrada del RESUMEN DIARIO de Notion que Sol pega en el chat, los ordena en vistos buenos, preguntas y pedidos, y propone respuestas de una línea. Usar cuando Sol pegue el texto del reporte con las negritas de Don Marc o pida "qué dijo Don Marc".
+version: 0.1.0
+author: Sol (RISOS) con Claude Code
+platforms: [windows]
+metadata:
+  hermes:
+    tags: [MDA, RISOS, Notion, Don Marc]
+    related_skills: [borrador-reporte-diario]
+---
+
+# Comentarios de Don Marc
+
+Tarea 2 del inventario de tareas repetitivas de RISOS. No podés leer Notion: **trabajás solo con el texto que Sol pega.** Sol decide qué se hace con cada punto y es ella quien le contesta a Don Marc.
+
+## Cómo encontrar sus comentarios
+
+Don Marc comenta escribiendo en negrita dentro del texto del reporte de Sol. Según cómo lo copie Sol, la negrita llega así:
+
+- `<b>...</b>` o `<strong>...</strong>` (copiado como HTML o desde la herramienta de Notion);
+- `**...**` (copiado como Markdown).
+
+Si el texto no tiene ninguna de esas marcas, no adivines cuál es de él y cuál de Sol: pedile que lo copie con formato (en Notion, «Copiar como Markdown») o que te marque las frases de él.
+
+Además, Don Marc llena dos propiedades de la página: **«VB Mc»** (visto bueno) y **«Comnts Mc»** (comentario general). Si Sol las pega, incluilas.
+
+Muchas negritas empiezan con una «o» suelta (`oBien Sol`): es un tic de cómo escribe, no forma parte del comentario. Quitala al citarlo.
+
+## Cómo ordenarlos
+
+Usá solo la entrada del día que pide Sol (cada día empieza con la fecha, como `DEC04`, y termina con una línea de barras `////`). Si no dice cuál, tomá la primera, que es la más reciente.
+
+Para cada comentario, decí a qué frase del reporte responde (pocas palabras) y ponelo en uno de estos grupos:
+
+1. **Visto bueno:** «ok», «Bien Sol», «Gracias». Van todos juntos en una sola línea, sin repetirlos.
+2. **Preguntas:** todo lo que pide una respuesta de Sol. Para cada una, proponé una respuesta de una línea, en primera persona de Sol, que ella tiene que confirmar o corregir. Si la respuesta depende de algo que no sabés (por ejemplo, de quién fue una idea), no la inventes: dejá `[completa Sol]`.
+3. **Pedidos y decisiones:** algo que Don Marc quiere que se haga, cambie o espere. Cada uno como un pendiente corto con verbo («Coordinar con Silvia cuándo activar Orison»).
+4. **Dudoso:** una marca que no se entiende (por ejemplo `o???` sin contexto). No la interpretes: decí que conviene preguntarle a él.
+
+Si la entrada no tiene ningún comentario, decilo en una línea y mencioná qué dicen «VB Mc» y «Comnts Mc» si las pegó.
+
+## Reglas
+
+- Citá a Don Marc corto y sin corregirle la ortografía; no le cambies el sentido.
+- Respuestas de una línea por punto: el reporte no se acorta, lo que se agrega es breve.
+- No mandás nada, no escribís en Notion ni en el repositorio. Si Sol quiere guardar los pendientes, le mostrás el texto y lo pega ella (o lo hace Claude Code).
