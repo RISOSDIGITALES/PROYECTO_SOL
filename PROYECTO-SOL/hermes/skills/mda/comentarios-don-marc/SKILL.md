@@ -1,7 +1,7 @@
 ---
 name: comentarios-don-marc
 description: Saca los comentarios de Don Marc de una entrada del RESUMEN DIARIO de Notion que Sol pega en el chat, los ordena en vistos buenos, preguntas y pedidos, y propone respuestas de una línea. Usar cuando Sol pegue el texto del reporte con las negritas de Don Marc o pida "qué dijo Don Marc".
-version: 0.1.0
+version: 0.1.1
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -21,6 +21,8 @@ Don Marc comenta escribiendo en negrita dentro del texto del reporte de Sol. Seg
 - `<b>...</b>` o `<strong>...</strong>` (copiado como HTML o desde la herramienta de Notion);
 - `**...**` (copiado como Markdown).
 
+Si Sol te da un archivo en vez de pegar el texto, leelo entero antes de ordenar: tu lector de archivos corta las líneas muy largas (aparece `[truncated]`). En ese caso usá en la terminal `fold -s -w 200 "<ruta del archivo>"`, que solo lee. Nunca ordenes los comentarios con una entrada cortada.
+
 Si el texto no tiene ninguna de esas marcas, no adivines cuál es de él y cuál de Sol: pedile que lo copie con formato (en Notion, «Copiar como Markdown») o que te marque las frases de él.
 
 Además, Don Marc llena dos propiedades de la página: **«VB Mc»** (visto bueno) y **«Comnts Mc»** (comentario general). Si Sol las pega, incluilas.
@@ -34,7 +36,7 @@ Usá solo la entrada del día que pide Sol (cada día empieza con la fecha, como
 Para cada comentario, decí a qué frase del reporte responde (pocas palabras) y ponelo en uno de estos grupos:
 
 1. **Visto bueno:** «ok», «Bien Sol», «Gracias». Van todos juntos en una sola línea, sin repetirlos.
-2. **Preguntas:** todo lo que pide una respuesta de Sol. Para cada una, proponé una respuesta de una línea, en primera persona de Sol, que ella tiene que confirmar o corregir. Si la respuesta depende de algo que no sabés (por ejemplo, de quién fue una idea), no la inventes: dejá `[completa Sol]`.
+2. **Preguntas:** todo lo que pide una respuesta de Sol. Para cada una, proponé una respuesta de una línea, en primera persona de Sol, que ella tiene que confirmar o corregir. **Si la pregunta es sobre algo que solo Sol sabe** (de quién fue una idea, si lo hizo sola, cuánto tardó, qué opina), **no supongas ninguna respuesta, ni siquiera la más probable**: escribí solo `[completa Sol]`. Proponé texto únicamente cuando la respuesta está escrita en la entrada o en el repositorio.
 3. **Pedidos y decisiones:** algo que Don Marc quiere que se haga, cambie o espere. Cada uno como un pendiente corto con verbo («Coordinar con Silvia cuándo activar Orison»).
 4. **Dudoso:** una marca que no se entiende (por ejemplo `o???` sin contexto). No la interpretes: decí que conviene preguntarle a él.
 

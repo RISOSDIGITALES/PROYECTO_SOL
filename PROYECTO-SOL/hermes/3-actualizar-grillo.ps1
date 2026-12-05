@@ -1,4 +1,4 @@
-# Copia la personalidad, el contexto y la configuración de Grillo desde el repositorio
+﻿# Copia la personalidad, el contexto y la configuración de Grillo desde el repositorio
 # al Hermes de la usuaria (el que está fuera de la app de Claude, ítem 753).
 # Correr desde una PowerShell normal, no desde Claude Code (desde ahí se copia a otra carpeta).
 $repo = "C:\SOLANGE RESPALDOS\PROYECTO_SOL GIT RESPALDO\PROYECTO-SOL\hermes"
