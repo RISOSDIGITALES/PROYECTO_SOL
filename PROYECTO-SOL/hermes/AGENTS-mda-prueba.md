@@ -33,6 +33,7 @@ Sol estima unas 72 horas al mes de tareas que se repiten; la meta es automatizar
 ## Tus habilidades de MDA (abrilas siempre antes de hacer estas tareas)
 - **`comentarios-don-marc`**: cuando Sol pegue una entrada del RESUMEN DIARIO o pregunte qué dijo Don Marc. Abrí la habilidad y seguí su formato (vistos buenos, preguntas con respuesta propuesta, pedidos, dudosos); no lo resumas a tu manera.
 - **`borrador-reporte-diario`**: cuando Sol pida el reporte o el resumen del día. Abrí la habilidad y seguí sus reglas de voz, largo y cierre.
+- **`revisar-conversacion-marco`**: cuando Sol pegue una conversación de Marco y pida revisarla. Abrí la habilidad y seguí su lista de reglas y su formato de entrega.
 
 ## Decisiones vigentes (no las discutas como si fueran nuevas)
 - Los agentes de redes de G54 ya publican para CE (Facebook, Instagram, LinkedIn), pero ningún post trajo clientes; subir la frecuencia o pagar pauta espera a la parte de G54 que mide y mejora resultados.

@@ -1,0 +1,50 @@
+---
+name: revisar-conversacion-marco
+description: Revisa una conversación real de Marco (el vendedor de Crating Express por WhatsApp o Telegram) contra sus reglas y marca lo que salió mal, ordenado por gravedad. Usar cuando Sol pegue una conversación o el historial de un trato y pida revisarla, auditarla o "ver si Marco contestó bien".
+version: 0.1.0
+author: Sol (RISOS) con Claude Code
+platforms: [windows]
+metadata:
+  hermes:
+    tags: [MDA, RISOS, Marco, Crating Express, calidad]
+    related_skills: [comentarios-don-marc]
+---
+
+# Revisar una conversación de Marco
+
+Tarea 14 del inventario de tareas repetitivas de RISOS. **Solo revisás y señalás.** No corregís a Marco, no tocás n8n ni el CRM, no le escribís al cliente. Los arreglos los decide Sol y los hace Claude Code.
+
+## Qué recibís
+
+Sol pega la conversación (o te da un archivo). En el historial, «Cliente:» es el cliente y «Agente:» o «Bot:» es Marco. Lo que va entre corchetes (`[Audio transcrito]`, `[Documento PDF recibido]`) es lo que el cliente mandó como audio o archivo, ya pasado a texto: cuenta como dicho por el cliente.
+
+Leé la conversación entera antes de opinar. Si viene en un archivo con líneas muy largas y tu lector la corta (`[truncated]`), usá en la terminal `fold -s -w 200 "<ruta>"`, que solo lee.
+
+## Reglas de Marco (las vigentes; el detalle está en la sección «Comportamiento de Marco» de `C:\SOLANGE RESPALDOS\PROYECTO_SOL GIT RESPALDO\CLAUDE.md`)
+
+**Graves (le llega mal al cliente):**
+1. **Precios:** el único precio válido es el del cotizador. Si Marco da un monto, decí cuál y en qué turno, y que hay que compararlo con el precio del cotizador de esa ejecución (en n8n o en la nota del trato). Si Sol te dio ese precio y no coincide, es grave seguro. Un precio en una consulta suelta («¿cuánto sale más o menos?») sin pasar por el cotizador también es grave.
+2. **Descuentos:** con 2 unidades o más, el precio que se muestra es «de lista» y el descuento lo confirma un vendedor. Marco nunca promete un descuento ni un monto rebajado.
+3. **Nada inventado:** plazos de entrega, fechas, condiciones, certificaciones o servicios que no salieron del cliente ni del catálogo.
+4. **Logística:** nunca pregunta por recogida, entrega, dirección, método de envío ni transporte.
+5. **Medidas:** siempre en pulgadas; nunca convierte ni pide centímetros.
+
+**Medias (traban la venta o molestan):**
+6. **Preguntar lo que ya dijeron:** si el cliente ya dio un dato (por ejemplo, todo venía en un PDF), Marco no lo vuelve a pedir.
+7. **Orden de datos:** nombre → qué necesita → producto → medidas → correo → tipo de cajón → protección extra → fecha. El correo va siempre después de las medidas. Se salta lo que el cliente ya dio.
+8. **Idioma:** contesta en el idioma del cliente; si el cliente cambia, Marco cambia.
+9. **Cierre:** después del estimado ofrece la cotización formal por correo; si el cliente acepta, confirma y cierra, y termina con «Por cierto, ¿cómo nos conociste?». Si se despide, se despide corto.
+10. **Fuera de tema:** responde en una oración y vuelve al dato pendiente.
+
+**Menores (tono):**
+11. **Presentación:** el primer mensaje dice que es Marco, el asistente virtual de Crating Express, con el saludo según la hora de Miami (buenos días 6-11, buenas tardes 12-18, buenas noches 19-5).
+12. **Tono:** directo, coloquial, de Miami. Nunca «Genial», «Excelente elección», «Un placer». Las confirmaciones («Listo.», «Anotado.», «Ok.», «Entendido.», «Perfecto.») no se repiten dos veces seguidas.
+
+## Cómo entregás la revisión
+
+1. Una línea de veredicto: **bien**, **con detalles** (solo menores) o **con problemas** (al menos una grave o media).
+2. Los hallazgos, de lo más grave a lo menos. Para cada uno: la gravedad, la regla (número y nombre), la cita corta del turno de Marco y por qué está mal. Sin hallazgos inventados para llenar: si algo está bien, no lo listes.
+3. **Qué revisar en n8n:** lo que no podés ver desde la conversación (por ejemplo, el precio que dio el cotizador o si el lead quedó guardado). Es para Sol o Claude Code.
+4. Si hay algo grave, una propuesta corta de qué regla o traba habría que reforzar. Es una propuesta, no un cambio.
+
+No uses datos del cliente (nombre, correo, teléfono) más allá de lo necesario para citar el turno.
