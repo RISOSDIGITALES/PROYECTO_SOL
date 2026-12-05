@@ -761,6 +761,16 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 
 ---
 
+### 2026-12-05 (Sábado)
+
+Arranqué con la rutina: cero errores, la cola de posts sigue vacía y Don Marc no dejó comentarios nuevos. Después cerré lo pendiente de Grillo: repetí la prueba de borrado y ahora pide permiso antes de tocar nada, le sumé tres habilidades para tareas de MDA (ordenar los comentarios de Don Marc, armar el borrador del reporte y revisar conversaciones de Marco) y descarté Groq y Z.ai como respaldo, uno por su límite y el otro porque es pago. Bubble sigue esperando que el ingeniero cargue el correo para que yo pueda registrar la primera agencia.
+
+Luego hice un análisis de mejora de G54 con los datos reales de Crating Express y una simulación completa de su sitio web, con el correo y el CRM incluidos: salieron 38 hallazgos, la mayoría del sitio, que le tocan al ingeniero. De lo nuestro arreglé el formulario web (la extensión del teléfono y el pedido que se guardaba dos veces), hice que las llamadas de Marco queden en el CRM con su propio canal y con la pregunta de cómo nos conocieron, y que Marco y Sales AI dejen de cambiarle el origen a un cliente que ya existía. También probé los 23 correos que mandan los agentes, todos a mi correo: llegaron todos, y corregí la fecha del aviso de errores y las tildes de los avisos del CRM.
+
+En la tarde probé los agentes a fondo y conversé con una copia de Marco que no manda nada. Encontré que la respuesta a cómo nos conocieron nunca se guardaba, que Marco prometió recoger una caja gratis en Hialeah y que a veces dejaba la conversación sin pregunta; lo corregí y lo volví a probar. También vi que el cotizador calcula mal la caja de 24×24×24 (diez cajones salen $142): eso lo arregla el ingeniero, y mientras tanto Marco no muestra ese precio y lo pasa a un especialista. Queda que decida si encendemos la base de preguntas frecuentes de Marco, que nunca funcionó. Todo quedó subido y el uso semanal está en 38 %.
+
+---
+
 ### 2026-12-04 (Viernes)
 
 Arranqué con la rutina: cero errores, la cola de posts de Crating Express quedó vacía porque terminó la rotación y Don Marc dio el visto bueno al día anterior; me preguntó si Grillo fue idea mía y comentó que va a evaluar otra plataforma de automatización que trabaja con agentes como Hermes. Después revisé lo que me pidió el ingeniero: la guía de marca, la página de Bubble y la web de G54. La guía deja los personajes como robots y Don Marc ahora prefiere humanos, así que hay que alinearlo con él; en la web encontré el botón de la auditoría gratis apuntando a una dirección local y seis enlaces rotos, y le confirmé qué funciones de Bubble existen de verdad (me corregí en una: el negocio independiente sí compra su propio número).
@@ -778,14 +788,3 @@ Arranqué con la rutina: cero errores y Don Marc dio el visto bueno al día ante
 Luego probé a Marco por Telegram: entendió bien las notas de voz y leyó un PDF completo, pero en una consulta inventó un precio de $260 cuando el cotizador daba $159. Le puse una traba en el código para que ningún monto que no salga del cotizador le llegue al cliente, y la misma traba, pensada para cualquier empresa, en los agentes de comentarios y de chat de G54.
 
 En la tarde retomé Hermes. Como el perfil oficial espera que se apruebe el proyecto de automatización, armé una prueba en mi PC: un asistente para mí con humor y algo de sarcasmo, por ahora llamado Grillo, con el contexto de mi trabajo, Gemini gratis y acceso a archivos, terminal e internet. En las pruebas no mostró secretos, pero la primera vez intentó borrar una carpeta sin preguntar; reforcé la regla y ahora pide permiso. Costó abrirlo porque había quedado instalado dentro de la carpeta privada de la app de Claude, así que lo reinstalé desde mi PowerShell y ya lo tengo andando y en español. Todo quedó subido y el uso semanal está en 22 %.
-
----
-
-### 2026-12-02 (Miércoles)
-
-Arranqué con la rutina: cero errores y Don Marc pidió que los correos de Mónica salieran en colores. Revisé la cotización real de Lea y vi que sus «subrayados» son fondos de color en INCLUYE, NO INCLUYE, Atención y los servicios extra, y que yo solo había copiado el texto y las negritas; los calqué tal cual, lo probé con un correo real en la casilla de prueba y lo subí. Más tarde supe que el ingeniero ya lo cargó, así que ahora lo prueba Don Marc.
-
-Después preparé la reunión con Don Marc sobre los papeles de Marco, Mónica, Lea y el Carpinterito, que es la cara de Marco desde los primeros bocetos. Revisé mi propuesta de los siete agentes de G54 y dejé un documento de notas para la reunión: una firma visual propia para no parecer de stock, cómo mantener la misma cara en todas las piezas, frases que digan «más que bots» sin que se lean como negar la IA y una regla para los agentes de cada cliente. De paso supe que Don Marc ahora prefiere personajes humanos. También destrabé la galería de personajes, a la que el ingeniero no podía entrar, invitando su otra cuenta.
-
-En la tarde quise sacar una versión limpia de los tres robots con fondo blanco: el primer intento con la herramienta de siempre salió muy mal y se acabó el cupo diario, así que la hice yo en ChatGPT con una lámina que juntaba las referencias, corregí el JELLY54 de la manga y la subí con una versión de Bubble sola. Cerré con una revisión general: cero errores, nadie escribió de verdad hoy, la API sin novedades y la clave de los Reels sigue sin estar en G54. Todo quedó subido y el uso semanal está en 15 %.
-
