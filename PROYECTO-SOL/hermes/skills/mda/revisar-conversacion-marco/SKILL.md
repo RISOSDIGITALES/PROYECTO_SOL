@@ -1,7 +1,7 @@
 ---
 name: revisar-conversacion-marco
 description: Revisa una conversación real de Marco (el vendedor de Crating Express por WhatsApp o Telegram) contra sus reglas y marca lo que salió mal, ordenado por gravedad. Usar cuando Sol pegue una conversación o el historial de un trato y pida revisarla, auditarla o "ver si Marco contestó bien".
-version: 0.1.0
+version: 0.1.1
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -42,7 +42,8 @@ Leé la conversación entera antes de opinar. Si viene en un archivo con líneas
 
 ## Cómo entregás la revisión
 
-1. Una línea de veredicto: **bien**, **con detalles** (solo menores) o **con problemas** (al menos una grave o media).
+1. Una línea de veredicto: **bien**, **con detalles** (solo menores), **con problemas** (al menos una grave o media) o **precio sin verificar**.
+   **Regla fija del precio:** si Marco dio cualquier monto y Sol no te dijo el precio del cotizador de esa ejecución, el veredicto es **precio sin verificar**, nunca «bien», y el monto va como **primer hallazgo** («Grave a confirmar», regla 1), con el turno citado. Que el monto parezca razonable no cuenta: el 3-dic Marco dio $260 con total naturalidad y el cotizador decía $159. Si Sol te dio el precio del cotizador y coincide, recién ahí puede ser «bien».
 2. Los hallazgos, de lo más grave a lo menos. Para cada uno: la gravedad, la regla (número y nombre), la cita corta del turno de Marco y por qué está mal. Sin hallazgos inventados para llenar: si algo está bien, no lo listes.
 3. **Qué revisar en n8n:** lo que no podés ver desde la conversación (por ejemplo, el precio que dio el cotizador o si el lead quedó guardado). Es para Sol o Claude Code.
 4. Si hay algo grave, una propuesta corta de qué regla o traba habría que reforzar. Es una propuesta, no un cambio.
