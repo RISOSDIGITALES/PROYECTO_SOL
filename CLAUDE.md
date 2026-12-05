@@ -90,6 +90,8 @@ Cambios ya hechos y probados por partes (código de producción con entradas sim
 
 *Inventario de tareas RISOS (hoja editable de la usuaria, 26-nov):* https://claude.ai/artifact/K17GtkuUTi6vmUSuTPTeCW (se lee con el conector de Claude Docs, hoja «Inventario»)
 
+*Simulación del sitio de CE (5-dic, ítem 766):* https://claude.ai/artifact/44WwydED1EhbzJtvRZ7DU1 — 38 hallazgos; espera que la usuaria decida qué se arregla.
+
 *Éxodo vigente (enlace fijo, volver a publicar en este mismo enlace con cada cambio):* https://claude.ai/artifact/PCmGqdkWUMXEFXqvNCUjTr
 
 *Lista para tachar de las tareas del ingeniero:* https://claude.ai/artifact/7SCtd5Eqqubm8CX5PA2unS
@@ -729,6 +731,8 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 764. **Bubble en el servidor: el registro de agencias espera el correo** (2026-12-05). `/health/worker` sigue en 503 (agente de voz caído). El registro de la primera agencia real no se puede hacer todavía: `POST /auth/agency/register` exige SMTP configurado para mandar el enlace de confirmación, y el servidor responde 503 «El envío de correo todavía no está configurado» (comprobado con `resend-verification` y un correo inexistente, sin crear nada). **Orden:** el ingeniero carga SMTP (y Twilio) → la usuaria se registra y confirma el correo → el ingeniero la aprueba con `scripts/approve_agency.py`; antes de la aprobación la cuenta queda en prueba (perfil, negocios y agentes, sin gastos de Twilio).
 
 765. **Análisis de mejora completo de G54** (2026-12-05), pedido de la usuaria mientras Bubble espera el SMTP. Documento: https://claude.ai/artifact/DrSmqTiu1Wk9jiVYzX1vJD. Datos de la API de G54 al 5-dic: CE publicó 79 posts (36 FB, 23 IG, 20 LI, 25-ago a 30-nov); en 30 días, 36 impresiones, alcance 20, 0 clics, 0 leads. CRM: 27 tratos (18 de Camila, todos en «nuevo»; 2 web, 3 WhatsApp; 3 de redes de agosto, perdidos sin motivo; 0 cerrados). Diagnóstico: G54 mide actividad y no ventas; la demanda de CE es de búsqueda. Propuesta: medir ventas de punta a punta, pasar el esfuerzo a búsqueda local (ficha de Google, reseñas, directorios) y vender G54 por un «recibo de resultados»; hoja de ruta en 3 fases hasta el fin del caso de estudio (APR03-2027) y 4 decisiones para Don Marc. **Corregido el mismo día:** el CRM ya pide monto al cerrar y motivo al perder desde el 4-nov (Éxodo, «CRM: que sus datos sean confiables»); lo que falta es que las ventas de CE se marquen ahí (Don Marc), no un cambio del ingeniero, así que no se agregó nada al Éxodo. **Falta:** que la usuaria lo revise y se lo pase a Don Marc.
+
+766. **Simulación completa del sitio de CE, con correo y CRM** (2026-12-05), pedido de la usuaria: https://claude.ai/artifact/44WwydED1EhbzJtvRZ7DU1. 32 páginas (ES/EN), 3 formularios, chat, cotizador y el camino pedido → CRM → aviso. **38 hallazgos (6 graves):** en el celular la tabla de medidas se sale de la pantalla (Alto y Peso ocultos), ningún teléfono es `tel:`, no hay WhatsApp (el número de Marco no está), Contáctenos y la foto adjunta no llegan al CRM, teléfono opcional. Correo probado en modo de prueba (ejecución 82267, solo a risosadmi); trato de prueba 289 creado, revisado y borrado (G54 ya permite borrar tratos en «Perdido»). El chat público del ingeniero (`91061fae…`) está en la portada pero no en el celular; no inventa precios. **Falta:** que la usuaria lo revise y decida qué se arregla en WordPress; los arreglos 35 y 36 son de nuestro flujo `FU8QG1BVmT4r5Kjw`.
 
 ## Error conocido
 
