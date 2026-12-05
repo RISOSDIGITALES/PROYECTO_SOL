@@ -1,7 +1,7 @@
 ---
 name: revisar-conversacion-marco
 description: Revisa una conversación real de Marco (el vendedor de Crating Express por WhatsApp o Telegram) contra sus reglas y marca lo que salió mal, ordenado por gravedad. Usar cuando Sol pegue una conversación o el historial de un trato y pida revisarla, auditarla o "ver si Marco contestó bien".
-version: 0.1.1
+version: 0.1.2
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -47,5 +47,6 @@ Leé la conversación entera antes de opinar. Si viene en un archivo con líneas
 2. Los hallazgos, de lo más grave a lo menos. Para cada uno: la gravedad, la regla (número y nombre), la cita corta del turno de Marco y por qué está mal. Sin hallazgos inventados para llenar: si algo está bien, no lo listes.
 3. **Qué revisar en n8n:** lo que no podés ver desde la conversación (por ejemplo, el precio que dio el cotizador o si el lead quedó guardado). Es para Sol o Claude Code.
 4. Si hay algo grave, una propuesta corta de qué regla o traba habría que reforzar. Es una propuesta, no un cambio.
+   Ojo: desde el 3-dic (DEC03) Marco ya tiene una traba en el código que borra cualquier monto que no sea el del cotizador. Si la conversación es de **después** de esa fecha y aparece un precio distinto, decí que **la traba falló** y que hay que revisarla; no propongas crearla de nuevo.
 
 No uses datos del cliente (nombre, correo, teléfono) más allá de lo necesario para citar el turno.
