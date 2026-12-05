@@ -2,7 +2,7 @@
   "id": "otycsrxrMEMuxuwD",
   "name": "💬 Sales AI — Motor de Conversación G54",
   "active": true,
-  "updatedAt": "2026-12-03T16:00:51.912Z",
+  "updatedAt": "2026-12-05T19:38:55.190Z",
   "tags": [],
   "settings": {
     "executionOrder": "v1",
@@ -2364,7 +2364,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify((({ notas, temperatura, ...resto }) => resto)($json)) }}",
+        "jsonBody": "={{ JSON.stringify((({ notas, temperatura, origen, tags, social_idea_id, ...resto }) => resto)($json)) }}",
         "options": {
           "timeout": 60000
         }
@@ -2551,7 +2551,7 @@
         560
       ],
       "parameters": {
-        "jsCode": "const __httpConTope = (o) => this.helpers.httpRequest(Object.assign({ timeout: 120000 }, o)); // 17-nov: tope por defecto de 2 min si la llamada no trae uno\n// 16-nov (revisión, punto 8): G54 reemplaza notas y temperatura en cada guardado del trato.\n// El guardado anterior va sin esos dos campos; acá se completan solo si corresponde:\n// - notas: solo si el trato es nuevo (no pisa lo que escribió el vendedor ni las marcas de Camila);\n// - temperatura: solo si sube (un \"gracias\" después de aceptar no baja el trato de alto a bajo).\nconst pay = $('🔧 CRM: Preparar Payload').item.json;\nconst resp = $json;\nconst deal = resp && resp.deal;\nif (!deal) return [{ json: resp }];\nconst rango = { bajo: 0, medio: 1, alto: 2 };\nconst extra = {};\nif (resp.created && pay.notas) extra.notas = pay.notas;\nif (pay.temperatura && (rango[pay.temperatura] ?? -1) > (rango[deal.temperatura] ?? -1)) extra.temperatura = pay.temperatura;\nif (!Object.keys(extra).length) return [{ json: resp }];\nconst { notas, temperatura, ...base } = pay;\ntry {\n  const r2 = await __httpConTope({\n    method: 'POST',\n    url: ($('⚙️ Config G54').item.json.G54_BASE_URL + '/api/agent/crm/leads'),\n    headers: { Authorization: ('Bearer ' + $('⚙️ Config G54').item.json.G54_AGENT_TOKEN), 'Content-Type': 'application/json', Accept: 'application/json' },\n    body: { ...base, ...extra }, json: true, timeout: 15000\n  });\n  return [{ json: r2 && r2.deal ? r2 : resp }];\n} catch (e) {\n  return [{ json: resp }];\n}\n"
+        "jsCode": "const __httpConTope = (o) => this.helpers.httpRequest(Object.assign({ timeout: 120000 }, o)); // 17-nov: tope por defecto de 2 min si la llamada no trae uno\n// 16-nov (revisión, punto 8): G54 reemplaza notas y temperatura en cada guardado del trato.\n// El guardado anterior va sin esos dos campos; acá se completan solo si corresponde:\n// - notas: solo si el trato es nuevo (no pisa lo que escribió el vendedor ni las marcas de Camila);\n// - temperatura: solo si sube (un \"gracias\" después de aceptar no baja el trato de alto a bajo).\nconst pay = $('🔧 CRM: Preparar Payload').item.json;\nconst resp = $json;\nconst deal = resp && resp.deal;\nif (!deal) return [{ json: resp }];\nconst rango = { bajo: 0, medio: 1, alto: 2 };\nconst extra = {};\nif (resp.created && pay.notas) extra.notas = pay.notas;\n// DEC05: G54 reemplaza origen y etiquetas en cada guardado. El guardado anterior va sin ellos (así un cliente\n// que llegó por la web, por Camila o por una llamada conserva su origen) y acá se ponen solo si el trato es nuevo.\nif (resp.created) {\n  if (pay.origen) extra.origen = pay.origen;\n  if (pay.tags) extra.tags = pay.tags;\n  if (pay.social_idea_id) extra.social_idea_id = pay.social_idea_id;\n}\nif (pay.temperatura && (rango[pay.temperatura] ?? -1) > (rango[deal.temperatura] ?? -1)) extra.temperatura = pay.temperatura;\nif (!Object.keys(extra).length) return [{ json: resp }];\nconst { notas, temperatura, origen, tags, social_idea_id, ...base } = pay;\ntry {\n  const r2 = await __httpConTope({\n    method: 'POST',\n    url: ($('⚙️ Config G54').item.json.G54_BASE_URL + '/api/agent/crm/leads'),\n    headers: { Authorization: ('Bearer ' + $('⚙️ Config G54').item.json.G54_AGENT_TOKEN), 'Content-Type': 'application/json', Accept: 'application/json' },\n    body: { ...base, ...extra }, json: true, timeout: 15000\n  });\n  return [{ json: r2 && r2.deal ? r2 : resp }];\n} catch (e) {\n  return [{ json: resp }];\n}\n"
       }
     },
     {
