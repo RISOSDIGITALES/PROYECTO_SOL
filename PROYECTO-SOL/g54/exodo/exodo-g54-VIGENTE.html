@@ -155,14 +155,15 @@
 <div class="header">
   <div class="header-inner">
     <div class="header-label">G54 Platform — Documento maestro para Walter</div>
-    <h1>Éxodo — Pendientes para el ingeniero · <span>al día NOV-26-2026</span></h1>
+    <h1>Éxodo — Pendientes para el ingeniero · <span>al día DEC-05-2026</span></h1>
     <p>Este enlace es fijo: siempre muestra la versión al día, no hace falta pedir uno nuevo. Este documento lista los pedidos abiertos por área — el historial de qué se confirmó resuelto y cuándo está abajo, plegado.</p>
     <div class="header-meta">
-      <div class="meta-item"><div class="dot"></div> 20 pedidos activos</div>
+      <div class="meta-item"><div class="dot"></div> 21 pedidos activos</div>
     </div>
     <details class="header-updates">
-      <summary>Historial de actualizaciones (50 entradas)</summary>
+      <summary>Historial de actualizaciones (51 entradas)</summary>
       <ul>
+        <li><strong class="upd-date">5-dic:</strong> <strong>1 pedido nuevo en Backend:</strong> el origen <code>telefono</code> en los tratos del CRM, para contar aparte las llamadas de Marco, y que al actualizar un trato se conserven su origen y sus etiquetas. Quedan 21 pedidos.</li>
         <li><strong class="upd-date">26-nov:</strong> <strong>1 pedido nuevo en Correo:</strong> el editor de plantillas, con lo que hace que el cliente responda (botón con destino a elegir, como WhatsApp; WhatsApp en el pie desde <code>whatsapp_numero</code>; texto de vista previa en la bandeja; variables con respaldo) y el formato del texto (negrita, cursiva y enlaces, alineación, tamaño del título, imagen y firma de la persona). Quedan 20 pedidos.</li>
         <li><strong class="upd-date">25-nov (2):</strong> el Éxodo pasa a vivir en este enlace fijo, que se actualiza con cada cambio (antes mostraba la versión del 17-ago).</li>
         <li><strong class="upd-date">25-nov:</strong> <strong>1 pedido nuevo en Backend:</strong> que <code>mark-published</code> conserve la fecha de un post ya publicado, y restaurar la de 59 posts de Crating Express que quedó en el 17-nov (por eso el informe semanal del 16 al 23-nov dice 63 posts). Quedan 19 pedidos.</li>
@@ -467,6 +468,23 @@
   <div class="cat-header">
     <span class="cat-icon">🔧</span>
     <span class="cat-title">Backend</span>
+  </div>
+
+  <div class="item-card">
+    <div class="item-header">
+      <div><div class="item-title">Sumar el origen <code>telefono</code> a los tratos del CRM, y conservar el origen y las etiquetas al actualizar un trato (5-dic)</div><div class="item-where">Backend · <code>POST /api/agent/crm/leads</code> · <code>PUT /api/crm/deals/{id}</code> · campo <code>origen</code> de <code>crm_deals</code> · panel (lista de orígenes y colores)</div></div>
+    </div>
+    <div class="item-body">
+      <p class="item-why"><strong>Qué pasa (5-dic):</strong> Marco atiende también las llamadas de Crating Express (VAPI, +1 786-788-0417). El CRM acepta como origen <code>whatsapp</code>, <code>telegram</code>, <code>email</code>, <code>facebook</code>, <code>instagram</code>, <code>web</code>, <code>manual</code>, <code>agente</code>, <code>prospeccion</code>, <code>importacion</code> y <code>qr</code>, así que las llamadas se guardan como <code>whatsapp</code> y se distinguen con la etiqueta <code>canal:llamada</code>. El caso de estudio de Crating Express (desde el 4-ene) necesita contar cada canal aparte.</p>
+      <p class="item-why">Además, probado en vivo con tratos de prueba ya borrados: cuando <code>POST /api/agent/crm/leads</code> actualiza un trato que ya existe, reemplaza su <code>origen</code> y sus <code>tags</code> por los que llegan. Un cliente que entró por la web (<code>origen: web</code>, etiquetas <code>origen:formulario-web</code> y <code>cf7</code>) y después escribe o llama queda como <code>whatsapp</code> y pierde sus etiquetas, y el CRM ya no sabe de dónde vino. Si el pedido no trae <code>origen</code>, el trato conserva el que tenía.</p>
+      <p class="item-why"><strong>Pedido:</strong></p>
+      <ol class="item-why">
+        <li>Aceptar <code>origen: telefono</code> en <code>POST /api/agent/crm/leads</code> y en <code>PUT /api/crm/deals/{id}</code>.</li>
+        <li>Mostrarlo en el panel como «Teléfono», con su color, junto a los demás orígenes, y sumarlo donde se cuentan los leads por origen.</li>
+        <li>Al actualizar un trato que ya existe por <code>POST /api/agent/crm/leads</code>: dejar el <code>origen</code> que tenía (el primero es el que dice cómo llegó el cliente) y sumar las etiquetas nuevas a las que ya tiene, sin borrarlas. Cambiar el origen queda para <code>PUT /api/crm/deals/{id}</code>, desde el panel.</li>
+      </ol>
+      <p class="item-why"><strong>Cómo se prueba:</strong> (1) <code>POST /api/agent/crm/leads</code> con <code>origen: telefono</code> responde 201 y el panel muestra «Teléfono». (2) Crear un trato con <code>origen: web</code> y la etiqueta <code>cf7</code>; mandar otro <code>POST</code> con el mismo teléfono, <code>origen: whatsapp</code> y la etiqueta <code>canal:llamada</code>: el trato queda con <code>origen: web</code> y las dos etiquetas.</p>
+    </div>
   </div>
 
   <div class="item-card">
