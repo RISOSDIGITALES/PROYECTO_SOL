@@ -726,6 +726,8 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 
 763. **Grillo: sin respaldo fuera de Gemini** (2026-12-05). Groq no sirve: todos sus modelos gratis tienen un tope de 8 000 tokens/min y cada pedido de Grillo ya pesa unos 10 000 (`hermes prompt-size`); una clave nueva tendría el mismo tope. Z.ai (GLM) quedó descartado: pide pago (la usuaria, 5-dic), y además es de Zhipu (China, en la lista de restricciones de EE. UU.) y Grillo le mandaría archivos del repo. Se sigue con los 4 modelos gratis de Gemini; un plan pago de Gemini es decisión de la usuaria y de Don Marc.
 
+764. **Bubble en el servidor: el registro de agencias espera el correo** (2026-12-05). `/health/worker` sigue en 503 (agente de voz caído). El registro de la primera agencia real no se puede hacer todavía: `POST /auth/agency/register` exige SMTP configurado para mandar el enlace de confirmación, y el servidor responde 503 «El envío de correo todavía no está configurado» (comprobado con `resend-verification` y un correo inexistente, sin crear nada). **Orden:** el ingeniero carga SMTP (y Twilio) → la usuaria se registra y confirma el correo → el ingeniero la aprueba con `scripts/approve_agency.py`; antes de la aprobación la cuenta queda en prueba (perfil, negocios y agentes, sin gastos de Twilio).
+
 ## Error conocido
 
 `API Error: 400 messages: text content blocks must be non-empty` — ocurre en la interfaz web de Claude Code (no en n8n) cuando el historial de conversación tiene bloques de texto vacíos tras llamadas a herramientas. Es un bug de la plataforma. Si ocurre: iniciar nueva sesión; este archivo CLAUDE.md proporciona todo el contexto necesario automáticamente.
