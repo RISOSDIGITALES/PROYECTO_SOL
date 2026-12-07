@@ -12,12 +12,15 @@ def chk(nombre, cond, extra=''):
     global ok; ok&=bool(cond); print(('OK   ' if cond else 'FALLA'), nombre, extra)
 copia={x['id']:x for x in json.load(open(BK+'/cf7_formularios.json',encoding='utf-8'))}
 desp=json.load(open(BK+'/cf7_15397_despues_tanda1.json',encoding='utf-8'))
-previsto=open(BK+'/cf7_15397_paso1_previsto.txt',encoding='utf-8',newline='').read()
+previsto=open(BK+'/cf7_15397_tanda4_previsto.txt',encoding='utf-8',newline='').read()
 ESP_EN=sys.argv[1] if len(sys.argv)>1 else 'Elija una opción'
 f=api('/contact-form-7/v1/contact-forms/15397'); P=f['properties']
-chk('formulario cotización = texto previsto (paso 1)', P['form']['content'].replace(chr(13),'')==previsto.replace(chr(13),''))
+chk('formulario cotización = texto previsto (tanda 4: tildes, Foam, Gobierno)', P['form']['content'].replace(chr(13),'')==previsto.replace(chr(13),''))
 chk('campos del formulario iguales a la tanda 1 (mismos nombres)', [x['name'] for x in P['form']['fields']]==[x['name'] for x in desp['properties']['form']['fields']])
-for k in ('mail','mail_2','messages','additional_settings'): chk(f'cotización: {k} igual a la copia', P[k]==copia[15397]['properties'][k])
+for k in ('mail','mail_2','additional_settings'): chk(f'cotización: {k} igual a la copia', P[k]==copia[15397]['properties'][k])
+# Tanda 4: los mensajes pasaron al español (su inglés está en TranslatePress); el resto, igual a la copia.
+_msj = dict(copia[15397]['properties']['messages']); _msj.update({k: v[0] for k, v in json.load(open(BK+'/cf7_15397_tanda4_mensajes.json', encoding='utf-8')).items()})
+chk('cotización: mensajes = los previstos en español (tanda 4)', P['messages'] == _msj)
 z=P['ctz_zapier']; zc=copia[15397]['properties']['ctz_zapier']
 chk('envío a n8n activo y con la misma dirección/método/correo', all(z.get(k)==zc[k] for k in zc), json.dumps({k:z.get(k) for k in ('activate','send_mail','custom_method')}))
 chk('formulario Contáctenos intacto', api('/contact-form-7/v1/contact-forms/15393')['properties']==copia[15393]['properties'])
@@ -50,9 +53,15 @@ for lang,u in (('ES','https://cratingexpress.com/cotizacion-gratis/'),('EN','htt
     chk(f'{lang}: teléfono obligatorio', 'aria-required="true"' in tel)
     chk(f'{lang}: fecha sin días pasados', 'min="' in fe)
     chk(f'{lang}: opción vacía en su idioma', len(vac)==2 and all(esperado in v for v in vac), str(vac))
-    chk(f'{lang}: valores que recibe el CRM siguen en español', 'Cajones Cerrados' in vals and 'Gubierno' in vals and 'Comercial' in vals)
+    chk(f'{lang}: valores que recibe el CRM siguen en español', 'Cajones Cerrados' in vals and 'Gobierno' in vals and 'Cajas y Carpintería de Madera al por Mayor' in vals and 'Comercial' in vals)
     chk(f'{lang}: sin nota de Internet Explorer', 'xplorer' not in fm)
-    chk(f'{lang}: página responde y trae el formulario', 'wpcf7-f15397' in h and 'Enviar Cotizacion' in h or 'Send' in fm)
+    # Tanda 4: textos corregidos; en EN, nada del formulario debe quedar en español.
+    _txt = re.sub(r'<[^>]+>', '|', fm)
+    if lang == 'ES':
+        chk('ES: textos corregidos (tildes, Foam, Gobierno)', all(k in _txt for k in ('Correo Electrónico:', 'Teléfono:', 'Foam,', 'Cajas y Carpintería', 'Gobierno')) and not any(k in _txt for k in ('Electronico', 'Telefono', 'Foem', 'Gubierno', 'Cajas Y ')))
+    else:
+        chk('EN: formulario en inglés (sin textos en español)', all(k in _txt for k in ('Email:', 'Phone:', 'Closed Crates', 'Wholesale Wood Boxes and Carpentry', 'Government', 'Length', 'Width', 'Height', 'foam, etc.? Please specify.')) and not any(k in _txt for k in ('Correo', 'Teléfono', 'Gobierno', 'Requieres', 'Cajas y', 'Closed Drawers')))
+    chk(f'{lang}: página responde y trae el formulario', 'wpcf7-f15397' in h and ('Enviar Cotización' in fm if lang=='ES' else 'Send Quote' in fm))
 # Tanda 2 (CSS del celular): el archivo de Divi que cargan todas las páginas trae lo de siempre + el bloque del formulario.
 _cssurl = re.findall(r'https://cratingexpress\.com/wp-content/et-cache/global/et-divi-customizer-global\.min\.css\?ver=\d+', pub('https://cratingexpress.com/cotizacion-gratis/'))
 _css = pub(_cssurl[0]) if _cssurl else ''
