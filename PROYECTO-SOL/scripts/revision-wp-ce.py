@@ -39,4 +39,9 @@ for lang,u in (('ES','https://cratingexpress.com/cotizacion-gratis/'),('EN','htt
     chk(f'{lang}: valores que recibe el CRM siguen en español', 'Cajones Cerrados' in vals and 'Gubierno' in vals and 'Comercial' in vals)
     chk(f'{lang}: sin nota de Internet Explorer', 'xplorer' not in fm)
     chk(f'{lang}: página responde y trae el formulario', 'wpcf7-f15397' in h and 'Enviar Cotizacion' in h or 'Send' in fm)
+# Tanda 2 (CSS del celular): el archivo de Divi que cargan todas las páginas trae lo de siempre + el bloque del formulario.
+_cssurl = re.findall(r'https://cratingexpress\.com/wp-content/et-cache/global/et-divi-customizer-global\.min\.css\?ver=\d+', pub('https://cratingexpress.com/cotizacion-gratis/'))
+_css = pub(_cssurl[0]) if _cssurl else ''
+chk('CSS: lo que ya tenía el sitio sigue (formularios, menú)', all(k in _css for k in ('formulario-responsivo', 'boton-resaltado', 'menu-cta', 'wpcf7-submit:hover', 'et-fixed-header')))
+chk('CSS: bloque del formulario en el celular (tabla y botones)', '@media (max-width:767px){div[id^="wpcf7-f15397-"]' in _css and all(k in _css for k in ('wpcf7-f15397-"] table{width:100%', 'wpcf7-f15397-"] .wpcf7-submit', 'wpcf7-f15397-"] .wpcf7-file')))
 print('\nRESULTADO:', 'TODO BIEN' if ok else 'HAY FALLAS')
