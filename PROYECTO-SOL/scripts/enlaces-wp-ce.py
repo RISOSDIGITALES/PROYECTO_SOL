@@ -68,10 +68,27 @@ for _archivo, _alt in [('meojres-votos-300x63.png', 'Calificación de 5 estrella
                        ('logos-de-empres8.jpg', 'ADCOM Worldwide'), ('logos-de-empres9.jpg', 'Facey Consumer'),
                        ('bg_head_top_logo.jpg', 'IFS'), ('logos-de-empres212.jpg', 'Oxycargo Corporation')]:
     PASOS.setdefault('t9-testimonios', []).append(('pages', 1029, f'/2018/12/{_archivo}" alt=""', f'/2018/12/{_archivo}" alt="{_alt}"', 1))
+# Tanda 10 (hallazgo 26): enlaces internos que pasaban por una redirección van directo al mismo destino de hoy.
+# En inglés, 3 de las direcciones viejas daban 404 (la redirección solo existe en español): con esto también se arreglan.
+_C = 'https://cratingexpress.com/'
+_ISPM = (_C + 'ispm15-para-embalajes-de-madera/', _C + 'ispm-15-para-embalajes-de-madera/')
+_JAULAS = (_C + 'jaulas-de-madera-para-embalaje/', _C + 'jaulas-de-madera-embarques-internacionales/')
+PASOS.update({
+    't10-ispm': [('posts', _p, *_ISPM, 2 if _p in (15932, 16217) else 1)
+                 for _p in (15587, 244, 365, 15615, 15633, 15757, 15890, 15932, 15979, 16029, 16217)],
+    't10-portada': [('pages', 39, *_JAULAS, 2)],
+    't10-servicios': [('pages', 48, *_JAULAS, 1)],
+    't10-galeria': [('pages', 16058, *_JAULAS, 1),
+                    ('pages', 16058, _C + 'cajas-de-embalaje-al-por-mayor/', _C + 'cajones-madera-medida-miami-descuento/', 1)],
+    't10-faq': [('pages', 54, _C + 'galeria-de-servicios/', _C + 'cajas-de-madera-embalaje/', 3)],
+    't10-howmuch': [('posts', 16824, 'href="' + _C + 'contact"', 'href="' + _C + 'contactenos/"', 1)],
+})
 COPIAS = {'tanda5': {('posts', p) for p in LI_POSTS} | {('pages', 1029), ('pages', 54)},
           'tanda7': {('pages', 1709), ('pages', 39), ('pages', 1029), ('pages', 56), ('pages', 50)},
           'tanda8': {('pages', 39), ('posts', 16824), ('pages', 56), ('pages', 16058), ('pages', 599)},
-          'tanda9': {('pages', 39), ('pages', 875), ('pages', 599), ('pages', 50), ('pages', 46), ('pages', 1029)}}
+          'tanda9': {('pages', 39), ('pages', 875), ('pages', 599), ('pages', 50), ('pages', 46), ('pages', 1029)},
+          'tanda10': {('posts', _p) for _p in (15587, 244, 365, 15615, 15633, 15757, 15890, 15932, 15979, 16029, 16217, 16824)}
+                     | {('pages', _p) for _p in (39, 48, 16058, 54)}}
 
 
 def req(path, data=None):

@@ -36,19 +36,30 @@ for _ps, _lst in _e8['PASOS'].items():
 def _sin_t9(i, c):  # deshace en el contenido actual los textos de imágenes de la tanda 9
     for _v, _n in _T9.get(i, []): c = c.replace(_n, _v, 1)
     return c
+_T10 = {}  # tanda 10: (tipo en plural, id) -> [(enlace viejo, enlace directo)]
+for _ps, _lst in _e8['PASOS'].items():
+    if _ps.startswith('t10-'):
+        for _tp, _ii, _v, _n, _k in _lst: _T10.setdefault((_tp, _ii), []).append((_v, _n))
+def _con_t10(tipo, i, c):  # aplica a una copia vieja los enlaces directos de la tanda 10 (tipo: page/pages/post/posts)
+    for _v, _n in _T10.get((tipo if tipo.endswith('s') else tipo + 's', i), []): c = c.replace(_v, _n)
+    return c
+# Tanda 10: cada página/entrada = su copia previa con solo los enlaces cambiados.
+for (_tp, _ii), _cs in _T10.items():
+    _prev = _con_t10(_tp, _ii, json.load(open(f'{BK}/{_tp[:-1]}_{_ii}_antes_tanda10.json', encoding='utf-8'))['content']['raw'])
+    chk(f'tanda 10: {_tp[:-1]} {_ii} = copia previa con solo los enlaces directos', api(f'/wp/v2/{_tp}/{_ii}?context=edit')['content']['raw'] == _prev)
 # Tanda 9: cada página = su copia previa con solo los textos de imágenes agregados.
 for _ii, _cs in _T9.items():
     _prev = json.load(open(f'{BK}/page_{_ii}_antes_tanda9.json', encoding='utf-8'))['content']['raw']
     for _v, _n in _cs: _prev = _prev.replace(_v, _n, 1)
-    chk(f'tanda 9: página {_ii} = copia previa con solo {len(_cs)} texto(s) de imagen agregados', api(f'/wp/v2/pages/{_ii}?context=edit')['content']['raw'] == _prev)
+    chk(f'tanda 9: página {_ii} = copia previa con solo {len(_cs)} texto(s) de imagen agregados', api(f'/wp/v2/pages/{_ii}?context=edit')['content']['raw'] == _con_t10('pages', _ii, _prev))
 # Tanda 3: Contáctenos (875) y Preguntas frecuentes (54) cambiaron a propósito (enlace tel:); el resto, intacto.
-A_PROPOSITO = {875, 54, 1029, 16120, 39, 50, 1709, 599, 46}  # 1029 (Testimonios): tanda 5, sin enlace a sitiodemo; 16120: tanda 6, guardada sin cambios para el noindex; 39, 50, 1709: tanda 7 (textos de botones y título); 599, 46: tanda 9 (textos de imágenes)
+A_PROPOSITO = {875, 54, 1029, 16120, 39, 50, 1709, 599, 46, 48, 16058}  # 1029 (Testimonios): tanda 5, sin enlace a sitiodemo; 16120: tanda 6, guardada sin cambios para el noindex; 39, 50, 1709: tanda 7 (textos de botones y título); 599, 46: tanda 9 (textos de imágenes); 48, 16058: tanda 10 (enlaces directos)
 _p16120 = api('/wp/v2/pages/16120?context=edit')
 chk('página 16120: sigue vacía y con el mismo título', _p16120['content']['raw'] == '' and _p16120['title']['raw'] == 'Cajones y Refuerzos' and _p16120['status'] == 'publish')
 chk('ninguna otra página modificada', {i: v for i, v in pages_now.items() if i not in A_PROPOSITO} == {i: v for i, v in pages_bk.items() if i not in A_PROPOSITO}, str([i for i in pages_now if pages_now[i] != pages_bk.get(i) and i not in A_PROPOSITO]))
 for pid, previsto_p in ((875, '[et_pb_blurb title="+1 (786) 558-6007" url="tel:+17865586007" '), (54, '<a href="tel:+17865586007">+1 (786) 558-6007</a></b>')):
     _c = _sin_t9(pid, api(f'/wp/v2/pages/{pid}?context=edit')['content']['raw'])
-    _b = [p for p in json.load(open(BK + '/tipo_page.json', encoding='utf-8')) if p['id'] == pid][0]['content']['raw']
+    _b = _con_t10('pages', pid, [p for p in json.load(open(BK + '/tipo_page.json', encoding='utf-8')) if p['id'] == pid][0]['content']['raw'])
     _sin = _c.replace('url="tel:+17865586007" ', '', 1) if pid == 875 else _c.replace('<a href="tel:+17865586007">+1 (786) 558-6007</a>', '+1 (786) 558-6007', 1)
     if pid == 54:  # tanda 5: los 2 enlaces de logismarket (artículo que ya no existe) van a la norma oficial
         for _v in ('https://www.logismarket.es/blog/normas-nimf-15-ispm-15-paises?srsltid=AfmBOooMZ6OiR3BOrh6luM6c6L8mr1QupK02ZWa0jEB-kyT8rK9t0sty', 'https://www.logismarket.es/blog/normas-nimf-15-ispm-15-paises?srsltid=AfmBOorjur9I-9BJLRGW7ZCFoR1bW_KaKnnAOM4is86hNRVJwc7b6PbV'):
@@ -69,11 +80,12 @@ for _tipo, _items in _t5.items():
     for _i, _cs in _items.items():
         _prev = json.load(open(f'{BK}/{_tipo}_{_i}_antes_tanda5.json', encoding='utf-8'))['content']['raw']
         for _a, _b2 in _cs: _prev = _prev.replace(_a, _b2)
+        _prev = _con_t10(_tipo, _i, _prev)
         _act = api(f'/wp/v2/{_tipo}s/{_i}?context=edit')['content']['raw']
         chk(f'tanda 5: {_tipo} {_i} = copia previa con solo el enlace corregido', (_sin_t9(_i, _act) if _tipo == 'page' else _act) == _prev)
 _posts_now = {p['id']: p['modified_gmt'] for p in api('/wp/v2/posts?per_page=100&context=edit&status=any')}
 _posts_bk = {p['id']: p['modified_gmt'] for p in json.load(open(BK + '/tipo_post.json', encoding='utf-8'))}
-_post_a_proposito = set(_t5['post']) | {16824}  # 16824: tanda 8, sin el título repetido
+_post_a_proposito = set(_t5['post']) | {16824} | {_ii for _tp, _ii in _T10 if _tp == 'posts'}  # 16824: tanda 8, sin el título repetido; tanda 10: enlaces directos
 chk('ninguna otra entrada del blog modificada', {i: v for i, v in _posts_now.items() if i not in _post_a_proposito} == {i: v for i, v in _posts_bk.items() if i not in _post_a_proposito})
 for _u in ('ispm-15-para-embalajes-de-madera/', 'en/ispm-15-para-embalajes-de-madera/', 'testimonios/', 'en/testimonios/', 'preguntas-mas-frecuentes/', 'en/preguntas-mas-frecuentes/', 'cunas-de-madera/', 'en/cunas-de-madera/'):
     _h = pub('https://cratingexpress.com/' + _u)
@@ -100,7 +112,7 @@ _t7 = {39: [('button_text="Ver Mas Testimonios"', 'button_text="Ver Más Testimo
 # Tanda 8 (hallazgo 27): los reemplazos exactos salen de enlaces-wp-ce.py (mismo texto que se aplicó).
 _t7[39] += [(_v, _n) for _tp, _ii, _v, _n, _k in _e8['PASOS']['t8-portada-h1']]
 for _tp, _ii, _v, _n, _k in _e8['PASOS']['t8-howmuch-h1']:
-    _prev = json.load(open(f'{BK}/post_{_ii}_antes_tanda8.json', encoding='utf-8'))['content']['raw'].replace(_v, _n, 1)
+    _prev = _con_t10('posts', _ii, json.load(open(f'{BK}/post_{_ii}_antes_tanda8.json', encoding='utf-8'))['content']['raw'].replace(_v, _n, 1))
     chk(f'tanda 8: entrada {_ii} = copia previa sin el título repetido', api(f'/wp/v2/posts/{_ii}?context=edit')['content']['raw'] == _prev)
 for _u, _n1 in (('', 'Cajones de madera a la medida y Embalaje industrial en Miami'), ('en/', 'Custom-made wooden drawers and Industrial Packaging in Miami'),
                 ('how-much-do-custom-crates-cost/', 'How Much Do Custom Crates Cost? Guía Completa y Actualizada'),
@@ -113,6 +125,7 @@ for _i, _cambios in _t7.items():
     _prev = json.load(open(f'{BK}/page_{_i}_antes_tanda7.json', encoding='utf-8'))['content']['raw']
     for _v, _n in _cambios:
         _prev = _prev.replace(_v, _n, 1)
+    _prev = _con_t10('pages', _i, _prev)
     chk(f'tanda 7: página {_i} = copia previa con solo los textos corregidos', _sin_t9(_i, api(f'/wp/v2/pages/{_i}?context=edit')['content']['raw']) == _prev)
 _btn = lambda h: [html.unescape(m.strip()) for m in re.findall(r'<a[^>]*class="[^"]*et_pb_(?:button|promo_button)[^"]*"[^>]*>(.*?)</a>', h, re.S)]
 _t7pub = {'': (['¡Cotización Gratis!', 'Más Servicios', '¡Cotización Gratis!', 'Ver Más Testimonios', '¿Tú qué opinas?', '😃 ¡Cotización Gratis!'],
@@ -131,6 +144,13 @@ for _u in ('', 'contactenos/', 'terminos-y-condiciones/', 'cotizacion-gratis/', 
     for _l in ('', 'en/'):
         _sin_alt = [t for t in re.findall(r'<img\b[^>]*>', pub('https://cratingexpress.com/' + _l + _u)) if not re.search(r'\balt="[^"]+"', t)]
         chk(f'tanda 9: /{_l}{_u} sin imágenes sin texto', not _sin_alt, str(_sin_alt)[:200])
+# Tanda 10: ninguna página pública (ES ni EN) enlaza a las direcciones viejas que redirigían o daban 404 en inglés.
+_viejos = ('ispm15-para-embalajes-de-madera', 'jaulas-de-madera-para-embalaje', 'galeria-de-servicios', 'cajas-de-embalaje-al-por-mayor', 'cratingexpress.com/contact"', 'cratingexpress.com/en/contact"')
+for _u in ('', 'cajas-de-madera-embalaje/', 'tipos-de-embalaje-de-madera/', 'preguntas-mas-frecuentes/', 'how-much-do-custom-crates-cost/',
+           'cajones-madera-medida-miami-descuento/', 'mejores-precios-en-embalajes-de-madera-en-miami/', 'nuevo-blog-cratingexpress-embalaje-madera/'):
+    for _l in ('', 'en/'):
+        _h = pub('https://cratingexpress.com/' + _l + _u)
+        chk(f'tanda 10: /{_l}{_u} sin enlaces a direcciones viejas', not [k for k in _viejos if k in _h], str([k for k in _viejos if k in _h]))
 _m9 = {}
 exec(open(R + '/PROYECTO-SOL/scripts/alt-media-wp-ce.py', encoding='utf-8').read().split('\ndef req')[0], _m9)
 _mbk = json.load(open(_m9['COPIA'], encoding='utf-8'))
