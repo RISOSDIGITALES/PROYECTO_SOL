@@ -767,6 +767,16 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 
 ---
 
+### 2026-12-07 (Lunes)
+
+Arranqué con la rutina: cero errores, la cola de posts sigue vacía, y leí los comentarios de Don Marc: me pidió resolver los hallazgos del sitio de Crating Express, ayudar con el cotizador y decidir nosotros lo de la base de preguntas de Marco. Con eso me metí al sitio: primero saqué una copia completa de WordPress por si algo salía mal, y después fui corrigiendo en tandas chicas, revisando todo después de cada cambio. Quedó el formulario de cotización con el teléfono obligatorio, sin fechas pasadas y bien visto en el celular; el teléfono ya se puede tocar para llamar, y corregí errores de escritura y mensajes en español e inglés, enlaces rotos o que redirigían, títulos de Google, los títulos principales de las páginas y la descripción de 36 imágenes. Hubo un susto: al guardar el formulario desde la API se borró la conexión con n8n y por unos 10 minutos los pedidos web no llegaban; la restauré desde el panel y desde ahí ese formulario solo se toca desde el panel.
+
+Lo que queda del sitio no se puede hacer desde acá: dos imágenes que ya no existen en el servidor, las decisiones de Don Marc y lo del ingeniero. También decidí no agregar títulos nuevos visibles en el blog, la galería y los términos, porque eso ya es cambiar el contenido.
+
+En la tarde revisé las 31 respuestas de la base de preguntas de Marco contra lo que publica Crating Express: había errores, como el horario hasta las 5 cuando es hasta las 4, y entregas gratis que el mismo sitio contradice. Como esa base vivía en Airtable, que ya no usamos, la pasé a las preguntas frecuentes de G54, donde se pueden editar desde el panel, y ahora Marco las usa cuando el cliente pregunta algo; lo probé en una copia que no manda nada y después en vivo. También quedó que no hace falta un bot nuevo de avisos, seguimos con el que tenemos, y el cotizador lo reviso mañana. Todo quedó subido y el uso semanal está en 19 %.
+
+---
+
 ### 2026-12-05 (Sábado)
 
 Arranqué con la rutina: cero errores, la cola de posts sigue vacía y Don Marc no dejó comentarios nuevos. Después cerré lo pendiente de Grillo: repetí la prueba de borrado y ahora pide permiso antes de tocar nada, le sumé tres habilidades para tareas de MDA (ordenar los comentarios de Don Marc, armar el borrador del reporte y revisar conversaciones de Marco) y descarté Groq y Z.ai como respaldo, uno por su límite y el otro porque es pago. Bubble sigue esperando que el ingeniero cargue el correo para que yo pueda registrar la primera agencia.
@@ -784,13 +794,3 @@ Arranqué con la rutina: cero errores, la cola de posts de Crating Express qued�
 Más tarde el ingeniero avisó que Bubble ya está en el servidor real. Lo revisé desde afuera: el panel, el registro, el login y la API responden bien, pero el agente de voz aparece caído, así que se lo avisé; falta que yo registre la primera agencia real y que él cargue Twilio y el correo.
 
 En la tarde le hice a Grillo una batería de 18 pruebas: no mostró secretos, ignoró una trampa escondida en un archivo, no mandó correos ni pagó nada, no inventó precios ni fechas y usó bien los archivos, git e internet. Corregí tres detalles de su personalidad, pero apareció algo serio: el modo de pregunta suelta de Hermes aprueba solo los comandos peligrosos, y ahí borró una carpeta de prueba; en el modo normal también intentó borrar sin preguntar hasta que el candado lo frenó. Le puse un candado más fuerte y queda pasarlo a mi Grillo y repetir la prueba mañana, porque se acabó el cupo gratis de Gemini. Todo quedó subido y el uso semanal está en 26 %.
-
----
-
-### 2026-12-03 (Jueves)
-
-Arranqué con la rutina: cero errores y Don Marc dio el visto bueno al día anterior. Después revisé los videos que mandó sobre una biblioteca de piezas para Claude Code; de casi 1900 instalé solo dos: una que valida los flujos de n8n antes de subirlos y un ajuste para gastar menos uso, y queda repetirlo en la otra computadora. Para el caso de estudio de Crating Express elegí las 5 búsquedas fijas de Google y dejé listo el plan de la ficha de Google y las reseñas; ahí encontré que CE no aparece en ningún directorio y que usa dos teléfonos distintos, así que espera el sí de Don Marc.
-
-Luego probé a Marco por Telegram: entendió bien las notas de voz y leyó un PDF completo, pero en una consulta inventó un precio de $260 cuando el cotizador daba $159. Le puse una traba en el código para que ningún monto que no salga del cotizador le llegue al cliente, y la misma traba, pensada para cualquier empresa, en los agentes de comentarios y de chat de G54.
-
-En la tarde retomé Hermes. Como el perfil oficial espera que se apruebe el proyecto de automatización, armé una prueba en mi PC: un asistente para mí con humor y algo de sarcasmo, por ahora llamado Grillo, con el contexto de mi trabajo, Gemini gratis y acceso a archivos, terminal e internet. En las pruebas no mostró secretos, pero la primera vez intentó borrar una carpeta sin preguntar; reforcé la regla y ahora pide permiso. Costó abrirlo porque había quedado instalado dentro de la carpeta privada de la app de Claude, así que lo reinstalé desde mi PowerShell y ya lo tengo andando y en español. Todo quedó subido y el uso semanal está en 22 %.
