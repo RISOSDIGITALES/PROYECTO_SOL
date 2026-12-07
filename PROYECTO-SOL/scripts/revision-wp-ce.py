@@ -23,7 +23,21 @@ chk('envío a n8n activo y con la misma dirección/método/correo', all(z.get(k)
 chk('formulario Contáctenos intacto', api('/contact-form-7/v1/contact-forms/15393')['properties']==copia[15393]['properties'])
 pages_now={p['id']:p['modified_gmt'] for p in api('/wp/v2/pages?per_page=100&context=edit&status=any')}
 pages_bk={p['id']:p['modified_gmt'] for p in json.load(open(BK+'/tipo_page.json',encoding='utf-8'))}
-chk('ninguna página modificada', pages_now==pages_bk, str([i for i in pages_now if pages_now[i]!=pages_bk.get(i)]))
+# Tanda 3: Contáctenos (875) y Preguntas frecuentes (54) cambiaron a propósito (enlace tel:); el resto, intacto.
+A_PROPOSITO = {875, 54}
+chk('ninguna otra página modificada', {i: v for i, v in pages_now.items() if i not in A_PROPOSITO} == {i: v for i, v in pages_bk.items() if i not in A_PROPOSITO}, str([i for i in pages_now if pages_now[i] != pages_bk.get(i) and i not in A_PROPOSITO]))
+for pid, previsto_p in ((875, '[et_pb_blurb title="+1 (786) 558-6007" url="tel:+17865586007" '), (54, '<a href="tel:+17865586007">+1 (786) 558-6007</a></b>')):
+    _c = api(f'/wp/v2/pages/{pid}?context=edit')['content']['raw']
+    _b = [p for p in json.load(open(BK + '/tipo_page.json', encoding='utf-8')) if p['id'] == pid][0]['content']['raw']
+    _sin = _c.replace('url="tel:+17865586007" ', '', 1) if pid == 875 else _c.replace('<a href="tel:+17865586007">+1 (786) 558-6007</a>', '+1 (786) 558-6007', 1)
+    chk(f'página {pid}: solo cambió el enlace tel: (todo lo demás igual a la copia)', previsto_p in _c and _sin == _b)
+for lang, u in (('ES', 'https://cratingexpress.com/contactenos/'), ('EN', 'https://cratingexpress.com/en/contactenos/'), ('ES', 'https://cratingexpress.com/preguntas-mas-frecuentes/'), ('EN', 'https://cratingexpress.com/en/preguntas-mas-frecuentes/')):
+    _h = pub(u)
+    chk(f'{lang}: {u.split(".com/")[1]} tiene el enlace tel: y el pie también', _h.count('href="tel:+17865586007"') >= 2 and 'id="footer-info"' in _h)
+_pie_es = re.search(r'<div id="footer-info">(.*?)</div>', pub('https://cratingexpress.com/'), re.S).group(1)
+_pie_en = re.search(r'<div id="footer-info">(.*?)</div>', pub('https://cratingexpress.com/en/'), re.S).group(1)
+chk('pie ES con enlace y en español', 'Diseñado por' in _pie_es and 'href="tel:+17865586007"' in _pie_es)
+chk('pie EN con enlace y en inglés', 'Designed by' in _pie_en and 'Diseñado' not in _pie_en and 'href="tel:+17865586007"' in _pie_en)
 plug_now=sorted((p['plugin'],p['status'],p['version']) for p in api('/wp/v2/plugins'))
 plug_bk=sorted((p['plugin'],p['status'],p['version']) for p in json.load(open(BK+'/complementos.json',encoding='utf-8')))
 chk('complementos iguales (estado y versión)', plug_now==plug_bk)
