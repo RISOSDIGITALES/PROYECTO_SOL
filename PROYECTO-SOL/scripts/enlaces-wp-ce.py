@@ -38,9 +38,18 @@ PASOS = {
         ('pages', 39, 'button_text="¿Tu que opinas?.."', 'button_text="¿Tú qué opinas?"', 1),
     ],
     't7-cotizacion': [('pages', 50, '<b>😃 Cotización Gratis!..</b>', '<b>😃 ¡Cotización Gratis!</b>', 1)],
+    # Tanda 8 (hallazgo 27): un solo título principal (H1) por página.
+    # Portada: «Las ultimas opiniones…» pasa de H1 a H2, con tilde. Como H1 medía 46 px (más de 980 px de ancho)
+    # y 22 px (980 o menos); el bloque fijaba sus H2 en 44 px en todos los tamaños, así que se le dan esos mismos tamaños.
+    't8-portada-h1': [('pages', 39,
+        'header_2_font_size="44px" text_orientation="center" custom_padding="|10px||10px" header_2_font_size_tablet="" header_2_font_size_phone="" header_2_font_size_last_edited="on|desktop" global_colors_info="{}"]<h1 style="text-align: center;"><span style="color: #ffffff;"><strong>Las ultimas opiniones acerca de nuestro servicio</strong></span></h1>',
+        'header_2_font_size="46px" text_orientation="center" custom_padding="|10px||10px" header_2_font_size_tablet="22px" header_2_font_size_phone="22px" header_2_font_size_last_edited="on|phone" global_colors_info="{}"]<h2 style="text-align: center;"><span style="color: #ffffff;"><strong>Las últimas opiniones acerca de nuestro servicio</strong></span></h2>', 1)],
+    # Entrada «how-much…»: el título ya lo pone el tema; se quita el mismo título repetido al principio del texto.
+    't8-howmuch-h1': [('posts', 16824, '<h1>How Much Do Custom Crates Cost? Guía Completa y Actualizada</h1>\r\n', '', 1)],
 }
 COPIAS = {'tanda5': {('posts', p) for p in LI_POSTS} | {('pages', 1029), ('pages', 54)},
-          'tanda7': {('pages', 1709), ('pages', 39), ('pages', 1029), ('pages', 56), ('pages', 50)}}
+          'tanda7': {('pages', 1709), ('pages', 39), ('pages', 1029), ('pages', 56), ('pages', 50)},
+          'tanda8': {('pages', 39), ('posts', 16824), ('pages', 56), ('pages', 16058), ('pages', 599)}}
 
 
 def req(path, data=None):

@@ -57,7 +57,8 @@ for _tipo, _items in _t5.items():
         chk(f'tanda 5: {_tipo} {_i} = copia previa con solo el enlace corregido', api(f'/wp/v2/{_tipo}s/{_i}?context=edit')['content']['raw'] == _prev)
 _posts_now = {p['id']: p['modified_gmt'] for p in api('/wp/v2/posts?per_page=100&context=edit&status=any')}
 _posts_bk = {p['id']: p['modified_gmt'] for p in json.load(open(BK + '/tipo_post.json', encoding='utf-8'))}
-chk('ninguna otra entrada del blog modificada', {i: v for i, v in _posts_now.items() if i not in _t5['post']} == {i: v for i, v in _posts_bk.items() if i not in _t5['post']})
+_post_a_proposito = set(_t5['post']) | {16824}  # 16824: tanda 8, sin el título repetido
+chk('ninguna otra entrada del blog modificada', {i: v for i, v in _posts_now.items() if i not in _post_a_proposito} == {i: v for i, v in _posts_bk.items() if i not in _post_a_proposito})
 for _u in ('ispm-15-para-embalajes-de-madera/', 'en/ispm-15-para-embalajes-de-madera/', 'testimonios/', 'en/testimonios/', 'preguntas-mas-frecuentes/', 'en/preguntas-mas-frecuentes/', 'cunas-de-madera/', 'en/cunas-de-madera/'):
     _h = pub('https://cratingexpress.com/' + _u)
     chk(f'tanda 5 público: {_u} sin enlaces malos', not any(k in _h for k in ('ru.linkedin.com', 'sitiodemo', 'logismarket', 'href="Cratingexpress01')))
@@ -80,6 +81,20 @@ for _u in ('', 'blog/', 'cotizacion-gratis/', 'crating-express/', 'preguntas-mas
 _t7 = {39: [('button_text="Ver Mas Testimonios"', 'button_text="Ver Más Testimonios"'), ('button_text="¿Tu que opinas?.."', 'button_text="¿Tú qué opinas?"')],
        50: [('<b>😃 Cotización Gratis!..</b>', '<b>😃 ¡Cotización Gratis!</b>')],
        1709: [('button_text="Mas Servicios"', 'button_text="Más Servicios"')]}
+# Tanda 8 (hallazgo 27): los reemplazos exactos salen de enlaces-wp-ce.py (mismo texto que se aplicó).
+_e8 = {}
+exec(open(R + '/PROYECTO-SOL/scripts/enlaces-wp-ce.py', encoding='utf-8').read().split('\ndef req')[0], _e8)
+_t7[39] += [(_v, _n) for _tp, _ii, _v, _n, _k in _e8['PASOS']['t8-portada-h1']]
+for _tp, _ii, _v, _n, _k in _e8['PASOS']['t8-howmuch-h1']:
+    _prev = json.load(open(f'{BK}/post_{_ii}_antes_tanda8.json', encoding='utf-8'))['content']['raw'].replace(_v, _n, 1)
+    chk(f'tanda 8: entrada {_ii} = copia previa sin el título repetido', api(f'/wp/v2/posts/{_ii}?context=edit')['content']['raw'] == _prev)
+for _u, _n1 in (('', 'Cajones de madera a la medida y Embalaje industrial en Miami'), ('en/', 'Custom-made wooden drawers and Industrial Packaging in Miami'),
+                ('how-much-do-custom-crates-cost/', 'How Much Do Custom Crates Cost? Guía Completa y Actualizada'),
+                ('en/how-much-do-custom-crates-cost/', 'How Much Do Custom Crates Cost? Guía Completa y Actualizada')):
+    _hs = [html.unescape(re.sub(r'<[^>]+>', '', _x)).strip() for _x in re.findall(r'<h1\b[^>]*>(.*?)</h1>', pub('https://cratingexpress.com/' + _u), re.S)]
+    chk(f'tanda 8: un solo título principal en /{_u}', _hs == [_n1], str(_hs))
+for _l, _t in (('', 'Las últimas opiniones acerca de nuestro servicio'), ('en/', 'The latest opinions about our service')):
+    chk(f'tanda 8: subtítulo de opiniones en /{_l}', f'<h2 style="text-align: center;"><span style="color: #ffffff;"><strong>{_t}</strong></span></h2>' in pub('https://cratingexpress.com/' + _l))
 for _i, _cambios in _t7.items():
     _prev = json.load(open(f'{BK}/page_{_i}_antes_tanda7.json', encoding='utf-8'))['content']['raw']
     for _v, _n in _cambios:
@@ -96,6 +111,10 @@ for _u, (_es, _en) in _t7pub.items():
     chk(f'tanda 7 EN: botones de /en/{_u}', _btn(pub('https://cratingexpress.com/en/' + _u)) == _en)
 for _l, _t in (('', '😃 ¡Cotización Gratis!'), ('en/', '😃 Free Quote!')):
     chk(f'tanda 7: título de /{_l}cotizacion-gratis/', f'<b>{_t}</b></h1>' in pub('https://cratingexpress.com/' + _l + 'cotizacion-gratis/'))
+# Tanda 8: título de la ventana de salida (módulo global 2144 de la Biblioteca de Divi).
+for _l, _t, _no in (('', '¡Espera!', 'Espera!.'), ('en/', 'Wait!', 'Waiting!.')):
+    _h = pub('https://cratingexpress.com/' + _l)
+    chk(f'tanda 8: ventana de salida de /{_l}', f'<span>{_t}</span></h4>' in _h and _no not in _h)
 plug_now=sorted((p['plugin'],p['status'],p['version']) for p in api('/wp/v2/plugins'))
 plug_bk=sorted((p['plugin'],p['status'],p['version']) for p in json.load(open(BK+'/complementos.json',encoding='utf-8')))
 chk('complementos iguales (estado y versión)', plug_now==plug_bk)
