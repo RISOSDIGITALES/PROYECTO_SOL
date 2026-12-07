@@ -1,5 +1,7 @@
 """Copia de solo lectura del WordPress de Crating Express por la API REST.
-Lee usuario y contraseña de aplicación de .secrets.local.md (WP_CE_USUARIO, WP_CE_APP_PASSWORD).
+El usuario sale de la variable de Windows WP_CE_USUARIO (no es secreto; así el candado no frena
+CLAUDE.md, decidido el 7-dic). La contraseña de aplicación, de .secrets.local.md (WP_CE_APP_PASSWORD).
+En otra computadora: [Environment]::SetEnvironmentVariable("WP_CE_USUARIO", "<usuario>", "User")
 Guarda todo en respaldos-wp-ce/<fecha-hora>/ (fuera de git). No escribe nada en el sitio."""
 import base64, json, os, sys, time, urllib.request, urllib.error, urllib.parse
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -7,7 +9,19 @@ sec = {}
 for l in open(os.path.join(RAIZ, '.secrets.local.md'), encoding='utf-8'):
     if '=' in l and not l.startswith('#'):
         k, v = l.rstrip('\r\n').split('=', 1); sec[k.strip()] = v.strip()
-AUTH = 'Basic ' + base64.b64encode(f"{sec['WP_CE_USUARIO']}:{sec['WP_CE_APP_PASSWORD']}".encode()).decode()
+def _usuario():
+    u = os.environ.get('WP_CE_USUARIO')
+    if not u and os.name == 'nt':
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as k:
+                u = winreg.QueryValueEx(k, 'WP_CE_USUARIO')[0]
+        except OSError:
+            pass
+    if not u:
+        sys.exit('Falta la variable de Windows WP_CE_USUARIO (ver el comentario del principio).')
+    return u
+AUTH = 'Basic ' + base64.b64encode(f"{_usuario()}:{sec['WP_CE_APP_PASSWORD']}".encode()).decode()
 B = 'https://cratingexpress.com/wp-json'
 DEST = os.path.join(RAIZ, 'respaldos-wp-ce', time.strftime('%Y-%m-%d_%H%M'))
 os.makedirs(DEST, exist_ok=True)
