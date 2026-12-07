@@ -26,13 +26,28 @@ chk('envío a n8n activo y con la misma dirección/método/correo', all(z.get(k)
 chk('formulario Contáctenos intacto', api('/contact-form-7/v1/contact-forms/15393')['properties']==copia[15393]['properties'])
 pages_now={p['id']:p['modified_gmt'] for p in api('/wp/v2/pages?per_page=100&context=edit&status=any')}
 pages_bk={p['id']:p['modified_gmt'] for p in json.load(open(BK+'/tipo_page.json',encoding='utf-8'))}
+# Reemplazos exactos de las tandas 8 y 9 (los mismos que aplicó enlaces-wp-ce.py).
+_e8 = {}
+exec(open(R + '/PROYECTO-SOL/scripts/enlaces-wp-ce.py', encoding='utf-8').read().split('\ndef req')[0], _e8)
+_T9 = {}
+for _ps, _lst in _e8['PASOS'].items():
+    if _ps.startswith('t9-'):
+        for _tp, _ii, _v, _n, _k in _lst: _T9.setdefault(_ii, []).append((_v, _n))
+def _sin_t9(i, c):  # deshace en el contenido actual los textos de imágenes de la tanda 9
+    for _v, _n in _T9.get(i, []): c = c.replace(_n, _v, 1)
+    return c
+# Tanda 9: cada página = su copia previa con solo los textos de imágenes agregados.
+for _ii, _cs in _T9.items():
+    _prev = json.load(open(f'{BK}/page_{_ii}_antes_tanda9.json', encoding='utf-8'))['content']['raw']
+    for _v, _n in _cs: _prev = _prev.replace(_v, _n, 1)
+    chk(f'tanda 9: página {_ii} = copia previa con solo {len(_cs)} texto(s) de imagen agregados', api(f'/wp/v2/pages/{_ii}?context=edit')['content']['raw'] == _prev)
 # Tanda 3: Contáctenos (875) y Preguntas frecuentes (54) cambiaron a propósito (enlace tel:); el resto, intacto.
-A_PROPOSITO = {875, 54, 1029, 16120, 39, 50, 1709}  # 1029 (Testimonios): tanda 5, sin enlace a sitiodemo; 16120: tanda 6, guardada sin cambios para el noindex; 39, 50, 1709: tanda 7 (textos de botones y título)
+A_PROPOSITO = {875, 54, 1029, 16120, 39, 50, 1709, 599, 46}  # 1029 (Testimonios): tanda 5, sin enlace a sitiodemo; 16120: tanda 6, guardada sin cambios para el noindex; 39, 50, 1709: tanda 7 (textos de botones y título); 599, 46: tanda 9 (textos de imágenes)
 _p16120 = api('/wp/v2/pages/16120?context=edit')
 chk('página 16120: sigue vacía y con el mismo título', _p16120['content']['raw'] == '' and _p16120['title']['raw'] == 'Cajones y Refuerzos' and _p16120['status'] == 'publish')
 chk('ninguna otra página modificada', {i: v for i, v in pages_now.items() if i not in A_PROPOSITO} == {i: v for i, v in pages_bk.items() if i not in A_PROPOSITO}, str([i for i in pages_now if pages_now[i] != pages_bk.get(i) and i not in A_PROPOSITO]))
 for pid, previsto_p in ((875, '[et_pb_blurb title="+1 (786) 558-6007" url="tel:+17865586007" '), (54, '<a href="tel:+17865586007">+1 (786) 558-6007</a></b>')):
-    _c = api(f'/wp/v2/pages/{pid}?context=edit')['content']['raw']
+    _c = _sin_t9(pid, api(f'/wp/v2/pages/{pid}?context=edit')['content']['raw'])
     _b = [p for p in json.load(open(BK + '/tipo_page.json', encoding='utf-8')) if p['id'] == pid][0]['content']['raw']
     _sin = _c.replace('url="tel:+17865586007" ', '', 1) if pid == 875 else _c.replace('<a href="tel:+17865586007">+1 (786) 558-6007</a>', '+1 (786) 558-6007', 1)
     if pid == 54:  # tanda 5: los 2 enlaces de logismarket (artículo que ya no existe) van a la norma oficial
@@ -54,7 +69,8 @@ for _tipo, _items in _t5.items():
     for _i, _cs in _items.items():
         _prev = json.load(open(f'{BK}/{_tipo}_{_i}_antes_tanda5.json', encoding='utf-8'))['content']['raw']
         for _a, _b2 in _cs: _prev = _prev.replace(_a, _b2)
-        chk(f'tanda 5: {_tipo} {_i} = copia previa con solo el enlace corregido', api(f'/wp/v2/{_tipo}s/{_i}?context=edit')['content']['raw'] == _prev)
+        _act = api(f'/wp/v2/{_tipo}s/{_i}?context=edit')['content']['raw']
+        chk(f'tanda 5: {_tipo} {_i} = copia previa con solo el enlace corregido', (_sin_t9(_i, _act) if _tipo == 'page' else _act) == _prev)
 _posts_now = {p['id']: p['modified_gmt'] for p in api('/wp/v2/posts?per_page=100&context=edit&status=any')}
 _posts_bk = {p['id']: p['modified_gmt'] for p in json.load(open(BK + '/tipo_post.json', encoding='utf-8'))}
 _post_a_proposito = set(_t5['post']) | {16824}  # 16824: tanda 8, sin el título repetido
@@ -82,8 +98,6 @@ _t7 = {39: [('button_text="Ver Mas Testimonios"', 'button_text="Ver Más Testimo
        50: [('<b>😃 Cotización Gratis!..</b>', '<b>😃 ¡Cotización Gratis!</b>')],
        1709: [('button_text="Mas Servicios"', 'button_text="Más Servicios"')]}
 # Tanda 8 (hallazgo 27): los reemplazos exactos salen de enlaces-wp-ce.py (mismo texto que se aplicó).
-_e8 = {}
-exec(open(R + '/PROYECTO-SOL/scripts/enlaces-wp-ce.py', encoding='utf-8').read().split('\ndef req')[0], _e8)
 _t7[39] += [(_v, _n) for _tp, _ii, _v, _n, _k in _e8['PASOS']['t8-portada-h1']]
 for _tp, _ii, _v, _n, _k in _e8['PASOS']['t8-howmuch-h1']:
     _prev = json.load(open(f'{BK}/post_{_ii}_antes_tanda8.json', encoding='utf-8'))['content']['raw'].replace(_v, _n, 1)
@@ -99,7 +113,7 @@ for _i, _cambios in _t7.items():
     _prev = json.load(open(f'{BK}/page_{_i}_antes_tanda7.json', encoding='utf-8'))['content']['raw']
     for _v, _n in _cambios:
         _prev = _prev.replace(_v, _n, 1)
-    chk(f'tanda 7: página {_i} = copia previa con solo los textos corregidos', api(f'/wp/v2/pages/{_i}?context=edit')['content']['raw'] == _prev)
+    chk(f'tanda 7: página {_i} = copia previa con solo los textos corregidos', _sin_t9(_i, api(f'/wp/v2/pages/{_i}?context=edit')['content']['raw']) == _prev)
 _btn = lambda h: [html.unescape(m.strip()) for m in re.findall(r'<a[^>]*class="[^"]*et_pb_(?:button|promo_button)[^"]*"[^>]*>(.*?)</a>', h, re.S)]
 _t7pub = {'': (['¡Cotización Gratis!', 'Más Servicios', '¡Cotización Gratis!', 'Ver Más Testimonios', '¿Tú qué opinas?', '😃 ¡Cotización Gratis!'],
                ['Free Quote!', 'More Services', 'Free Quote!', 'See More Testimonials', 'What do you think?', '😃 Free Quote!']),
@@ -111,6 +125,19 @@ for _u, (_es, _en) in _t7pub.items():
     chk(f'tanda 7 EN: botones de /en/{_u}', _btn(pub('https://cratingexpress.com/en/' + _u)) == _en)
 for _l, _t in (('', '😃 ¡Cotización Gratis!'), ('en/', '😃 Free Quote!')):
     chk(f'tanda 7: título de /{_l}cotizacion-gratis/', f'<b>{_t}</b></h1>' in pub('https://cratingexpress.com/' + _l + 'cotizacion-gratis/'))
+# Tanda 9: ninguna imagen sin texto alternativo en las páginas tocadas (ES y EN; la de Privacidad es una imagen rota, aparte).
+for _u in ('', 'contactenos/', 'terminos-y-condiciones/', 'cotizacion-gratis/', 'madera-tratada-ispm-15/', 'testimonios/',
+           'how-much-do-custom-crates-cost/', 'embalajes-madera-miami-obras-arte/', 'embalaje-militar-madera-ht-ispm-15/'):
+    for _l in ('', 'en/'):
+        _sin_alt = [t for t in re.findall(r'<img\b[^>]*>', pub('https://cratingexpress.com/' + _l + _u)) if not re.search(r'\balt="[^"]+"', t)]
+        chk(f'tanda 9: /{_l}{_u} sin imágenes sin texto', not _sin_alt, str(_sin_alt)[:200])
+_m9 = {}
+exec(open(R + '/PROYECTO-SOL/scripts/alt-media-wp-ce.py', encoding='utf-8').read().split('\ndef req')[0], _m9)
+_mbk = json.load(open(_m9['COPIA'], encoding='utf-8'))
+for _id, (_es, _en) in _m9['ALT'].items():
+    _f = api(f'/wp/v2/media/{_id}?context=edit')
+    _dif = [k for k in _f if k not in ('alt_text', 'modified', 'modified_gmt', '_links', 'description', 'slug', 'link') and _f[k] != _mbk[str(_id)].get(k)]
+    chk(f'tanda 9: imagen {_id} de la biblioteca con su texto y nada más cambiado', _f['alt_text'] == _es and not _dif and _f['description']['raw'] == _mbk[str(_id)]['description']['raw'], str(_dif))
 # Tanda 8: título de la ventana de salida (módulo global 2144 de la Biblioteca de Divi).
 for _l, _t, _no in (('', '¡Espera!', 'Espera!.'), ('en/', 'Wait!', 'Waiting!.')):
     _h = pub('https://cratingexpress.com/' + _l)

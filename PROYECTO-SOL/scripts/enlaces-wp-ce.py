@@ -46,10 +46,32 @@ PASOS = {
         'header_2_font_size="46px" text_orientation="center" custom_padding="|10px||10px" header_2_font_size_tablet="22px" header_2_font_size_phone="22px" header_2_font_size_last_edited="on|phone" global_colors_info="{}"]<h2 style="text-align: center;"><span style="color: #ffffff;"><strong>Las últimas opiniones acerca de nuestro servicio</strong></span></h2>', 1)],
     # Entrada «how-much…»: el título ya lo pone el tema; se quita el mismo título repetido al principio del texto.
     't8-howmuch-h1': [('posts', 16824, '<h1>How Much Do Custom Crates Cost? Guía Completa y Actualizada</h1>\r\n', '', 1)],
+    # Tanda 9 (hallazgo 29): texto alternativo de imágenes puestas dentro de las páginas (Divi no usa el de la biblioteca).
+    # TranslatePress no traduce los textos de imágenes en este sitio (ningún alt existente sale en inglés): quedan en español.
 }
+_U = 'https://cratingexpress.com/wp-content/uploads/'
+for _paso, _tipo, _id, _attr, _archivo, _alt in [
+        ('t9-portada', 'pages', 39, 'image', '2018/12/puntualidad-en-crating-express-1.gif', 'Icono de cronómetro: puntualidad'),
+        ('t9-portada', 'pages', 39, 'image', '2018/12/ahorrar-en-cajas-de-embalaje.png', 'Icono de alcancía: ahorro en cajas de embalaje'),
+        ('t9-portada', 'pages', 39, 'image', '2018/12/cajas-de-embalaje-a-la-medida.png', 'Icono de cinta métrica y plano: cajas a la medida'),
+        ('t9-contacto', 'pages', 875, 'image', '2018/12/email-cratingexpress.png', 'Icono de correo electrónico'),
+        ('t9-terminos', 'pages', 599, 'src', '2019/11/Crating-company-Cotizacion-gratis-para-ti.jpg', 'Carpintero de Crating Express con una tabla de madera'),
+        ('t9-cotizacion', 'pages', 50, 'src', '2019/01/Precios-bajos-de-embalae-de-madera.jpg', 'Embalajes y carpintería con madera: servicio a tiempo y precios bajos'),
+        ('t9-madera-tratada', 'pages', 46, 'src', '2018/10/certificado3.png', 'Sello de madera tratada HT según la norma ISPM-15'),
+        ('t9-madera-tratada', 'pages', 46, 'src', '2018/10/certificado2.png', 'Sello Export Certified HT ISPM 15 de Crating Express')]:
+    PASOS.setdefault(_paso, []).append((_tipo, _id, f'{_attr}="{_U}{_archivo}"', f'{_attr}="{_U}{_archivo}" alt="{_alt}"', 1))
+for _archivo, _alt in [('meojres-votos-300x63.png', 'Calificación de 5 estrellas'), ('logos-de-empres.jpg', 'Cliente de Crating Express'),
+                       ('logos-de-empres0.jpg', 'Vector Management Group'), ('logos-de-empres1.jpg', 'GAP Forwarding Inc.'),
+                       ('logos-de-empres2.jpg', 'Cargo Management Group'), ('logos-de-empres3.jpg', 'Equipsa, Inc.'),
+                       ('logos-de-empres4.jpg', 'Miami Digital, Inc.'), ('logos-de-empres5.jpg', 'Crowley'),
+                       ('logos-de-empres6.jpg', 'Global Cargo'), ('logos-de-empres7.jpg', 'Interworld Freight'),
+                       ('logos-de-empres8.jpg', 'ADCOM Worldwide'), ('logos-de-empres9.jpg', 'Facey Consumer'),
+                       ('bg_head_top_logo.jpg', 'IFS'), ('logos-de-empres212.jpg', 'Oxycargo Corporation')]:
+    PASOS.setdefault('t9-testimonios', []).append(('pages', 1029, f'/2018/12/{_archivo}" alt=""', f'/2018/12/{_archivo}" alt="{_alt}"', 1))
 COPIAS = {'tanda5': {('posts', p) for p in LI_POSTS} | {('pages', 1029), ('pages', 54)},
           'tanda7': {('pages', 1709), ('pages', 39), ('pages', 1029), ('pages', 56), ('pages', 50)},
-          'tanda8': {('pages', 39), ('posts', 16824), ('pages', 56), ('pages', 16058), ('pages', 599)}}
+          'tanda8': {('pages', 39), ('posts', 16824), ('pages', 56), ('pages', 16058), ('pages', 599)},
+          'tanda9': {('pages', 39), ('pages', 875), ('pages', 599), ('pages', 50), ('pages', 46), ('pages', 1029)}}
 
 
 def req(path, data=None):
