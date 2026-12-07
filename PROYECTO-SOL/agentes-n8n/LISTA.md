@@ -1,4 +1,4 @@
-# Agentes de n8n — copia del 2026-12-05
+# Agentes de n8n — copia del 2026-12-07
 
 Generado con `python PROYECTO-SOL/scripts/exportar-agentes.py`. Secretos tapados (`REDACTED_...`);
 los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` ni `staticData`.
@@ -43,7 +43,7 @@ los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` 
 | CE Telegram Engine — Marco | `HaSG63Q9C2tGOLH3` | sí | 2026-12-05 | [ce-telegram-engine-marco.json](marco-crating-express/ce-telegram-engine-marco.json) |
 | CE WhatsApp Engine — Marco | `zAhV8gEsXD8dCrXq` | sí | 2026-12-05 | [ce-whatsapp-engine-marco.json](marco-crating-express/ce-whatsapp-engine-marco.json) |
 | Marco CE — 01 Clasificador | `1PXcg3dOQBt8hrrT` | sí | 2026-12-05 | [marco-ce-01-clasificador.json](marco-crating-express/marco-ce-01-clasificador.json) |
-| Marco CE — 02 Contexto y Lead | `s1Z7jKoFzy5x7XvC` | sí | 2026-11-17 | [marco-ce-02-contexto-y-lead.json](marco-crating-express/marco-ce-02-contexto-y-lead.json) |
+| Marco CE — 02 Contexto y Lead | `s1Z7jKoFzy5x7XvC` | sí | 2026-12-07 | [marco-ce-02-contexto-y-lead.json](marco-crating-express/marco-ce-02-contexto-y-lead.json) |
 | Marco CE — 03 Generador IA | `J8qbKOF7t4GnhRDT` | sí | 2026-12-05 | [marco-ce-03-generador-ia.json](marco-crating-express/marco-ce-03-generador-ia.json) |
 | Marco CE — 05 Guardar Lead | `PqbfMghL0E7xKflC` | sí | 2026-11-17 | [marco-ce-05-guardar-lead.json](marco-crating-express/marco-ce-05-guardar-lead.json) |
 | Marco CE — 06 Procesador de Medios | `5GU89AeWsBZ86FWa` | sí | 2026-11-17 | [marco-ce-06-procesador-de-medios.json](marco-crating-express/marco-ce-06-procesador-de-medios.json) |
