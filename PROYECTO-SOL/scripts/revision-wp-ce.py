@@ -114,7 +114,7 @@ _t7[39] += [(_v, _n) for _tp, _ii, _v, _n, _k in _e8['PASOS']['t8-portada-h1']]
 for _tp, _ii, _v, _n, _k in _e8['PASOS']['t8-howmuch-h1']:
     _prev = _con_t10('posts', _ii, json.load(open(f'{BK}/post_{_ii}_antes_tanda8.json', encoding='utf-8'))['content']['raw'].replace(_v, _n, 1))
     chk(f'tanda 8: entrada {_ii} = copia previa sin el título repetido', api(f'/wp/v2/posts/{_ii}?context=edit')['content']['raw'] == _prev)
-for _u, _n1 in (('', 'Cajones de madera a la medida y Embalaje industrial en Miami'), ('en/', 'Custom-made wooden drawers and Industrial Packaging in Miami'),
+for _u, _n1 in (('', 'Cajones de madera a la medida y Embalaje industrial en Miami'), ('en/', 'Custom-made wooden crates and Industrial Packaging in Miami'),  # tanda 11: «drawers» → «crates»
                 ('how-much-do-custom-crates-cost/', 'How Much Do Custom Crates Cost? Guía Completa y Actualizada'),
                 ('en/how-much-do-custom-crates-cost/', 'How Much Do Custom Crates Cost? Guía Completa y Actualizada')):
     _hs = [html.unescape(re.sub(r'<[^>]+>', '', _x)).strip() for _x in re.findall(r'<h1\b[^>]*>(.*?)</h1>', pub('https://cratingexpress.com/' + _u), re.S)]
@@ -144,6 +144,11 @@ for _u in ('', 'contactenos/', 'terminos-y-condiciones/', 'cotizacion-gratis/', 
     for _l in ('', 'en/'):
         _sin_alt = [t for t in re.findall(r'<img\b[^>]*>', pub('https://cratingexpress.com/' + _l + _u)) if not re.search(r'\balt="[^"]+"', t)]
         chk(f'tanda 9: /{_l}{_u} sin imágenes sin texto', not _sin_alt, str(_sin_alt)[:200])
+# Tanda 11: «Términos» con tilde en el título y la descripción para Google (Rank Math), ES y EN.
+for _l in ('', 'en/'):
+    _h = pub('https://cratingexpress.com/' + _l + 'terminos-y-condiciones/')
+    chk(f'tanda 11: título de /{_l}terminos-y-condiciones/ con tilde', '<title>Términos y condiciones - Crating Express</title>' in _h
+        and 'content="Términos y condiciones de Crating Express para la elaboración de sus embalajes de madera para exportación."' in _h and 'Terminos y condiciones -' not in _h)
 # Tanda 10: ninguna página pública (ES ni EN) enlaza a las direcciones viejas que redirigían o daban 404 en inglés.
 _viejos = ('ispm15-para-embalajes-de-madera', 'jaulas-de-madera-para-embalaje', 'galeria-de-servicios', 'cajas-de-embalaje-al-por-mayor', 'cratingexpress.com/contact"', 'cratingexpress.com/en/contact"')
 for _u in ('', 'cajas-de-madera-embalaje/', 'tipos-de-embalaje-de-madera/', 'preguntas-mas-frecuentes/', 'how-much-do-custom-crates-cost/',
