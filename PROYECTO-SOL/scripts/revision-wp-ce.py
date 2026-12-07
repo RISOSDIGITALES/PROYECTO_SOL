@@ -27,12 +27,15 @@ chk('formulario Contáctenos intacto', api('/contact-form-7/v1/contact-forms/153
 pages_now={p['id']:p['modified_gmt'] for p in api('/wp/v2/pages?per_page=100&context=edit&status=any')}
 pages_bk={p['id']:p['modified_gmt'] for p in json.load(open(BK+'/tipo_page.json',encoding='utf-8'))}
 # Tanda 3: Contáctenos (875) y Preguntas frecuentes (54) cambiaron a propósito (enlace tel:); el resto, intacto.
-A_PROPOSITO = {875, 54}
+A_PROPOSITO = {875, 54, 1029}  # 1029 (Testimonios): tanda 5, sin enlace a sitiodemo
 chk('ninguna otra página modificada', {i: v for i, v in pages_now.items() if i not in A_PROPOSITO} == {i: v for i, v in pages_bk.items() if i not in A_PROPOSITO}, str([i for i in pages_now if pages_now[i] != pages_bk.get(i) and i not in A_PROPOSITO]))
 for pid, previsto_p in ((875, '[et_pb_blurb title="+1 (786) 558-6007" url="tel:+17865586007" '), (54, '<a href="tel:+17865586007">+1 (786) 558-6007</a></b>')):
     _c = api(f'/wp/v2/pages/{pid}?context=edit')['content']['raw']
     _b = [p for p in json.load(open(BK + '/tipo_page.json', encoding='utf-8')) if p['id'] == pid][0]['content']['raw']
     _sin = _c.replace('url="tel:+17865586007" ', '', 1) if pid == 875 else _c.replace('<a href="tel:+17865586007">+1 (786) 558-6007</a>', '+1 (786) 558-6007', 1)
+    if pid == 54:  # tanda 5: los 2 enlaces de logismarket (artículo que ya no existe) van a la norma oficial
+        for _v in ('https://www.logismarket.es/blog/normas-nimf-15-ispm-15-paises?srsltid=AfmBOooMZ6OiR3BOrh6luM6c6L8mr1QupK02ZWa0jEB-kyT8rK9t0sty', 'https://www.logismarket.es/blog/normas-nimf-15-ispm-15-paises?srsltid=AfmBOorjur9I-9BJLRGW7ZCFoR1bW_KaKnnAOM4is86hNRVJwc7b6PbV'):
+            _sin = _sin.replace('https://www.ippc.int/es/publications/640/', _v, 1)
     chk(f'página {pid}: solo cambió el enlace tel: (todo lo demás igual a la copia)', previsto_p in _c and _sin == _b)
 for lang, u in (('ES', 'https://cratingexpress.com/contactenos/'), ('EN', 'https://cratingexpress.com/en/contactenos/'), ('ES', 'https://cratingexpress.com/preguntas-mas-frecuentes/'), ('EN', 'https://cratingexpress.com/en/preguntas-mas-frecuentes/')):
     _h = pub(u)
@@ -41,6 +44,21 @@ _pie_es = re.search(r'<div id="footer-info">(.*?)</div>', pub('https://cratingex
 _pie_en = re.search(r'<div id="footer-info">(.*?)</div>', pub('https://cratingexpress.com/en/'), re.S).group(1)
 chk('pie ES con enlace y en español', 'Diseñado por' in _pie_es and 'href="tel:+17865586007"' in _pie_es)
 chk('pie EN con enlace y en inglés', 'Designed by' in _pie_en and 'Diseñado' not in _pie_en and 'href="tel:+17865586007"' in _pie_en)
+# Tanda 5: enlaces malos. Cada página/entrada tocada = su copia previa con solo el enlace cambiado; ninguna otra entrada cambió.
+_t5 = {'page': {1029: [(' url="http://www.sitiodemo.com" url_new_window="on"', '')]}, 'post': {15664: [('<a href="Cratingexpress01@gmail.com">', '<a href="mailto:cratingexpress01@gmail.com">')]}}
+_LI = [244, 363, 365, 367, 369, 1786, 15587, 15615, 15633, 15664, 15757, 15890, 15932, 15979, 16007, 16131, 16217]
+for _p in _LI: _t5['post'].setdefault(_p, []).append(('https://ru.linkedin.com/company/cratingexpres-crating-company', 'https://www.linkedin.com/company/cratingexpres-crating-company'))
+for _tipo, _items in _t5.items():
+    for _i, _cs in _items.items():
+        _prev = json.load(open(f'{BK}/{_tipo}_{_i}_antes_tanda5.json', encoding='utf-8'))['content']['raw']
+        for _a, _b2 in _cs: _prev = _prev.replace(_a, _b2)
+        chk(f'tanda 5: {_tipo} {_i} = copia previa con solo el enlace corregido', api(f'/wp/v2/{_tipo}s/{_i}?context=edit')['content']['raw'] == _prev)
+_posts_now = {p['id']: p['modified_gmt'] for p in api('/wp/v2/posts?per_page=100&context=edit&status=any')}
+_posts_bk = {p['id']: p['modified_gmt'] for p in json.load(open(BK + '/tipo_post.json', encoding='utf-8'))}
+chk('ninguna otra entrada del blog modificada', {i: v for i, v in _posts_now.items() if i not in _t5['post']} == {i: v for i, v in _posts_bk.items() if i not in _t5['post']})
+for _u in ('ispm-15-para-embalajes-de-madera/', 'en/ispm-15-para-embalajes-de-madera/', 'testimonios/', 'en/testimonios/', 'preguntas-mas-frecuentes/', 'en/preguntas-mas-frecuentes/', 'cunas-de-madera/', 'en/cunas-de-madera/'):
+    _h = pub('https://cratingexpress.com/' + _u)
+    chk(f'tanda 5 público: {_u} sin enlaces malos', not any(k in _h for k in ('ru.linkedin.com', 'sitiodemo', 'logismarket', 'href="Cratingexpress01')))
 plug_now=sorted((p['plugin'],p['status'],p['version']) for p in api('/wp/v2/plugins'))
 plug_bk=sorted((p['plugin'],p['status'],p['version']) for p in json.load(open(BK+'/complementos.json',encoding='utf-8')))
 chk('complementos iguales (estado y versión)', plug_now==plug_bk)

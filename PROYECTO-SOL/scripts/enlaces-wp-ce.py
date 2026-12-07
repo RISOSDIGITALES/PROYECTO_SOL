@@ -1,0 +1,81 @@
+"""Tanda 5 del sitio de CE: corrige enlaces malos dentro del contenido de páginas y entradas.
+
+Uso:
+  python -X utf8 enlaces-wp-ce.py copia            -> guarda el estado actual (solo lectura)
+  python -X utf8 enlaces-wp-ce.py ver  <paso>      -> muestra qué cambiaría, sin tocar nada
+  python -X utf8 enlaces-wp-ce.py hacer <paso>     -> aplica el paso y comprueba el resultado
+
+Cada cambio reemplaza un texto exacto (con la cantidad de apariciones esperada) y después
+comprueba que el contenido guardado sea idéntico al previsto: lo único distinto es el enlace.
+Nunca se usa para formularios de Contact Form 7 (eso solo desde el panel).
+"""
+import json, sys, time, urllib.request
+
+R = 'C:/SOLANGE RESPALDOS/PROYECTO_SOL GIT RESPALDO'
+BK = R + '/respaldos-wp-ce/2026-12-07_0808'
+g = {'__file__': R + '/PROYECTO-SOL/scripts/respaldo-wp-ce.py'}
+exec(open(g['__file__'], encoding='utf-8').read().split('DEST =')[0], g)
+AUTH, B = g['AUTH'], g['B']
+
+LI_POSTS = [244, 363, 365, 367, 369, 1786, 15587, 15615, 15633, 15664, 15757, 15890, 15932, 15979, 16007, 16131, 16217]
+PASOS = {
+    # paso: [(tipo, id, viejo, nuevo, veces)]
+    'correo': [('posts', 15664, '<a href="Cratingexpress01@gmail.com">', '<a href="mailto:cratingexpress01@gmail.com">', 1)],
+    'sitiodemo': [('pages', 1029, ' url="http://www.sitiodemo.com" url_new_window="on"', '', 1)],
+    'logismarket': [
+        ('pages', 54, 'https://www.logismarket.es/blog/normas-nimf-15-ispm-15-paises?srsltid=AfmBOooMZ6OiR3BOrh6luM6c6L8mr1QupK02ZWa0jEB-kyT8rK9t0sty', 'https://www.ippc.int/es/publications/640/', 1),
+        ('pages', 54, 'https://www.logismarket.es/blog/normas-nimf-15-ispm-15-paises?srsltid=AfmBOorjur9I-9BJLRGW7ZCFoR1bW_KaKnnAOM4is86hNRVJwc7b6PbV', 'https://www.ippc.int/es/publications/640/', 1),
+    ],
+    'linkedin': [('posts', p, 'https://ru.linkedin.com/company/cratingexpres-crating-company', 'https://www.linkedin.com/company/cratingexpres-crating-company', 1) for p in LI_POSTS],
+}
+
+
+def req(path, data=None):
+    url = B + path + ('&' if '?' in path else '?') + 'nc=%d' % time.time()
+    body = json.dumps(data).encode() if data is not None else None
+    r = urllib.request.Request(url, data=body, method='POST' if data is not None else 'GET',
+                               headers={'Authorization': AUTH, 'User-Agent': 'respaldo-local', 'Content-Type': 'application/json'})
+    return json.load(urllib.request.urlopen(r, timeout=90))
+
+
+def raw(tipo, i):
+    return req(f'/wp/v2/{tipo}/{i}?context=edit')['content']['raw']
+
+
+def main():
+    accion = sys.argv[1]
+    if accion == 'copia':
+        ids = {('posts', p) for p in LI_POSTS} | {('pages', 1029), ('pages', 54)}
+        for tipo, i in sorted(ids):
+            d = req(f'/wp/v2/{tipo}/{i}?context=edit')
+            json.dump(d, open(f'{BK}/{tipo[:-1]}_{i}_antes_tanda5.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            print('copia', tipo, i, d['modified_gmt'], len(d['content']['raw']))
+        return
+    paso = sys.argv[2]
+    ok = True
+    por_item = {}
+    for tipo, i, viejo, nuevo, veces in PASOS[paso]:
+        por_item.setdefault((tipo, i), []).append((viejo, nuevo, veces))
+    for (tipo, i), cambios in por_item.items():
+        actual = raw(tipo, i)
+        previsto = actual
+        for viejo, nuevo, veces in cambios:
+            n = previsto.count(viejo)
+            if n != veces:
+                print(f'FALLA {tipo} {i}: "{viejo[:60]}" aparece {n} veces (se esperaban {veces}); no se toca')
+                ok = False
+                break
+            previsto = previsto.replace(viejo, nuevo)
+        else:
+            if accion == 'ver':
+                print(f'OK   {tipo} {i}: {len(cambios)} cambio(s) listos')
+                continue
+            req(f'/wp/v2/{tipo}/{i}', {'content': previsto})
+            guardado = raw(tipo, i)
+            igual = guardado == previsto
+            ok &= igual
+            print(('OK   ' if igual else 'FALLA'), tipo, i, 'guardado = previsto' if igual else 'EL CONTENIDO GUARDADO NO ES EL PREVISTO')
+    print('\nRESULTADO:', 'TODO BIEN' if ok else 'HAY FALLAS')
+
+
+main()
