@@ -59,6 +59,14 @@ chk('ninguna otra entrada del blog modificada', {i: v for i, v in _posts_now.ite
 for _u in ('ispm-15-para-embalajes-de-madera/', 'en/ispm-15-para-embalajes-de-madera/', 'testimonios/', 'en/testimonios/', 'preguntas-mas-frecuentes/', 'en/preguntas-mas-frecuentes/', 'cunas-de-madera/', 'en/cunas-de-madera/'):
     _h = pub('https://cratingexpress.com/' + _u)
     chk(f'tanda 5 público: {_u} sin enlaces malos', not any(k in _h for k in ('ru.linkedin.com', 'sitiodemo', 'logismarket', 'href="Cratingexpress01')))
+# Tanda 6: títulos de Google sin emojis (Rank Math). La descripción de cada página sigue igual.
+_t6 = {'blog/': ('Blog - Noticias, Tips y Buenas Prácticas de Embalaje de Madera', 'Blog para actualizarte sobre embalajes de madera.'),
+       'cotizacion-gratis/': ('Cotización Gratis - Crating Express', 'Cotización gratis ahora. Completa nuestro formulario')}
+for _u, (_tit, _desc) in _t6.items():
+    for _l in ('', 'en/'):
+        _h = pub('https://cratingexpress.com/' + _l + _u)
+        _tt = re.search(r'<title>([^<]*)</title>', _h)
+        chk(f'tanda 6: título de /{_l}{_u} sin emoji', bool(_tt) and _tt.group(1) == _tit and f'og:title" content="{_tit}"' in _h and _desc in _h, _tt.group(1) if _tt else 'sin título')
 plug_now=sorted((p['plugin'],p['status'],p['version']) for p in api('/wp/v2/plugins'))
 plug_bk=sorted((p['plugin'],p['status'],p['version']) for p in json.load(open(BK+'/complementos.json',encoding='utf-8')))
 chk('complementos iguales (estado y versión)', plug_now==plug_bk)
