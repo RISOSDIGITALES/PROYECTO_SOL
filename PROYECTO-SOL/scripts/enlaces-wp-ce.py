@@ -1,7 +1,7 @@
 """Tanda 5 del sitio de CE: corrige enlaces malos dentro del contenido de páginas y entradas.
 
 Uso:
-  python -X utf8 enlaces-wp-ce.py copia            -> guarda el estado actual (solo lectura)
+  python -X utf8 enlaces-wp-ce.py copia [tanda5|tanda7] -> guarda el estado actual (solo lectura)
   python -X utf8 enlaces-wp-ce.py ver  <paso>      -> muestra qué cambiaría, sin tocar nada
   python -X utf8 enlaces-wp-ce.py hacer <paso>     -> aplica el paso y comprueba el resultado
 
@@ -27,7 +27,20 @@ PASOS = {
         ('pages', 54, 'https://www.logismarket.es/blog/normas-nimf-15-ispm-15-paises?srsltid=AfmBOorjur9I-9BJLRGW7ZCFoR1bW_KaKnnAOM4is86hNRVJwc7b6PbV', 'https://www.ippc.int/es/publications/640/', 1),
     ],
     'linkedin': [('posts', p, 'https://ru.linkedin.com/company/cratingexpres-crating-company', 'https://www.linkedin.com/company/cratingexpres-crating-company', 1) for p in LI_POSTS],
+    # Tanda 7: errores de escritura en botones y títulos (el inglés va aparte, en TranslatePress).
+    # Ojo: los botones con global_module="..." se muestran desde la Biblioteca de Divi (no la expone la API):
+    # «Mas Servicios» (1609), «Cotización Gratis!.» (1610), la cinta «😃 Cotización Gratis!.» (sección 2144),
+    # «Cotización Gratis!» (1730). Esos se editan en el panel; acá solo lo que es propio de cada página.
+    # t7-gracias tocó la copia del módulo 1609 dentro de la página 1709: no se ve, pero queda igual a la biblioteca.
+    't7-gracias': [('pages', 1709, 'button_text="Mas Servicios"', 'button_text="Más Servicios"', 1)],
+    't7-portada': [
+        ('pages', 39, 'button_text="Ver Mas Testimonios"', 'button_text="Ver Más Testimonios"', 1),
+        ('pages', 39, 'button_text="¿Tu que opinas?.."', 'button_text="¿Tú qué opinas?"', 1),
+    ],
+    't7-cotizacion': [('pages', 50, '<b>😃 Cotización Gratis!..</b>', '<b>😃 ¡Cotización Gratis!</b>', 1)],
 }
+COPIAS = {'tanda5': {('posts', p) for p in LI_POSTS} | {('pages', 1029), ('pages', 54)},
+          'tanda7': {('pages', 1709), ('pages', 39), ('pages', 1029), ('pages', 56), ('pages', 50)}}
 
 
 def req(path, data=None):
@@ -45,10 +58,10 @@ def raw(tipo, i):
 def main():
     accion = sys.argv[1]
     if accion == 'copia':
-        ids = {('posts', p) for p in LI_POSTS} | {('pages', 1029), ('pages', 54)}
-        for tipo, i in sorted(ids):
+        tanda = sys.argv[2] if len(sys.argv) > 2 else 'tanda5'
+        for tipo, i in sorted(COPIAS[tanda]):
             d = req(f'/wp/v2/{tipo}/{i}?context=edit')
-            json.dump(d, open(f'{BK}/{tipo[:-1]}_{i}_antes_tanda5.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            json.dump(d, open(f'{BK}/{tipo[:-1]}_{i}_antes_{tanda}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
             print('copia', tipo, i, d['modified_gmt'], len(d['content']['raw']))
         return
     paso = sys.argv[2]

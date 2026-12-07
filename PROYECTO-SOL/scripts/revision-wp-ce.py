@@ -1,5 +1,5 @@
 """Revisión completa del sitio tras cada cambio: compara contra la copia de la mañana."""
-import json, re, time, urllib.request, sys
+import json, re, time, urllib.request, sys, html
 R='C:/SOLANGE RESPALDOS/PROYECTO_SOL GIT RESPALDO'; BK=R+'/respaldos-wp-ce/2026-12-07_0808'
 g={'__file__':R+'/PROYECTO-SOL/scripts/respaldo-wp-ce.py'}
 exec(open(g['__file__'],encoding='utf-8').read().split('DEST =')[0], g); AUTH,B=g['AUTH'],g['B']
@@ -12,7 +12,7 @@ def chk(nombre, cond, extra=''):
     global ok; ok&=bool(cond); print(('OK   ' if cond else 'FALLA'), nombre, extra)
 copia={x['id']:x for x in json.load(open(BK+'/cf7_formularios.json',encoding='utf-8'))}
 desp=json.load(open(BK+'/cf7_15397_despues_tanda1.json',encoding='utf-8'))
-previsto=open(BK+'/cf7_15397_tanda4_previsto.txt',encoding='utf-8',newline='').read()
+previsto=open(BK+'/cf7_15397_tanda7_previsto.txt',encoding='utf-8',newline='').read()
 ESP_EN=sys.argv[1] if len(sys.argv)>1 else 'Elija una opción'
 f=api('/contact-form-7/v1/contact-forms/15397'); P=f['properties']
 chk('formulario cotización = texto previsto (tanda 4: tildes, Foam, Gobierno)', P['form']['content'].replace(chr(13),'')==previsto.replace(chr(13),''))
@@ -27,7 +27,7 @@ chk('formulario Contáctenos intacto', api('/contact-form-7/v1/contact-forms/153
 pages_now={p['id']:p['modified_gmt'] for p in api('/wp/v2/pages?per_page=100&context=edit&status=any')}
 pages_bk={p['id']:p['modified_gmt'] for p in json.load(open(BK+'/tipo_page.json',encoding='utf-8'))}
 # Tanda 3: Contáctenos (875) y Preguntas frecuentes (54) cambiaron a propósito (enlace tel:); el resto, intacto.
-A_PROPOSITO = {875, 54, 1029, 16120}  # 1029 (Testimonios): tanda 5, sin enlace a sitiodemo; 16120: tanda 6, guardada sin cambios para el noindex
+A_PROPOSITO = {875, 54, 1029, 16120, 39, 50, 1709}  # 1029 (Testimonios): tanda 5, sin enlace a sitiodemo; 16120: tanda 6, guardada sin cambios para el noindex; 39, 50, 1709: tanda 7 (textos de botones y título)
 _p16120 = api('/wp/v2/pages/16120?context=edit')
 chk('página 16120: sigue vacía y con el mismo título', _p16120['content']['raw'] == '' and _p16120['title']['raw'] == 'Cajones y Refuerzos' and _p16120['status'] == 'publish')
 chk('ninguna otra página modificada', {i: v for i, v in pages_now.items() if i not in A_PROPOSITO} == {i: v for i, v in pages_bk.items() if i not in A_PROPOSITO}, str([i for i in pages_now if pages_now[i] != pages_bk.get(i) and i not in A_PROPOSITO]))
@@ -75,6 +75,27 @@ for _l in ('', 'en/'):
     chk(f'tanda 6: /{_l}cajones-y-refuerzos/ con noindex', '<meta name="robots" content="follow, noindex"/>' in _h)
 for _u in ('', 'blog/', 'cotizacion-gratis/', 'crating-express/', 'preguntas-mas-frecuentes/'):
     chk(f'tanda 6: /{_u} sigue indexable', 'content="follow, index' in pub('https://cratingexpress.com/' + _u))
+# Tanda 7: errores de escritura en botones. Páginas = copia previa con solo esos textos; los botones globales
+# (Biblioteca de Divi 1609, 1610, 1730, 2144) no se leen por la API: se comprueban en las páginas públicas.
+_t7 = {39: [('button_text="Ver Mas Testimonios"', 'button_text="Ver Más Testimonios"'), ('button_text="¿Tu que opinas?.."', 'button_text="¿Tú qué opinas?"')],
+       50: [('<b>😃 Cotización Gratis!..</b>', '<b>😃 ¡Cotización Gratis!</b>')],
+       1709: [('button_text="Mas Servicios"', 'button_text="Más Servicios"')]}
+for _i, _cambios in _t7.items():
+    _prev = json.load(open(f'{BK}/page_{_i}_antes_tanda7.json', encoding='utf-8'))['content']['raw']
+    for _v, _n in _cambios:
+        _prev = _prev.replace(_v, _n, 1)
+    chk(f'tanda 7: página {_i} = copia previa con solo los textos corregidos', api(f'/wp/v2/pages/{_i}?context=edit')['content']['raw'] == _prev)
+_btn = lambda h: [html.unescape(m.strip()) for m in re.findall(r'<a[^>]*class="[^"]*et_pb_(?:button|promo_button)[^"]*"[^>]*>(.*?)</a>', h, re.S)]
+_t7pub = {'': (['¡Cotización Gratis!', 'Más Servicios', '¡Cotización Gratis!', 'Ver Más Testimonios', '¿Tú qué opinas?', '😃 ¡Cotización Gratis!'],
+               ['Free Quote!', 'More Services', 'Free Quote!', 'See More Testimonials', 'What do you think?', '😃 Free Quote!']),
+          'testimonios/': (['¡Cotización Gratis!'], ['Free Quote!']),
+          'blog/': (['¡Cotización Gratis!', '😃 ¡Cotización Gratis!'], ['Free Quote!', '😃 Free Quote!']),
+          'agradecimiento-por-enviar-cotizacion/': (['Más Servicios'], ['More Services'])}
+for _u, (_es, _en) in _t7pub.items():
+    chk(f'tanda 7 ES: botones de /{_u}', _btn(pub('https://cratingexpress.com/' + _u)) == _es)
+    chk(f'tanda 7 EN: botones de /en/{_u}', _btn(pub('https://cratingexpress.com/en/' + _u)) == _en)
+for _l, _t in (('', '😃 ¡Cotización Gratis!'), ('en/', '😃 Free Quote!')):
+    chk(f'tanda 7: título de /{_l}cotizacion-gratis/', f'<b>{_t}</b></h1>' in pub('https://cratingexpress.com/' + _l + 'cotizacion-gratis/'))
 plug_now=sorted((p['plugin'],p['status'],p['version']) for p in api('/wp/v2/plugins'))
 plug_bk=sorted((p['plugin'],p['status'],p['version']) for p in json.load(open(BK+'/complementos.json',encoding='utf-8')))
 chk('complementos iguales (estado y versión)', plug_now==plug_bk)
@@ -92,7 +113,8 @@ for lang,u in (('ES','https://cratingexpress.com/cotizacion-gratis/'),('EN','htt
     # Tanda 4: textos corregidos; en EN, nada del formulario debe quedar en español.
     _txt = re.sub(r'<[^>]+>', '|', fm)
     if lang == 'ES':
-        chk('ES: textos corregidos (tildes, Foam, Gobierno)', all(k in _txt for k in ('Correo Electrónico:', 'Teléfono:', 'Foam,', 'Cajas y Carpintería', 'Gobierno')) and not any(k in _txt for k in ('Electronico', 'Telefono', 'Foem', 'Gubierno', 'Cajas Y ')))
+        chk('ES: textos corregidos (tildes, Foam, Gobierno)', all(k in _txt for k in ('Correo Electrónico:', 'Teléfono:', 'Cajas y Carpintería', 'Gobierno',
+            '¿Requieres protección adicional con cartón, plástico de burbujas, papel de embalaje, papel antiadherente, foam, etc.? Por favor, especifica.')) and not any(k in _txt for k in ('Electronico', 'Telefono', 'Foem', 'Gubierno', 'Cajas Y ', 'etc? ,')))  # tanda 7: frase de protección
     else:
         chk('EN: formulario en inglés (sin textos en español)', all(k in _txt for k in ('Email:', 'Phone:', 'Closed Crates', 'Wholesale Wood Boxes and Carpentry', 'Government', 'Length', 'Width', 'Height', 'foam, etc.? Please specify.')) and not any(k in _txt for k in ('Correo', 'Teléfono', 'Gobierno', 'Requieres', 'Cajas y', 'Closed Drawers')))
     chk(f'{lang}: página responde y trae el formulario', 'wpcf7-f15397' in h and ('Enviar Cotización' in fm if lang=='ES' else 'Send Quote' in fm))
