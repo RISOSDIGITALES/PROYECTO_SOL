@@ -27,7 +27,9 @@ chk('formulario Contáctenos intacto', api('/contact-form-7/v1/contact-forms/153
 pages_now={p['id']:p['modified_gmt'] for p in api('/wp/v2/pages?per_page=100&context=edit&status=any')}
 pages_bk={p['id']:p['modified_gmt'] for p in json.load(open(BK+'/tipo_page.json',encoding='utf-8'))}
 # Tanda 3: Contáctenos (875) y Preguntas frecuentes (54) cambiaron a propósito (enlace tel:); el resto, intacto.
-A_PROPOSITO = {875, 54, 1029}  # 1029 (Testimonios): tanda 5, sin enlace a sitiodemo
+A_PROPOSITO = {875, 54, 1029, 16120}  # 1029 (Testimonios): tanda 5, sin enlace a sitiodemo; 16120: tanda 6, guardada sin cambios para el noindex
+_p16120 = api('/wp/v2/pages/16120?context=edit')
+chk('página 16120: sigue vacía y con el mismo título', _p16120['content']['raw'] == '' and _p16120['title']['raw'] == 'Cajones y Refuerzos' and _p16120['status'] == 'publish')
 chk('ninguna otra página modificada', {i: v for i, v in pages_now.items() if i not in A_PROPOSITO} == {i: v for i, v in pages_bk.items() if i not in A_PROPOSITO}, str([i for i in pages_now if pages_now[i] != pages_bk.get(i) and i not in A_PROPOSITO]))
 for pid, previsto_p in ((875, '[et_pb_blurb title="+1 (786) 558-6007" url="tel:+17865586007" '), (54, '<a href="tel:+17865586007">+1 (786) 558-6007</a></b>')):
     _c = api(f'/wp/v2/pages/{pid}?context=edit')['content']['raw']
@@ -67,6 +69,12 @@ for _u, (_tit, _desc) in _t6.items():
         _h = pub('https://cratingexpress.com/' + _l + _u)
         _tt = re.search(r'<title>([^<]*)</title>', _h)
         chk(f'tanda 6: título de /{_l}{_u} sin emoji', bool(_tt) and _tt.group(1) == _tit and f'og:title" content="{_tit}"' in _h and _desc in _h, _tt.group(1) if _tt else 'sin título')
+# Tanda 6: /cajones-y-refuerzos/ (página 16120, vacía) fuera de Google con noindex; el resto de las páginas, indexables.
+for _l in ('', 'en/'):
+    _h = pub('https://cratingexpress.com/' + _l + 'cajones-y-refuerzos/')
+    chk(f'tanda 6: /{_l}cajones-y-refuerzos/ con noindex', '<meta name="robots" content="follow, noindex"/>' in _h)
+for _u in ('', 'blog/', 'cotizacion-gratis/', 'crating-express/', 'preguntas-mas-frecuentes/'):
+    chk(f'tanda 6: /{_u} sigue indexable', 'content="follow, index' in pub('https://cratingexpress.com/' + _u))
 plug_now=sorted((p['plugin'],p['status'],p['version']) for p in api('/wp/v2/plugins'))
 plug_bk=sorted((p['plugin'],p['status'],p['version']) for p in json.load(open(BK+'/complementos.json',encoding='utf-8')))
 chk('complementos iguales (estado y versión)', plug_now==plug_bk)
