@@ -38,7 +38,7 @@ def _sin_t9(i, c):  # deshace en el contenido actual los textos de imágenes de 
     return c
 _T10 = {}  # tanda 10: (tipo en plural, id) -> [(enlace viejo, enlace directo)]
 for _ps, _lst in _e8['PASOS'].items():
-    if _ps.startswith('t10-'):
+    if _ps.startswith(('t10-', 't14-')):  # t14: sin el «.» del carrusel de la portada
         for _tp, _ii, _v, _n, _k in _lst: _T10.setdefault((_tp, _ii), []).append((_v, _n))
 def _con_t10(tipo, i, c):  # aplica a una copia vieja los enlaces directos de la tanda 10 (tipo: page/pages/post/posts)
     for _v, _n in _T10.get((tipo if tipo.endswith('s') else tipo + 's', i), []): c = c.replace(_v, _n)
@@ -169,7 +169,9 @@ for _l, _t, _no in (('', '¡Espera!', 'Espera!.'), ('en/', 'Wait!', 'Waiting!.')
     chk(f'tanda 8: ventana de salida de /{_l}', f'<span>{_t}</span></h4>' in _h and _no not in _h)
 plug_now=sorted((p['plugin'],p['status'],p['version']) for p in api('/wp/v2/plugins'))
 plug_bk=sorted((p['plugin'],p['status'],p['version']) for p in json.load(open(BK+'/complementos.json',encoding='utf-8')))
-chk('complementos iguales (estado y versión)', plug_now==plug_bk)
+_ACT = {'translatepress-multilingual/index': '3.4.2'}  # actualizaciones automáticas ya vistas (TranslatePress, 9-dic)
+plug_bk = sorted((pl, st, _ACT.get(pl, v)) for pl, st, v in plug_bk)
+chk('complementos iguales (estado y versión)', plug_now==plug_bk, str(set(plug_now) ^ set(plug_bk)))
 for lang,u in (('ES','https://cratingexpress.com/cotizacion-gratis/'),('EN','https://cratingexpress.com/en/cotizacion-gratis/')):
     h=pub(u); fm=h[h.find('wpcf7-f15397'):]
     tel=re.search(r'<input[^>]*name="telefono"[^>]*>',fm).group(0); fe=re.search(r'<input[^>]*name="Fecha"[^>]*>',fm).group(0)
@@ -194,4 +196,9 @@ _cssurl = re.findall(r'https://cratingexpress\.com/wp-content/et-cache/global/et
 _css = pub(_cssurl[0]) if _cssurl else ''
 chk('CSS: lo que ya tenía el sitio sigue (formularios, menú)', all(k in _css for k in ('formulario-responsivo', 'boton-resaltado', 'menu-cta', 'wpcf7-submit:hover', 'et-fixed-header')))
 chk('CSS: bloque del formulario en el celular (tabla y botones)', '@media (max-width:767px){div[id^="wpcf7-f15397-"]' in _css and all(k in _css for k in ('wpcf7-f15397-"] table{width:100%', 'wpcf7-f15397-"] .wpcf7-submit', 'wpcf7-f15397-"] .wpcf7-file')))
+chk('CSS tanda 13: títulos de la portada en el celular', '.home .et_pb_text_0 h2,.home .et_pb_text_1 h2{font-size:32px!important' in _css)
+chk('CSS tanda 14: espacio bajo el banner en el celular', '.home .et_pb_fullwidth_slider_0{margin-bottom:20px!important' in _css)
+chk('CSS tanda 14: menú en una línea a 981-1279 px, solo español', 'body.translatepress-es_ES #top-menu>li>a{font-size:15px!important' in _css)
+for _l in ('', 'en/'):
+    chk(f'tanda 14: sin el título «.» en el carrusel de /{_l}', '<h2 class="et_pb_slide_title">.</h2>' not in pub('https://cratingexpress.com/' + _l))
 print('\nRESULTADO:', 'TODO BIEN' if ok else 'HAY FALLAS')

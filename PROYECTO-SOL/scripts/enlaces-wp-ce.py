@@ -82,13 +82,16 @@ PASOS.update({
                     ('pages', 16058, _C + 'cajas-de-embalaje-al-por-mayor/', _C + 'cajones-madera-medida-miami-descuento/', 1)],
     't10-faq': [('pages', 54, _C + 'galeria-de-servicios/', _C + 'cajas-de-madera-embalaje/', 3)],
     't10-howmuch': [('posts', 16824, 'href="' + _C + 'contact"', 'href="' + _C + 'contactenos/"', 1)],
+    # Tanda 14: el primer slide del carrusel de la portada tenia como titulo solo "." (hallazgo 34)
+    't14-slide': [('pages', 39, '[et_pb_slide heading="." ', '[et_pb_slide ', 1)],
 })
 COPIAS = {'tanda5': {('posts', p) for p in LI_POSTS} | {('pages', 1029), ('pages', 54)},
           'tanda7': {('pages', 1709), ('pages', 39), ('pages', 1029), ('pages', 56), ('pages', 50)},
           'tanda8': {('pages', 39), ('posts', 16824), ('pages', 56), ('pages', 16058), ('pages', 599)},
           'tanda9': {('pages', 39), ('pages', 875), ('pages', 599), ('pages', 50), ('pages', 46), ('pages', 1029)},
           'tanda10': {('posts', _p) for _p in (15587, 244, 365, 15615, 15633, 15757, 15890, 15932, 15979, 16029, 16217, 16824)}
-                     | {('pages', _p) for _p in (39, 48, 16058, 54)}}
+                     | {('pages', _p) for _p in (39, 48, 16058, 54)},
+          'tanda14': {('pages', 39)}}
 
 
 def req(path, data=None):
