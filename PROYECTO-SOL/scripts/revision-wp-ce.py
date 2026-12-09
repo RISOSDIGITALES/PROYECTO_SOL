@@ -13,7 +13,7 @@ def chk(nombre, cond, extra=''):
 copia={x['id']:x for x in json.load(open(BK+'/cf7_formularios.json',encoding='utf-8'))}
 desp=json.load(open(BK+'/cf7_15397_despues_tanda1.json',encoding='utf-8'))
 previsto=open(BK+'/cf7_15397_tanda7_previsto.txt',encoding='utf-8',newline='').read()
-ESP_EN=sys.argv[1] if len(sys.argv)>1 else 'Elija una opción'
+ESP_EN=sys.argv[1] if len(sys.argv)>1 else 'Choose an option'
 f=api('/contact-form-7/v1/contact-forms/15397'); P=f['properties']
 chk('formulario cotización = texto previsto (tanda 4: tildes, Foam, Gobierno)', P['form']['content'].replace(chr(13),'')==previsto.replace(chr(13),''))
 chk('campos del formulario iguales a la tanda 1 (mismos nombres)', [x['name'] for x in P['form']['fields']]==[x['name'] for x in desp['properties']['form']['fields']])
