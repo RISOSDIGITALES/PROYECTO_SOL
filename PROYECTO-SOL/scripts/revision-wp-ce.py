@@ -1,5 +1,5 @@
 """Revisión completa del sitio tras cada cambio: compara contra la copia de la mañana."""
-import json, re, time, urllib.request, sys, html
+import json, os, re, time, urllib.request, sys, html
 R='C:/SOLANGE RESPALDOS/PROYECTO_SOL GIT RESPALDO'; BK=R+'/respaldos-wp-ce/2026-12-07_0808'
 g={'__file__':R+'/PROYECTO-SOL/scripts/respaldo-wp-ce.py'}
 exec(open(g['__file__'],encoding='utf-8').read().split('DEST =')[0], g); AUTH,B=g['AUTH'],g['B']
@@ -38,13 +38,14 @@ def _sin_t9(i, c):  # deshace en el contenido actual los textos de imágenes de 
     return c
 _T10 = {}  # tanda 10: (tipo en plural, id) -> [(enlace viejo, enlace directo)]
 for _ps, _lst in _e8['PASOS'].items():
-    if _ps.startswith(('t10-', 't14-')):  # t14: sin el «.» del carrusel de la portada
+    if _ps.startswith(('t10-', 't14-', 't15-')):  # t14: sin el «.» del carrusel; t15: WhatsApp de Marco en cotización
         for _tp, _ii, _v, _n, _k in _lst: _T10.setdefault((_tp, _ii), []).append((_v, _n))
 def _con_t10(tipo, i, c):  # aplica a una copia vieja los enlaces directos de la tanda 10 (tipo: page/pages/post/posts)
     for _v, _n in _T10.get((tipo if tipo.endswith('s') else tipo + 's', i), []): c = c.replace(_v, _n)
     return c
 # Tanda 10: cada página/entrada = su copia previa con solo los enlaces cambiados.
 for (_tp, _ii), _cs in _T10.items():
+    if not os.path.exists(f'{BK}/{_tp[:-1]}_{_ii}_antes_tanda10.json'): continue  # p. ej. página 50: solo tanda 15
     _prev = _con_t10(_tp, _ii, json.load(open(f'{BK}/{_tp[:-1]}_{_ii}_antes_tanda10.json', encoding='utf-8'))['content']['raw'])
     chk(f'tanda 10: {_tp[:-1]} {_ii} = copia previa con solo los enlaces directos', api(f'/wp/v2/{_tp}/{_ii}?context=edit')['content']['raw'] == _prev)
 # Tanda 9: cada página = su copia previa con solo los textos de imágenes agregados.
@@ -196,6 +197,14 @@ _cssurl = re.findall(r'https://cratingexpress\.com/wp-content/et-cache/global/et
 _css = pub(_cssurl[0]) if _cssurl else ''
 chk('CSS: lo que ya tenía el sitio sigue (formularios, menú)', all(k in _css for k in ('formulario-responsivo', 'boton-resaltado', 'menu-cta', 'wpcf7-submit:hover', 'et-fixed-header')))
 chk('CSS: bloque del formulario en el celular (tabla y botones)', '@media (max-width:767px){div[id^="wpcf7-f15397-"]' in _css and all(k in _css for k in ('wpcf7-f15397-"] table{width:100%', 'wpcf7-f15397-"] .wpcf7-submit', 'wpcf7-f15397-"] .wpcf7-file')))
+_p50 = _con_t10('pages', 50, json.load(open(f'{BK}/page_50_antes_tanda15.json', encoding='utf-8'))['content']['raw'])
+chk('tanda 15: página 50 = copia previa con solo el aviso de WhatsApp', api('/wp/v2/pages/50?context=edit')['content']['raw'] == _p50)
+for _l, _t in (('', 'Escríbele a Marco al +1 (786) 788-0417'), ('en/', 'Message Marco at +1 (786) 788-0417')):
+    _h = pub('https://cratingexpress.com/' + _l + 'cotizacion-gratis/')
+    chk(f'tanda 15: aviso de WhatsApp en /{_l}cotizacion-gratis/', f'<a href="https://wa.me/17867880417" target="_blank" rel="noopener">{_t}</a>' in _h)
+for _l in ('', 'en/', 'testimonios/', 'en/blog/'):
+    _f = pub('https://cratingexpress.com/' + _l); _f = _f[_f.find('id="footer-info"'):][:700]
+    chk(f'tanda 15: WhatsApp de Marco en el pie de /{_l}', 'WhatsApp: <a href="https://wa.me/17867880417"' in _f and 'href="tel:+17865586007"' in _f)
 chk('CSS tanda 13: títulos de la portada en el celular', '.home .et_pb_text_0 h2,.home .et_pb_text_1 h2{font-size:32px!important' in _css)
 chk('CSS tanda 14: espacio bajo el banner en el celular', '.home .et_pb_fullwidth_slider_0{margin-bottom:20px!important' in _css)
 chk('CSS tanda 14: menú en una línea a 981-1279 px, solo español', 'body.translatepress-es_ES #top-menu>li>a{font-size:15px!important' in _css)

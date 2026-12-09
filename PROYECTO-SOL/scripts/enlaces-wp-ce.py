@@ -84,6 +84,9 @@ PASOS.update({
     't10-howmuch': [('posts', 16824, 'href="' + _C + 'contact"', 'href="' + _C + 'contactenos/"', 1)],
     # Tanda 14: el primer slide del carrusel de la portada tenia como titulo solo "." (hallazgo 34)
     't14-slide': [('pages', 39, '[et_pb_slide heading="." ', '[et_pb_slide ', 1)],
+    # Tanda 15: WhatsApp de Marco arriba del formulario de cotizacion (pedido de la usuaria, 9-dic)
+    't15-cotizacion': [('pages', 50, '<h1 style="text-align: center;"><b>😃 ¡Cotización Gratis!</b></h1>\r[/et_pb_text]',
+                        '<h1 style="text-align: center;"><b>😃 ¡Cotización Gratis!</b></h1>\r\n<p style="text-align: center;">¿Prefieres cotizar por WhatsApp? <a href="https://wa.me/17867880417" target="_blank" rel="noopener">Escríbele a Marco al +1 (786) 788-0417</a></p>\r[/et_pb_text]', 1)],
 })
 COPIAS = {'tanda5': {('posts', p) for p in LI_POSTS} | {('pages', 1029), ('pages', 54)},
           'tanda7': {('pages', 1709), ('pages', 39), ('pages', 1029), ('pages', 56), ('pages', 50)},
@@ -91,7 +94,8 @@ COPIAS = {'tanda5': {('posts', p) for p in LI_POSTS} | {('pages', 1029), ('pages
           'tanda9': {('pages', 39), ('pages', 875), ('pages', 599), ('pages', 50), ('pages', 46), ('pages', 1029)},
           'tanda10': {('posts', _p) for _p in (15587, 244, 365, 15615, 15633, 15757, 15890, 15932, 15979, 16029, 16217, 16824)}
                      | {('pages', _p) for _p in (39, 48, 16058, 54)},
-          'tanda14': {('pages', 39)}}
+          'tanda14': {('pages', 39)},
+          'tanda15': {('pages', 50)}}
 
 
 def req(path, data=None):
