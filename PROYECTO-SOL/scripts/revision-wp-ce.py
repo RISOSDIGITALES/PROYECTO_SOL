@@ -117,7 +117,7 @@ for _tp, _ii, _v, _n, _k in _e8['PASOS']['t8-howmuch-h1']:
     chk(f'tanda 8: entrada {_ii} = copia previa sin el título repetido', api(f'/wp/v2/posts/{_ii}?context=edit')['content']['raw'] == _prev)
 for _u, _n1 in (('', 'Cajones de madera a la medida y Embalaje industrial en Miami'), ('en/', 'Custom-made wooden crates and Industrial Packaging in Miami'),  # tanda 11: «drawers» → «crates»
                 ('how-much-do-custom-crates-cost/', 'How Much Do Custom Crates Cost? Guía Completa y Actualizada'),
-                ('en/how-much-do-custom-crates-cost/', 'How Much Do Custom Crates Cost? Guía Completa y Actualizada')):
+                ('en/how-much-do-custom-crates-cost/', 'How Much Do Custom Crates Cost? A Complete, Up-to-Date Guide')):  # tanda 16: título en inglés
     _hs = [html.unescape(re.sub(r'<[^>]+>', '', _x)).strip() for _x in re.findall(r'<h1\b[^>]*>(.*?)</h1>', pub('https://cratingexpress.com/' + _u), re.S)]
     chk(f'tanda 8: un solo título principal en /{_u}', _hs == [_n1], str(_hs))
 for _l, _t in (('', 'Las últimas opiniones acerca de nuestro servicio'), ('en/', 'The latest opinions about our service')):
