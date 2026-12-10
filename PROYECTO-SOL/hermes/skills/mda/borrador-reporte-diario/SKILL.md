@@ -1,7 +1,7 @@
 ---
 name: borrador-reporte-diario
 description: Arma el borrador del reporte diario de Sol para Don Marc a partir de los ítems del día en el changelog del repositorio. Usar cuando Sol pida "el reporte", "el resumen del día" o "el borrador para Notion".
-version: 0.1.0
+version: 0.1.1
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -17,6 +17,7 @@ Tarea 3 del inventario de tareas repetitivas de RISOS. **Vos armás el borrador;
 ## De dónde sale
 
 1. Leé `C:\SOLANGE RESPALDOS\PROYECTO_SOL GIT RESPALDO\CLAUDE.md` con la herramienta de archivos. Buscá los ítems numerados del changelog (líneas que empiezan con un número y un punto, como `759. **...** (2026-12-05)`) cuya fecha entre paréntesis sea la del día que pide Sol. Si no dice el día, usá la fecha de hoy y decí cuál usaste.
+   **Leé el archivo entero antes de escribir**, no solo el changelog: el trabajo del día también aparece en la sección «Para la próxima sesión» (puntos con la fecha del día, como «10-dic») y en los ítems más largos, que el lector de archivos puede cortar (`[truncated]`; en ese caso usá en la terminal `fold -s -w 200 "<ruta>"`, que solo lee). Antes de entregar, repasá que cada cosa hecha ese día esté en el borrador.
 2. Si no hay ningún ítem con esa fecha, no inventes: decíselo a Sol y preguntale qué hizo.
 3. Leé también los últimos reportes de la sección «Reportes Diarios» del mismo archivo, solo como ejemplo de tono y largo.
 4. Lo que el changelog no tiene (reuniones, el counter, interrupciones, cómo se sintió el día) preguntáselo a Sol en una sola pregunta corta antes de escribir, o dejá el borrador sin eso y avisá que falta.

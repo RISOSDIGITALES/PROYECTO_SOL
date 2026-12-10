@@ -1,7 +1,7 @@
 ---
 name: comentarios-don-marc
 description: Saca los comentarios de Don Marc de una entrada del RESUMEN DIARIO de Notion que Sol pega en el chat, los ordena en vistos buenos, preguntas y pedidos, y propone respuestas de una línea. Usar cuando Sol pegue el texto del reporte con las negritas de Don Marc o pida "qué dijo Don Marc".
-version: 0.1.1
+version: 0.1.2
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -29,6 +29,8 @@ Además, Don Marc llena dos propiedades de la página: **«VB Mc»** (visto buen
 
 Muchas negritas empiezan con una «o» suelta (`oBien Sol`): es un tic de cómo escribe, no forma parte del comentario. Quitala al citarlo.
 
+Las marcas «o PVC» (o «PVC» solo) no significan nada: ignoralas, no las pongas en ningún grupo ni preguntes por ellas. Una aclaración entre paréntesis como «(CE)» tampoco es un visto bueno: es una nota sobre la frase; no hace falta responderla.
+
 ## Cómo ordenarlos
 
 Usá solo la entrada del día que pide Sol (cada día empieza con la fecha, como `DEC04`, y termina con una línea de barras `////`). Si no dice cuál, tomá la primera, que es la más reciente.
@@ -45,5 +47,6 @@ Si la entrada no tiene ningún comentario, decilo en una línea y mencioná qué
 ## Reglas
 
 - Citá a Don Marc corto y sin corregirle la ortografía; no le cambies el sentido.
+- No opines sobre Don Marc ni sobre cómo lee o escribe (nada de «parece que leyó rápido»): solo ordenás lo que dijo.
 - Respuestas de una línea por punto: el reporte no se acorta, lo que se agrega es breve.
 - No mandás nada, no escribís en Notion ni en el repositorio. Si Sol quiere guardar los pendientes, le mostrás el texto y lo pega ella (o lo hace Claude Code).
