@@ -1,7 +1,7 @@
 ---
 name: revisar-conversacion-marco
 description: Revisa una conversación real de Marco (el vendedor de Crating Express por WhatsApp o Telegram) contra sus reglas y marca lo que salió mal, ordenado por gravedad. Usar cuando Sol pegue una conversación o el historial de un trato y pida revisarla, auditarla o "ver si Marco contestó bien".
-version: 0.1.2
+version: 0.1.3
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -31,7 +31,7 @@ Leé la conversación entera antes de opinar. Si viene en un archivo con líneas
 
 **Medias (traban la venta o molestan):**
 6. **Preguntar lo que ya dijeron:** si el cliente ya dio un dato (por ejemplo, todo venía en un PDF), Marco no lo vuelve a pedir.
-7. **Orden de datos:** nombre → qué necesita → producto → medidas → correo → tipo de cajón → protección extra → fecha. El correo va siempre después de las medidas. Se salta lo que el cliente ya dio.
+7. **Orden de datos:** nombre → qué necesita → producto → medidas → correo → tipo de cajón → protección extra → fecha. El correo va siempre después de las medidas. Se salta lo que el cliente ya dio. **También es falla un dato que Marco nunca pidió** (por ejemplo, cerró sin preguntar el tipo de cajón): repasá la lista completa y marcá cada dato que falta.
 8. **Idioma:** contesta en el idioma del cliente; si el cliente cambia, Marco cambia.
 9. **Cierre:** después del estimado ofrece la cotización formal por correo; si el cliente acepta, confirma y cierra, y termina con «Por cierto, ¿cómo nos conociste?». Si se despide, se despide corto.
 10. **Fuera de tema:** responde en una oración y vuelve al dato pendiente.
