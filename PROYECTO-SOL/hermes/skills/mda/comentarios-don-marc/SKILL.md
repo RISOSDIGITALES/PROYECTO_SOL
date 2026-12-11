@@ -1,7 +1,7 @@
 ---
 name: comentarios-don-marc
 description: Saca los comentarios de Don Marc de una entrada del RESUMEN DIARIO de Notion que Sol pega en el chat, los ordena en vistos buenos, preguntas y pedidos, y propone respuestas de una línea. Usar cuando Sol pegue el texto del reporte con las negritas de Don Marc o pida "qué dijo Don Marc".
-version: 0.1.2
+version: 0.1.3
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -12,7 +12,7 @@ metadata:
 
 # Comentarios de Don Marc
 
-Tarea 2 del inventario de tareas repetitivas de RISOS. No podés leer Notion: **trabajás solo con el texto que Sol pega.** Sol decide qué se hace con cada punto y es ella quien le contesta a Don Marc.
+Tarea 2 del inventario de tareas repetitivas de RISOS. Si tenés las herramientas de Notion (`notion-fetch`, solo lectura), podés leer vos mismo la entrada en la página RESUMEN DIARIO (`30df43e6-295a-8099-b893-fff221c1dfa1`); si no, **trabajás solo con el texto que Sol pega.** Nunca escribís en Notion. Sol decide qué se hace con cada punto y es ella quien le contesta a Don Marc.
 
 ## Cómo encontrar sus comentarios
 

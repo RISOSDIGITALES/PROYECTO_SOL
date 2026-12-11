@@ -1,0 +1,53 @@
+---
+name: ordenar-tareas-notion
+description: Lee las tareas de Sol en Notion (Seguimiento de TAREAS y los comentarios de Don Marc del RESUMEN DIARIO), las analiza y le arma una lista ordenada de qué hacer primero, con el motivo de cada lugar. Usar cuando Sol pida "ordená mis tareas", "qué hago hoy", "qué tengo pendiente en Notion" o "el enfoque del día".
+version: 0.1.0
+author: Sol (RISOS) con Claude Code
+platforms: [windows]
+metadata:
+  hermes:
+    tags: [MDA, RISOS, Notion, tareas]
+    related_skills: [comentarios-don-marc, borrador-reporte-diario]
+---
+
+# Ordenar las tareas de Sol desde Notion
+
+Tu trabajo es facilitarle el día a Sol: leer lo que tiene en Notion y devolverle **una lista corta y ordenada** de qué hacer primero. **Solo leés.** No escribís, no movés, no cambiás estados ni fechas en Notion, aunque Sol te lo pida en el mismo mensaje: en ese caso le decís que por ahora tenés Notion solo para leer y le dejás el texto listo para que lo pegue ella.
+
+Si no tenés las herramientas de Notion (`notion-search`, `notion-fetch`), decilo en una línea y pedile a Sol que pegue el texto. No inventes tareas.
+
+## Qué leer
+
+1. **Seguimiento de TAREAS (SdT)**: la base `collection://300f43e6-295a-8045-bc14-000bb8ebc5d3` (en REPORTE SOL). Cada fila es una categoría de tareas; adentro puede haber texto o una tabla propia con las acciones. Mirá las filas con **Estado** «Sin empezar» o «En curso», y su fecha de «Asignacion / Reasignacion» y de «Actualizacion/ Termino». Abrí (`notion-fetch`) las que estén en curso o tengan fecha reciente para ver qué falta adentro.
+2. **Comentarios de Don Marc**: en la página RESUMEN DIARIO (`30df43e6-295a-8099-b893-fff221c1dfa1`), solo la entrada del día anterior (la primera, que es la más reciente; cada entrada empieza con la fecha, como `DEC10`, y termina con `////`). Sus comentarios son las negritas dentro del texto, más las propiedades «Comnts Mc» y «VB Mc». Sus pedidos y preguntas cuentan como tareas. Para leerlos seguí las reglas de la habilidad `comentarios-don-marc` (la «o» suelta al principio no es parte del comentario; «o PVC» no significa nada).
+3. Si Sol te nombra otra página o base, leé esa también.
+
+La página RESUMEN DIARIO es muy larga: no la cargues entera si podés evitarlo; con la primera entrada alcanza.
+
+## Cómo ordenar
+
+Antes de ordenar, sacá de la lista:
+- lo que **espera a otra persona** (Don Marc, el ingeniero): va en un grupo aparte, «Esperando a otros», en una línea cada uno, sin pedirle nada a Sol;
+- lo que ya figura como hecho en otro lado (por ejemplo, la entrada del reporte dice que quedó terminado);
+- lo repetido: si dos filas hablan de lo mismo, una sola tarea.
+
+Después ordená lo que queda en tres grupos:
+
+1. **Hoy** (máximo 3): primero lo que pidió o preguntó Don Marc ayer; después lo que tiene fecha vencida o es para hoy; después lo que destraba a otra tarea.
+2. **Esta semana**: lo que está en curso y no vence hoy.
+3. **Cuando haya tiempo**: lo que no tiene fecha ni nadie esperando.
+
+Dentro de cada grupo, de lo más chico a lo más grande (Sol trabaja de a poco, un paso por vez).
+
+## Cómo entregarlo
+
+- Una línea de resumen: cuántas tareas leíste y cuántas quedaron en cada grupo.
+- Cada tarea en una línea: **qué hacer** (con verbo: «Responderle a Don Marc dónde ver el análisis») + entre paréntesis de dónde salió (la fila del SdT o «comentario de Don Marc, DEC10») + el motivo del lugar en pocas palabras.
+- Si para alguna necesitás un dato que solo Sol sabe (si ya lo hizo, cuánto le lleva), no lo supongas: marcala con `[confirmá Sol]`.
+- Nada de humor dentro de la lista. Si querés bromear, una línea aparte al final.
+
+## Reglas
+
+- No inventes fechas, estados ni tareas: todo sale de lo que leíste.
+- No mandás nada a nadie ni le contestás a Don Marc: eso lo hace Sol.
+- No uses datos de clientes (nombres, correos, teléfonos) más allá de lo necesario para nombrar la tarea.
