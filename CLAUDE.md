@@ -92,9 +92,6 @@ Cambios ya hechos y probados por partes (código de producción con entradas sim
 *Recordar a la usuaria:*
 10. ~~**Borrar el bot «Avisos Crating Express»**~~: **7-dic, la usuaria no quiere un bot nuevo**: se sigue usando @AvisosCratingExpressBot para el aviso de errores de n8n y el de Mónica. No volver a proponer el cambio de bot.
 
-*Sin prisa:*
-9. Responderle a Don Marc lo de la organización («no es prioridad», comentario del 20-nov).
-
 *Inventario de tareas RISOS (hoja editable de la usuaria, 26-nov):* https://claude.ai/artifact/K17GtkuUTi6vmUSuTPTeCW (se lee con el conector de Claude Docs, hoja «Inventario»)
 
 *Simulación del sitio de CE (5-dic, ítem 766):* https://claude.ai/artifact/44WwydED1EhbzJtvRZ7DU1 — 38 hallazgos; Don Marc pidió (5-dic) resolver lo posible (punto 4h).
