@@ -1,7 +1,7 @@
 ---
 name: ordenar-tareas-notion
 description: Lee las tareas de Sol en Notion (Seguimiento de TAREAS y los comentarios de Don Marc del RESUMEN DIARIO), las analiza y le arma una lista ordenada de qué hacer primero, con el motivo de cada lugar. Usar cuando Sol pida "ordená mis tareas", "qué hago hoy", "qué tengo pendiente en Notion" o "el enfoque del día".
-version: 0.1.0
+version: 0.1.1
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -29,11 +29,17 @@ La página RESUMEN DIARIO es muy larga: no la cargues entera si podés evitarlo;
 Antes de ordenar, sacá de la lista:
 - lo que **espera a otra persona** (Don Marc, el ingeniero): va en un grupo aparte, «Esperando a otros», en una línea cada uno, sin pedirle nada a Sol;
 - lo que ya figura como hecho en otro lado (por ejemplo, la entrada del reporte dice que quedó terminado);
-- lo repetido: si dos filas hablan de lo mismo, una sola tarea.
+- lo repetido: si dos filas hablan de lo mismo, una sola tarea;
+- lo que **no es de Sol**: Mónica (el agente de correo de CE) es asunto del ingeniero y de Don Marc; no la listes en ningún grupo, ni en «Esperando a otros».
+
+Antes de poner algo en «Hoy», revisá dos cosas:
+- **¿Quién lo hace de verdad?** Si el paso siguiente es del ingeniero (crear o conectar una app, dar accesos o permisos, pasar algo a producción) o de Don Marc, va en «Esperando a otros», aunque el tema sea de Sol.
+- **¿Hay prisa?** Si Don Marc dijo «en su momento», «sin prisa», «más adelante» o algo así, va en «Cuando haya tiempo», aunque sea un comentario suyo de ayer.
+- **¿Ya lo hizo?** Lo que el reporte de ayer deja «para mañana» pudo hacerse hoy temprano: marcalo con `[confirmá Sol]`.
 
 Después ordená lo que queda en tres grupos:
 
-1. **Hoy** (máximo 3): primero lo que pidió o preguntó Don Marc ayer; después lo que tiene fecha vencida o es para hoy; después lo que destraba a otra tarea.
+1. **Hoy** (máximo 3): primero lo que pidió o preguntó Don Marc ayer y tiene prisa; después lo que tiene fecha vencida o es para hoy; después lo que destraba a otra tarea.
 2. **Esta semana**: lo que está en curso y no vence hoy.
 3. **Cuando haya tiempo**: lo que no tiene fecha ni nadie esperando.
 
