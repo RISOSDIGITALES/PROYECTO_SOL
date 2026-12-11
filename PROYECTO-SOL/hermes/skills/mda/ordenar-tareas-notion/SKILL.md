@@ -1,7 +1,7 @@
 ---
 name: ordenar-tareas-notion
 description: Lee las tareas de Sol en Notion (Seguimiento de TAREAS y los comentarios de Don Marc del RESUMEN DIARIO), las analiza y le arma una lista ordenada de qué hacer primero, con el motivo de cada lugar. Usar cuando Sol pida "ordená mis tareas", "qué hago hoy", "qué tengo pendiente en Notion" o "el enfoque del día".
-version: 0.1.1
+version: 0.1.2
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -33,7 +33,7 @@ Antes de ordenar, sacá de la lista:
 - lo que **no es de Sol**: Mónica (el agente de correo de CE) es asunto del ingeniero y de Don Marc; no la listes en ningún grupo, ni en «Esperando a otros».
 
 Antes de poner algo en «Hoy», revisá tres cosas:
-- **¿Quién lo hace de verdad?** Si el paso siguiente es del ingeniero (crear o conectar una app, dar accesos o permisos, pasar algo a producción) o de Don Marc, va en «Esperando a otros», aunque el tema sea de Sol.
+- **¿Quién lo hace de verdad?** Si el paso siguiente es del ingeniero (crear o conectar una app, dar accesos o permisos, pasar algo a producción) o de Don Marc, va en «Esperando a otros», aunque el tema sea de Sol. Lo mismo si la tarea dice «cuando estén», «a la espera de» o «cuando el ingeniero…»: si vos mismo escribirías que espera algo, no es de hoy.
 - **¿Hay prisa?** Si Don Marc dijo «en su momento», «sin prisa», «más adelante» o algo así, va en «Cuando haya tiempo», aunque sea un comentario suyo de ayer.
 - **¿Ya lo hizo?** Lo que el reporte de ayer deja «para mañana» pudo hacerse hoy temprano: marcalo con `[confirmá Sol]`.
 
