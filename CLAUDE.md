@@ -79,7 +79,6 @@ Cambios ya hechos y probados por partes (código de producción con entradas sim
 
 4i. **Bubble 54 (ítem 795):** los 13 menores de `docs/revision-2026-11-28.md` quedaron hechos el 10-dic (revisión completa). Cuando el ingeniero suba la versión, correr `python -m app.migrations` (0010-0012).
 
-4k. **Tácticas de TikTok en G54 (Don Marc, entrada del 10-dic, sin prisa: «en su momento»):** sumarlas a las habilidades de marketing de RRSS de G54 (Strategist e Ideas AI, sin nada de CE fijo). Decidir con la usuaria si se hace ya o espera a que TikTok esté conectado.
 
 4j. **Análisis de plataformas y proyectos para Don Marc (10-dic, ítem 797):** https://claude.ai/artifact/Jy45U7RvDU3GwQREqjq6Tm (documento editable; reemplaza al del 9-dic, que no quedó publicado). Actualizado el 10-dic (Bubble, inglés del sitio y TikTok hechos). Falta que Don Marc lo lea. La propuesta de medir clientes por canal se sacó el 10-dic: no fue pedida. **Versión final con los cambios de la usuaria (10-dic):** copia en `PROYECTO-SOL/documentos/2026-12-10-analisis-plataformas-y-proyectos.md`. **En el reporte del 10-dic, ponerlo como respuesta a Don Marc («¿dónde puedo verlo?», entrada del 9-dic): el enlace y la tabla tal cual, sin agregar nada.**
 
@@ -721,6 +720,8 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 802. **Corte de día 11-dic — diagnóstico limpio; Don Marc sugiere tácticas de TikTok en G54** (2026-12-11): 42 flujos (38 activos: suma TikTok, ítem 800), 0 errores desde el 10-dic 20:00 UTC; solo disparadores (seguimiento horario de Marco y Sales AI, Vigía y Guardián). Cola de posts vacía (empresas 1 y 6); panel, docs y firma de Meta sin cambios. Notion (entrada del 10-dic, «MUY BIEN», «GRACIAS por el RESUMEN»): (a) TikTok: G54 será muy activo ahí; las tácticas se afinan «en su momento», pero sería bueno que ya estuvieran en las habilidades de marketing de RRSS de G54; (b) personajes: «a un paso de la definición», falta que el ingeniero muestre el menú con los cambios del sitio; (c) Grillo, «BIEN». Ítems 788-795 archivados.
 803. **Éxodo: tarjeta de TikTok al día y mapa del sitio de CE** (2026-12-11). Éxodo republicado en el mismo enlace: el flujo `tiktok-publish-g54` figura encendido y se pide mostrar las métricas de TikTok en el panel junto a las otras redes (para verlo trabajar dentro de G54); siguen 21 pedidos. `cajones-y-refuerzos` sigue en el mapa del sitio: el mapa de Rank Math está en caché desde el 26-nov y no se vacía por la API (volver a guardar el mismo noindex o borrar los transitorios de Rank Math no lo vacía). Lo vació guardar los ajustes del mapa del sitio desde el panel (la usuaria; se cambió «Enlaces por mapa» a 199 y se devolvió a 200, comprobado): la página salió del mapa y las fechas ya son las reales (portada y cotización, 9-dic).
 
+804. **Grillo: Marco 11 de 11, Notion de solo lectura y tareas ordenadas** (2026-12-11). Hermes no arrancaba («Gateway draining»): índices dañados en `state.db` (de los intentos desde Claude), reparados con `REINDEX` desde el PowerShell de la usuaria. Conector oficial de Notion (`mcp.notion.com`, entrada con su cuenta) limitado a 5 funciones de lectura (comprobado). Habilidad nueva `ordenar-tareas-notion` (0.1.2): SdT + comentarios de Don Marc en Hoy / Esta semana / Cuando haya tiempo / Esperando a otros, sin Mónica. Segunda corrida bien salvo una tarea que espera accesos puesta en Hoy (regla ajustada, sin probar). Búsqueda de archivos por fecha: acertó los 8 de hoy. Grillo es asistente personal de la usuaria: nada del equipo.
+
 ## Error conocido
 
 `API Error: 400 messages: text content blocks must be non-empty` — ocurre en la interfaz web de Claude Code (no en n8n) cuando el historial de conversación tiene bloques de texto vacíos tras llamadas a herramientas. Es un bug de la plataforma. Si ocurre: iniciar nueva sesión; este archivo CLAUDE.md proporciona todo el contexto necesario automáticamente.
@@ -734,6 +735,16 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 ## Reportes Diarios
 
 > Solo los últimos 3 reportes (regla cambiada el 2026-10-30, antes 7 días, para gastar menos uso: CLAUDE.md se carga entero en cada sesión). Al agregar uno, mover el más viejo a `PROYECTO-SOL/historial/reportes/AAAA-MM-DD.md`.
+
+---
+
+### 2026-12-11 (Viernes)
+
+Arranqué con la rutina: cero errores, la cola de posts vacía y los comentarios de Don Marc del 10, que dio el visto bueno, sugirió sumar en su momento tácticas de TikTok a las habilidades de redes de G54 y dejó lo de los personajes a un paso de definirse. Después limpié la lista de pendientes para dejar solo lo nuestro, leí lo que dejó Don Marc sobre Paperclip y anoté lo esencial para usarlo en paralelo a Hermes, actualicé el Éxodo con TikTok encendido y el pedido de ver sus métricas en el panel, y saqué del mapa del sitio de Crating Express la página de cajones y refuerzos, que seguía apareciendo porque Rank Math la tenía guardada en caché.
+
+La tarde fue de Grillo. Primero no arrancaba: la base de datos interna de Hermes tenía índices dañados por los intentos de ayer desde Claude, y la reparé desde mi PowerShell sin perder nada. Con eso repetí la revisión de la conversación de Marco y encontró los 11 errores escondidos, incluido el que se le había escapado ayer. Después lo conecté a Notion solo para leer y le armé una habilidad nueva que lee mis tareas del Seguimiento de TAREAS y los comentarios de Don Marc y me las ordena en hoy, esta semana, cuando haya tiempo y esperando a otros; en la segunda corrida ya aplicó casi todas las correcciones y le ajusté la última regla. También probé que encuentra archivos en la computadora por nombre y fecha: acertó los 8 que toqué hoy.
+
+Todo quedó subido y el uso semanal está en 45 %.
 
 ---
 
@@ -754,15 +765,5 @@ Arranqué con la rutina: cero errores, la cola de posts sigue vacía y leí los 
 Por la tarde revisé unos videos que me mandó Don Marc sobre un repositorio que promete IA gratis, y después hice un análisis completo de todos los proyectos. Todo está al día salvo lo que espera a otros: el arreglo del cotizador sigue sin estar en producción y, curiosamente, los cambios de Mónica que dábamos por subidos el 2-dic tampoco aparecen en la rama de producción, así que hay que preguntarle al ingeniero. Lo único que podía avanzar sola era Bubble 54, así que me puse con los 12 arreglos importantes de su revisión: que el agente no revele sus instrucciones, que dos reservas a la vez no pasen el cupo, un solo cliente por teléfono, 60 días de espera antes de darle a otro negocio el número de uno borrado, que «Salir» cierre la sesión de verdad y en todas las pestañas, que para mover una cita pida el nombre, entre otros, todos con sus pruebas.
 
 Al final sumé dos detalles menores rápidos y dejé los 13 que quedan para mañana. Cuando el ingeniero suba la nueva versión de Bubble tiene que correr tres migraciones en el servidor. Todo quedó subido y el uso semanal está en 32 %.
-
----
-
-### 2026-12-07 (Lunes)
-
-Arranqué con la rutina: cero errores, la cola de posts sigue vacía, y leí los comentarios de Don Marc: me pidió resolver los hallazgos del sitio de Crating Express, ayudar con el cotizador y decidir nosotros lo de la base de preguntas de Marco. Con eso me metí al sitio: primero saqué una copia completa de WordPress por si algo salía mal, y después fui corrigiendo en tandas chicas, revisando todo después de cada cambio. Quedó el formulario de cotización con el teléfono obligatorio, sin fechas pasadas y bien visto en el celular; el teléfono ya se puede tocar para llamar, y corregí errores de escritura y mensajes en español e inglés, enlaces rotos o que redirigían, títulos de Google, los títulos principales de las páginas y la descripción de 36 imágenes. Hubo un susto: al guardar el formulario desde la API se borró la conexión con n8n y por unos 10 minutos los pedidos web no llegaban; la restauré desde el panel y desde ahí ese formulario solo se toca desde el panel.
-
-Lo que queda del sitio no se puede hacer desde acá: dos imágenes que ya no existen en el servidor, las decisiones de Don Marc y lo del ingeniero. También decidí no agregar títulos nuevos visibles en el blog, la galería y los términos, porque eso ya es cambiar el contenido.
-
-En la tarde revisé las 31 respuestas de la base de preguntas de Marco contra lo que publica Crating Express: había errores, como el horario hasta las 5 cuando es hasta las 4, y entregas gratis que el mismo sitio contradice. Como esa base vivía en Airtable, que ya no usamos, la pasé a las preguntas frecuentes de G54, donde se pueden editar desde el panel, y ahora Marco las usa cuando el cliente pregunta algo; lo probé en una copia que no manda nada y después en vivo. También quedó que no hace falta un bot nuevo de avisos, seguimos con el que tenemos, y el cotizador lo reviso mañana. Todo quedó subido y el uso semanal está en 19 %.
 
 ---
