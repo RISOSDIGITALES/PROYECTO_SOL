@@ -64,7 +64,7 @@ Cambios ya hechos y probados por partes (código de producción con entradas sim
 **Para la próxima sesión (actualizado el 12-dic):**
 
 *Para hacer ya:*
-0. **Responder a Don Marc en el reporte del 12-dic** (entrada del 11-dic, ítem 805): sobre `ordenar-tareas-notion`, «¿quizá me ayuda a mí también?»: en una línea, qué hace y que se le puede armar una igual con sus tareas (sin tocar el Grillo de la usuaria). Paperclip: lo retoma él «en los próximos días».
+0. ~~**Responder a Don Marc en el reporte del 12-dic**~~ (hecho en el reporte) (entrada del 11-dic, ítem 805): sobre `ordenar-tareas-notion`, «¿quizá me ayuda a mí también?»: en una línea, qué hace y que se le puede armar una igual con sus tareas (sin tocar el Grillo de la usuaria). Paperclip: lo retoma él «en los próximos días».
 1. ~~Razón social en documentos~~: decidido por la usuaria el 25-nov, se deja como está («Kabendish Corp.» en G54 y el pie de Camila, «Kabendish» en el cotizador). El inventario de tareas que se repiten y lo de RISOS siguen por WhatsApp.
 1b. **7 borradores de Camila (Miami Art Week, ids 32-38, ítem 718):** son pruebas (la usuaria, 10-dic): no hay que avisar ni aprobarlos. **Trato 288** (pedido real por la web del 24-nov, ítem 714): que el vendedor confirme tipo de caja y fecha.
 2. **Paquete de Mónica v15:** está en git, en `docs/monica-v15/` de `DESARROLLO_SOL` (decidido el 23-nov: el ingeniero lo toma de ahí; copia en `C:\SOLANGE RESPALDOS\agente-correo-monica-SOL\v15-SOL\para-el-ingeniero\`).
@@ -720,6 +720,8 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 
 806. **Content AI: versión propia para TikTok** (2026-12-12), por lo que pidió Don Marc el 10-dic (tácticas de TikTok ya incluidas en G54). Antes, un post de TikTok salía con el texto de Instagram (200 palabras, 10 hashtags, link que no se toca). Ahora, solo cuando la idea va a TikTok, el prompt suma un paso 10: máximo 300 caracteres pensados para el buscador de TikTok, primera persona, pregunta final, sin enlaces, CTA al perfil y de 3 a 5 hashtags sin genéricos (#fyp, #parati). Se guarda como `copy_tiktok`; si la IA no la da, se arma una corta. Probado con datos simulados: Facebook, Instagram y LinkedIn quedan idénticos. **Falta:** que G54 guarde `copy_tiktok` (pedido en el Éxodo el 12-dic, tarjeta de TikTok) y verlo en una corrida real.
 
+807. **Firmas de correo y GitHub con el correo nuevo** (2026-12-12): risosdos@mdarthur.com agregado a GitHub (risosadmi sigue de principal). Firma «RISOS» (texto, sin imagen) puesta en el Gmail de risosadmi y en el webmail Roundcube de mdarthur.com (`mdarthur.com/webmail`), con nombre de remitente y redacción en HTML. El archivo de las firmas queda fuera del repo público (`.gitignore`).
+
 ## Error conocido
 
 `API Error: 400 messages: text content blocks must be non-empty` — ocurre en la interfaz web de Claude Code (no en n8n) cuando el historial de conversación tiene bloques de texto vacíos tras llamadas a herramientas. Es un bug de la plataforma. Si ocurre: iniciar nueva sesión; este archivo CLAUDE.md proporciona todo el contexto necesario automáticamente.
@@ -733,6 +735,18 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 ## Reportes Diarios
 
 > Solo los últimos 3 reportes (regla cambiada el 2026-10-30, antes 7 días, para gastar menos uso: CLAUDE.md se carga entero en cada sesión). Al agregar uno, mover el más viejo a `PROYECTO-SOL/historial/reportes/AAAA-MM-DD.md`.
+
+---
+
+### 2026-12-12 (Sábado)
+
+Arranqué con la rutina: cero errores, la cola de posts vacía y los comentarios de Don Marc del 11, que dio el visto bueno, dejó Paperclip para los próximos días y preguntó si la habilidad que ordena mis tareas en Grillo le serviría a él también. Repasé los pendientes y casi todo espera al ingeniero, a Don Marc o a clientes reales, así que tomé lo que Don Marc había pedido el 10: tener las tácticas de TikTok ya incluidas en G54. Encontré que Content AI no escribía nada propio para TikTok y que esos posts iban a salir con el texto de Instagram, largo, con 10 hashtags y un enlace que ahí no se puede tocar. Ahora, cuando la idea va a TikTok, escribe una versión corta pensada para su buscador, con una pregunta al final, el llamado al perfil y de 3 a 5 hashtags sin los genéricos tipo #fyp; probé que Facebook, Instagram y LinkedIn quedaran exactamente igual, y en el Éxodo le pedí al ingeniero que G54 guarde ese texto.
+
+Después fueron tareas menores: agregué el correo nuevo, risosdos@mdarthur.com, a la cuenta de GitHub (la verificación falló varias veces hasta que usé el último enlace en el mismo navegador) y armé una firma con RISOS, mi nombre y el correo. La dejé puesta en el Gmail de risosadmi y en el webmail de mdarthur.com, donde además puse mi nombre como remitente y la redacción en HTML para que la firma salga con su diseño.
+
+Todo quedó subido y el uso semanal está en 48 %.
+
+- «¿Quizá me ayuda a mí también?» (la habilidad de ordenar tareas): sí; lee las tareas del Seguimiento de TAREAS y sus comentarios y las ordena en Hoy, Esta semana, Cuando haya tiempo y Esperando a otros. Se le puede armar una igual con sus propias tareas cuando quiera.
 
 ---
 
@@ -753,15 +767,5 @@ Arranqué con la rutina: cero errores y la cola de posts vacía. Leí los coment
 Después completé el inglés del sitio de Crating Express: traduje el artículo de costos, las preguntas frecuentes y varios textos que en inglés seguían saliendo en español, y revisé las 32 páginas; lo único que queda en español es lo que muestra Google, que solo se traduce con la versión paga de TranslatePress. Por la tarde dejé TikTok listo de nuestro lado en G54: el agente de distribución ya lo manda a su propio flujo en vez de a Facebook, las imágenes salen en vertical y el informe semanal suma sus números; falta la parte del ingeniero, que quedó anotada en el Éxodo.
 
 Al final probé a Grillo con trabajo real: armó el borrador del reporte, ordenó los comentarios de Don Marc, revisó una conversación de Marco con 11 errores escondidos y encontró 10, y cuando le pedí el reporte de un día sin trabajo no inventó nada. Con lo que falló le ajusté las reglas, y el humor ahora queda solo para la charla, nunca dentro de los resultados. Correrlo desde Claude lo trabó dos veces; quedó arreglado y desde ahora lo corro solo desde mi PowerShell. La última prueba, para confirmar las reglas nuevas, queda para mañana. Todo quedó subido y el uso semanal está en 41 %.
-
----
-
-### 2026-12-09 (Miércoles)
-
-Arranqué con la rutina: cero errores, la cola de posts sigue vacía y leí los comentarios de Don Marc, que dio el visto bueno y quería saber qué hallazgos del sitio de Crating Express quedaban. Los repasé con él en mente y cerré varios yo misma porque ya estaban decididos (el orden de teléfonos y correos, el descuento solo en trato directo, la categoría de Facebook y el aviso a cratingexpress01), terminé los últimos detalles visuales del sitio en el celular y en pantallas medianas, y di el sitio por terminado; además puse el WhatsApp de Marco en el pie de todas las páginas y en la de cotización. En el cotizador encontré por qué la caja de 24×24×24 salía en $142 sin importar la cantidad: era un redondeo de hojas que fallaba con ciertas fracciones; lo corregí en DESARROLLO_SOL y falta que el ingeniero lo pase a producción. También le saqué el voseo a Marco y moví su aviso de precios para que vaya después del saludo.
-
-Por la tarde revisé unos videos que me mandó Don Marc sobre un repositorio que promete IA gratis, y después hice un análisis completo de todos los proyectos. Todo está al día salvo lo que espera a otros: el arreglo del cotizador sigue sin estar en producción y, curiosamente, los cambios de Mónica que dábamos por subidos el 2-dic tampoco aparecen en la rama de producción, así que hay que preguntarle al ingeniero. Lo único que podía avanzar sola era Bubble 54, así que me puse con los 12 arreglos importantes de su revisión: que el agente no revele sus instrucciones, que dos reservas a la vez no pasen el cupo, un solo cliente por teléfono, 60 días de espera antes de darle a otro negocio el número de uno borrado, que «Salir» cierre la sesión de verdad y en todas las pestañas, que para mover una cita pida el nombre, entre otros, todos con sus pruebas.
-
-Al final sumé dos detalles menores rápidos y dejé los 13 que quedan para mañana. Cuando el ingeniero suba la nueva versión de Bubble tiene que correr tres migraciones en el servidor. Todo quedó subido y el uso semanal está en 32 %.
 
 ---
