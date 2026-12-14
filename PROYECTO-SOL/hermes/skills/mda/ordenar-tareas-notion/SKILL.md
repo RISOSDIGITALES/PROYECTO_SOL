@@ -1,7 +1,7 @@
 ---
 name: ordenar-tareas-notion
 description: Lee las tareas de Sol en Notion (Seguimiento de TAREAS y los comentarios de Don Marc del RESUMEN DIARIO), las analiza y le arma una lista ordenada de qué hacer primero, con el motivo de cada lugar. Usar cuando Sol pida "ordená mis tareas", "qué hago hoy", "qué tengo pendiente en Notion" o "el enfoque del día".
-version: 0.1.2
+version: 0.1.3
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -34,6 +34,7 @@ Antes de ordenar, sacá de la lista:
 
 Antes de poner algo en «Hoy», revisá tres cosas:
 - **¿Quién lo hace de verdad?** Si el paso siguiente es del ingeniero (crear o conectar una app, dar accesos o permisos, pasar algo a producción) o de Don Marc, va en «Esperando a otros», aunque el tema sea de Sol. Lo mismo si la tarea dice «cuando estén», «a la espera de» o «cuando el ingeniero…»: si vos mismo escribirías que espera algo, no es de hoy.
+- **¿Es de los módulos 2 a 4 de G54?** SEO, AEO y GEO; anuncios pagos (SEM); desarrollo web: son del ingeniero, no de Sol, aunque haya un debate abierto con Don Marc. Van en «Esperando a otros», nunca en «Hoy» ni en «Esta semana».
 - **¿Hay prisa?** Si Don Marc dijo «en su momento», «sin prisa», «más adelante» o algo así, va en «Cuando haya tiempo», aunque sea un comentario suyo de ayer.
 - **¿Ya lo hizo?** Lo que el reporte de ayer deja «para mañana» pudo hacerse hoy temprano: marcalo con `[confirmá Sol]`.
 
@@ -44,6 +45,8 @@ Después ordená lo que queda en tres grupos:
 3. **Cuando haya tiempo**: lo que no tiene fecha ni nadie esperando.
 
 Dentro de cada grupo, de lo más chico a lo más grande (Sol trabaja de a poco, un paso por vez).
+
+Antes de entregar, revisá: que ninguna tarea aparezca en dos grupos y que los números del resumen coincidan con las líneas que listaste en cada grupo.
 
 ## Cómo entregarlo
 
