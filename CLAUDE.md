@@ -644,6 +644,18 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 
 ---
 
+### 2026-12-14 (Lunes)
+
+Arranqué con la rutina: cero errores, los informes del lunes a su hora y los comentarios de Don Marc del 12, que dio el visto bueno y dijo que le hace falta su propia versión de la habilidad que ordena mis tareas. Repasé los pendientes y casi todo espera a otros, así que me dediqué a Grillo: le sumé a la habilidad el dato de que el SEO, los anuncios y la web de G54 son del ingeniero, y desde hoy las pruebas las corre Claude desde la terminal sin que yo copie comandos. En la primera prueba cumplió todas las reglas; los errores que quedaban venían de un archivo de contexto viejo, que actualicé. Después lo aligeré para que lea menos de Notion y use el modelo rápido, y cada llamada bajó casi a la mitad, pero no pude medir el tiempo total: Google estaba saturado y descubrí que la cuota gratis tiene un tope de 20 llamadas por día por modelo, cuando cada tarea de Grillo gasta entre 9 y 13. La prueba queda para mañana con la cuota nueva.
+
+Por la tarde hice una revisión general: no hay secretos en el repositorio y casi todos los flujos tienen conectado el aviso de errores. También adelgacé el CLAUDE.md de este proyecto en un 19 % y el de Bubble a menos de la mitad, moviendo lo ya hecho y la referencia vieja a archivos aparte, para gastar menos uso en cada sesión. Al revisar si Groq le servía a Grillo encontré que Groq retiró en agosto el modelo que usaba Marco por teléfono; los agentes de n8n ya estaban en el nuevo, pero la voz en VAPI no, y VAPI ya ni dejaba guardarlo. Como no se podía poner un respaldo, decidí cambiarlo al modelo nuevo sin tocar nada más; falta una llamada real para confirmar que contesta bien y sin pausas.
+
+Todo quedó subido y el uso semanal está en 5 %.
+
+- «¿Si aprende para mejorar?» (la habilidad de ordenar tareas): sí puede; Hermes revisa cada conversación y ajusta solo sus habilidades y su memoria. Para la suya conviene que esos ajustes los apruebe usted antes de que queden.
+
+---
+
 ### 2026-12-12 (Sábado)
 
 Arranqué con la rutina: cero errores, la cola de posts vacía y los comentarios de Don Marc del 11, que dio el visto bueno, dejó Paperclip para los próximos días y preguntó si la habilidad que ordena mis tareas en Grillo le serviría a él también. Repasé los pendientes y casi todo espera al ingeniero, a Don Marc o a clientes reales, así que tomé lo que Don Marc había pedido el 10: tener las tácticas de TikTok ya incluidas en G54. Encontré que Content AI no escribía nada propio para TikTok y que esos posts iban a salir con el texto de Instagram, largo, con 10 hashtags y un enlace que ahí no se puede tocar. Ahora, cuando la idea va a TikTok, escribe una versión corta pensada para su buscador, con una pregunta al final, el llamado al perfil y de 3 a 5 hashtags sin los genéricos tipo #fyp; probé que Facebook, Instagram y LinkedIn quedaran exactamente igual, y en el Éxodo le pedí al ingeniero que G54 guarde ese texto.
@@ -663,15 +675,5 @@ Arranqué con la rutina: cero errores, la cola de posts vacía y los comentarios
 La tarde fue de Grillo. Primero no arrancaba: la base de datos interna de Hermes tenía índices dañados por los intentos de ayer desde Claude, y la reparé desde mi PowerShell sin perder nada. Con eso repetí la revisión de la conversación de Marco y encontró los 11 errores escondidos, incluido el que se le había escapado ayer. Después lo conecté a Notion solo para leer y le armé una habilidad nueva que lee mis tareas del Seguimiento de TAREAS y los comentarios de Don Marc y me las ordena en hoy, esta semana, cuando haya tiempo y esperando a otros; en la segunda corrida ya aplicó casi todas las correcciones y le ajusté la última regla. También probé que encuentra archivos en la computadora por nombre y fecha: acertó los 8 que toqué hoy.
 
 Todo quedó subido y el uso semanal está en 45 %.
-
----
-
-### 2026-12-10 (Jueves)
-
-Arranqué con la rutina: cero errores y la cola de posts vacía. Leí los comentarios de Don Marc, que preguntaba dónde ver el análisis de todos los proyectos. Como el del día anterior no había quedado publicado, armé uno nuevo, lo corregí con lo que sé de cada frente (Marco no da descuentos, los borradores de Camila son pruebas, los módulos 2 a 4 de G54 son del ingeniero) y al final le hice mis propios cambios; esa versión es la que va abajo como respuesta. En paralelo terminé los 13 arreglos menores que quedaban de Bubble 54, así que su revisión quedó completa.
-
-Después completé el inglés del sitio de Crating Express: traduje el artículo de costos, las preguntas frecuentes y varios textos que en inglés seguían saliendo en español, y revisé las 32 páginas; lo único que queda en español es lo que muestra Google, que solo se traduce con la versión paga de TranslatePress. Por la tarde dejé TikTok listo de nuestro lado en G54: el agente de distribución ya lo manda a su propio flujo en vez de a Facebook, las imágenes salen en vertical y el informe semanal suma sus números; falta la parte del ingeniero, que quedó anotada en el Éxodo.
-
-Al final probé a Grillo con trabajo real: armó el borrador del reporte, ordenó los comentarios de Don Marc, revisó una conversación de Marco con 11 errores escondidos y encontró 10, y cuando le pedí el reporte de un día sin trabajo no inventó nada. Con lo que falló le ajusté las reglas, y el humor ahora queda solo para la charla, nunca dentro de los resultados. Correrlo desde Claude lo trabó dos veces; quedó arreglado y desde ahora lo corro solo desde mi PowerShell. La última prueba, para confirmar las reglas nuevas, queda para mañana. Todo quedó subido y el uso semanal está en 41 %.
 
 ---
