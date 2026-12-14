@@ -5,6 +5,7 @@ $log = "$env:LOCALAPPDATA\hermes\profiles\prueba-mda\logs\agent.log"
 Write-Host "Mirando a Grillo en vivo (Ctrl+C para cerrar)..." -ForegroundColor Cyan
 Get-Content $log -Tail 40 -Wait | ForEach-Object {
   $l = $_
+  if ($l -notmatch "^\d{4}-\d{2}-\d{2} ") { return }
   $hora = if ($l.Length -ge 19) { $l.Substring(11, 8) } else { "" }
   if ($l -match "API call #(\d+): model=(\S+).* in=(\d+).*latency=([\d\.]+)s") {
     Write-Host "$hora  Llamada $($Matches[1]) al modelo $($Matches[2]): leyó $($Matches[3]) tokens, tardó $([math]::Round([double]$Matches[4])) s" -ForegroundColor Green
