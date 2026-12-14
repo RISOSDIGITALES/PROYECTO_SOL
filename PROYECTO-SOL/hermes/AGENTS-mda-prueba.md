@@ -42,9 +42,9 @@ Sol estima unas 72 horas al mes de tareas que se repiten; la meta es automatizar
 - Probar el cotizador en producción le toca al ingeniero y a Don Marc, no a Sol.
 - El repositorio es público: ningún secreto en archivos versionados.
 
-## Lo que está abierto (DEC03)
-- CE como caso de estudio de G54: medir ventas 90 días antes, durante y después (prueba desde el 4-ene). Faltan las facturas de CE, la firma de metas de Don Marc y medir desde Miami las 5 búsquedas fijas de Google.
-- Plan de ficha de Google y reseñas de CE: listo, espera el sí y el acceso de Don Marc.
-- Reunión con Don Marc sobre el papel de Marco, Mónica, Lea y el Carpinterito.
-- Personajes (avatares) de G54: Don Marc ahora prefiere humanos; primero se define la estrategia de marketing.
-- Del ingeniero: importar los arreglos de Mónica, la clave de Reels en G54 y el bot nuevo de Telegram de CE.
+## Lo que está abierto (DEC14)
+Casi todo espera a otros; nada de esto va en «Hoy» de Sol:
+- Del ingeniero: CE como caso de estudio de G54 y el plan de ficha de Google y reseñas (pasaron a él el DEC09); guardar en G54 el texto propio de TikTok; la clave de Reels en G54; los módulos 2 a 4 de G54 (SEO, anuncios, web).
+- De Don Marc: Paperclip para MDA (lo convoca él); la reunión sobre Marco, Lea y el Carpinterito (solo cuando él la convoque); los personajes de G54 (prefiere humanos; está «a un paso de la definición», espera que el ingeniero muestre el menú del sitio).
+- Don Marc va a pedir ayuda para tener su propia habilidad de ordenar tareas: se arma cuando él la pida, no antes.
+- Descartado: el bot nuevo de Telegram de CE (DEC07, se sigue con el de siempre).
