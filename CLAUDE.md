@@ -299,7 +299,7 @@ El panel admin de G54 tiene (o tendrá) dos formas de guardar credenciales de FB
 |---|---|
 | **n8n** | Orquestador de workflows |
 | **Gemini 1.5 Flash** | IA primaria RRSS (gratuita) |
-| **Groq llama-3.3-70b** | IA fallback RRSS / IA primaria WhatsApp |
+| **Groq `openai/gpt-oss-120b`** | IA primaria de los agentes en n8n (Groq apagó llama-3.3-70b el 16-ago-2026 para cuentas gratis y de desarrollo; confirmado el 14-dic) |
 | **Airtable** | Base de datos (empresa, servicios, temas, contenidos, leads, planilla) |
 | **Google Drive** | Almacenamiento de imágenes exportadas |
 | **Gmail OAuth2** | Emails de aprobación y notificaciones |
@@ -520,7 +520,7 @@ LISTO_PARA_COTIZAR    → todos los datos presentes
 | `Ultima_Actividad` | DateTime | Timestamp último mensaje |
 
 ### Límites de APIs
-- Groq llama-3.3-70b-versatile: límite diario — se resetea a medianoche Miami
+- Groq `openai/gpt-oss-120b` (todos los agentes de n8n desde que se apagó llama-3.3): límite diario — se resetea a medianoche Miami
 - Fallback de Marco cuando Groq falla (corregido 14-nov, revisión G54): Groq → Zhipu (`glm-4.5-flash`) → OpenAI (`gpt-4.1-mini`, hoy sin clave: falla y sigue) → Modo Contingencia sin IA.
 
 ## VAPI — Marco Voz
@@ -528,7 +528,7 @@ LISTO_PARA_COTIZAR    → todos los datos presentes
 - **API Key:** `<VAPI_API_KEY — ver .secrets.local.md>` (token actualizado 2026-06-19)
 - **Assistant ID:** `69fedf52-005f-4cde-a87d-5b421e7911b9`
 - **Nombre:** MARCO
-- **Modelo:** llama-3.3-70b-versatile (en Groq)
+- **Modelo:** llama-3.3-70b-versatile (en Groq, por la cuenta de VAPI), **sin modelo de respaldo** (revisado el 14-dic). Groq lo apagó para cuentas gratis y de desarrollo el 16-ago-2026; por VAPI siguió andando (llamada real del 04-nov), pero si VAPI lo pierde, las llamadas se caen
 - **Voz ID:** `cjVigY5qzO86Huf0OWal` (ElevenLabs `eleven_multilingual_v2`; corregido 11-nov, el de antes era `onwK4e9ZLuTAKqWW03F9`)
 - **Primer mensaje:** "Gracias por llamar a Crating Express, soy Marco. ¿Con quién tengo el gusto?"
 - **Comportamiento:** empieza en español, cambia a inglés si el cliente habla inglés; NO recopila datos por voz — redirige a WhatsApp para cotizaciones
