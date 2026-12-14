@@ -1,7 +1,7 @@
 ---
 name: ordenar-tareas-notion
 description: Lee las tareas de Sol en Notion (Seguimiento de TAREAS y los comentarios de Don Marc del RESUMEN DIARIO), las analiza y le arma una lista ordenada de qué hacer primero, con el motivo de cada lugar. Usar cuando Sol pida "ordená mis tareas", "qué hago hoy", "qué tengo pendiente en Notion" o "el enfoque del día".
-version: 0.2.0
+version: 0.2.1
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -31,6 +31,8 @@ python3 -c 'import json,sys; t=json.load(open(sys.argv[1],encoding="utf-8")).get
 ```
 
 Imprime las propiedades de la página («VB Mc», «Comnts Mc») y la primera entrada, hasta la primera línea de barras `////`. Con eso alcanza: no vuelvas a abrir la página.
+
+**No busques en Notion** (`notion-search`): los dos ids de arriba ya son los correctos. Las herramientas se llaman `mcp__notion__notion_query_data_sources` y `mcp__notion__notion_fetch`.
 
 **Seguimiento de TAREAS, con pocas llamadas:** una sola consulta a la base (`notion-query-data-sources`) y, después, `notion-fetch` de **como máximo 4 filas**: las que estén «En curso» con la fecha de «Actualizacion/ Termino» más reciente. Las demás se ordenan con lo que trae la consulta. Cada lectura queda en la conversación y se reenvía en cada paso: leer de más te hace lento.
 
