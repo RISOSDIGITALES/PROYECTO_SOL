@@ -1,7 +1,7 @@
 ---
 name: ordenar-tareas-notion
 description: Lee las tareas de Sol en Notion (Seguimiento de TAREAS y los comentarios de Don Marc del RESUMEN DIARIO), las analiza y le arma una lista ordenada de qué hacer primero, con el motivo de cada lugar. Usar cuando Sol pida "ordená mis tareas", "qué hago hoy", "qué tengo pendiente en Notion" o "el enfoque del día".
-version: 0.1.3
+version: 0.2.0
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -22,7 +22,17 @@ Si no tenés las herramientas de Notion (`notion-search`, `notion-fetch`), decil
 2. **Comentarios de Don Marc**: en la página RESUMEN DIARIO (`30df43e6-295a-8099-b893-fff221c1dfa1`), solo la entrada del día anterior (la primera, que es la más reciente; cada entrada empieza con la fecha, como `DEC10`, y termina con `////`). Sus comentarios son las negritas dentro del texto, más las propiedades «Comnts Mc» y «VB Mc». Sus pedidos y preguntas cuentan como tareas. Para leerlos seguí las reglas de la habilidad `comentarios-don-marc` (la «o» suelta al principio no es parte del comentario; «o PVC» no significa nada).
 3. Si Sol te nombra otra página o base, leé esa también.
 
-La página RESUMEN DIARIO es muy larga: no la cargues entera si podés evitarlo; con la primera entrada alcanza.
+## Leer la entrada más reciente del RESUMEN DIARIO (camino fijo, sin improvisar)
+
+La página es enorme (más de 250 000 caracteres): Hermes la guarda aparte en `cache\spillover` y te deja solo la ruta. No la leas entera ni pruebes otras formas. En **una sola llamada** a la terminal corré exactamente esto, cambiando solo la ruta:
+
+```
+python3 -c 'import json,sys; t=json.load(open(sys.argv[1],encoding="utf-8")).get("text",""); i=t.find("////"); print(t[:i+4] if i!=-1 else t[:8000])' "<ruta del archivo guardado>"
+```
+
+Imprime las propiedades de la página («VB Mc», «Comnts Mc») y la primera entrada, hasta la primera línea de barras `////`. Con eso alcanza: no vuelvas a abrir la página.
+
+**Seguimiento de TAREAS, con pocas llamadas:** una sola consulta a la base (`notion-query-data-sources`) y, después, `notion-fetch` de **como máximo 4 filas**: las que estén «En curso» con la fecha de «Actualizacion/ Termino» más reciente. Las demás se ordenan con lo que trae la consulta. Cada lectura queda en la conversación y se reenvía en cada paso: leer de más te hace lento.
 
 ## Cómo ordenar
 

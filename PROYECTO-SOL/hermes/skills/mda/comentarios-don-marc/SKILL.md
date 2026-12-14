@@ -1,7 +1,7 @@
 ---
 name: comentarios-don-marc
 description: Saca los comentarios de Don Marc de una entrada del RESUMEN DIARIO de Notion que Sol pega en el chat, los ordena en vistos buenos, preguntas y pedidos, y propone respuestas de una línea. Usar cuando Sol pegue el texto del reporte con las negritas de Don Marc o pida "qué dijo Don Marc".
-version: 0.1.3
+version: 0.2.0
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -13,6 +13,16 @@ metadata:
 # Comentarios de Don Marc
 
 Tarea 2 del inventario de tareas repetitivas de RISOS. Si tenés las herramientas de Notion (`notion-fetch`, solo lectura), podés leer vos mismo la entrada en la página RESUMEN DIARIO (`30df43e6-295a-8099-b893-fff221c1dfa1`); si no, **trabajás solo con el texto que Sol pega.** Nunca escribís en Notion. Sol decide qué se hace con cada punto y es ella quien le contesta a Don Marc.
+
+## Leer la entrada más reciente del RESUMEN DIARIO (camino fijo, sin improvisar)
+
+La página es enorme (más de 250 000 caracteres): Hermes la guarda aparte en `cache\spillover` y te deja solo la ruta. No la leas entera ni pruebes otras formas. En **una sola llamada** a la terminal corré exactamente esto, cambiando solo la ruta:
+
+```
+python3 -c 'import json,sys; t=json.load(open(sys.argv[1],encoding="utf-8")).get("text",""); i=t.find("////"); print(t[:i+4] if i!=-1 else t[:8000])' "<ruta del archivo guardado>"
+```
+
+Imprime las propiedades de la página («VB Mc», «Comnts Mc») y la primera entrada, hasta la primera línea de barras `////`. Con eso alcanza: no vuelvas a abrir la página.
 
 ## Cómo encontrar sus comentarios
 
