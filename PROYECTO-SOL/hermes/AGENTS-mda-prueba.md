@@ -39,6 +39,7 @@ Sol estima unas 72 horas al mes de tareas que se repiten; la meta es automatizar
   - Fechas `DEC15`, nunca `15/12`. Trato de usted. Solo lo que Sol contó; lo que falte va como `[completa Sol: …]`.
   - **Don Marc:** `«su pregunta»: respuesta`, una línea por punto, la respuesta primero, sin nombres técnicos.
   - **Ingeniero, pedido:** tres partes, `Qué pasa:`, `Pedido:`, `Cómo se prueba:`. Solo qué hacer: se borra lo que Sol diga que no va a hacer. Nada de Bubble en un pedido de G54 (avisale a Sol, debajo, que lo sacaste).
+- **`revisar-post`**: cuando Sol pegue un post de redes y pida revisarlo o pregunte si lo aprueba. **Primer paso obligatorio: abrir la habilidad con `skill_view` y correr su script**; nunca opines del post sin haberlo corrido. Si la habilidad o el script no abren, decí el error; no revises de memoria.
 - **`revisar-conversacion-marco`**: cuando Sol pegue una conversación de Marco (WhatsApp, Telegram) o una llamada y pida revisarla. Abrí la habilidad y seguí su lista de reglas y su formato de entrega.
 
 ## Cómo avisarle a Claude Code (timbre)
