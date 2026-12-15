@@ -60,6 +60,7 @@ Las ya confirmadas se sacan de acá (las del 14-dic quedaron en `PROYECTO-SOL/hi
 **Para la próxima sesión (actualizado el 15-dic):**
 
 *Para hacer ya:*
+000. **16-dic, al empezar y antes de cualquier otra prueba con Grillo:** con el cupo renovado, correr una sola vez `hermes/4-probar-ordenar-tareas.ps1` (habilidad 0.2.3) y anotar qué modelo contestó. Si contestó el chico, no vale: no repetir ese día (ítem 826).
 00. **21-dic (lunes), en la rutina:** ver que corrió bien el vigía de modelos de IA (`DMQYuhLY09EZfoE4`, ítem 815). Los flujos pasan a ser 43 (39 activos).
 0. **Habilidad de ordenar tareas para Don Marc** (entrada del 12-dic, ítem 808): él va a pedir ayuda para implementarla; armarla con sus propias tareas cuando la pida (sin tocar el Grillo de la usuaria). Lo de si «aprende para mejorar» ya se le respondió (14-dic). Ojo: `3-actualizar-grillo.ps1` copia con `-Force` y pisaría lo que el Grillo aprenda en `skills\mda`.
 1b. **7 borradores de Camila (Miami Art Week, ids 32-38, ítem 718):** son pruebas (la usuaria, 10-dic): no hay que avisar ni aprobarlos. **Trato 288** (pedido real por la web del 24-nov, ítem 714): que el vendedor confirme tipo de caja y fecha.
@@ -651,6 +652,8 @@ Además: el lector de adjuntos de Mónica y el relevo de Vox54 ya tienen el avis
 824. **Timbre y servidor de Grillo: corregidos y repetidos** (2026-12-15). (a) Al apagar el timbre, en Windows el proceso seguía vivo y marcaba avisos como vistos: se habrían perdido. Ahora un pedido queda pendiente hasta que exista `de-claude-TEMA.md` más nuevo, al encenderlo suena todo lo pendiente, el nuevo reemplaza al viejo y todos se cierran a los 31 min. Claude tiene que contestar siempre en `de-claude-TEMA.md`. Probado: sonó solo el pendiente. (b) `AGENTS.md` de Grillo tiene una sección de servidores locales: ahora informa el PID correcto y lo apaga él solo, comprobando antes que sea el suyo. Ciclo completo repetido con `gemini-flash-lite-latest`. **Falta:** que la usuaria lo use desde su ventana de Grillo (el vencimiento a los 30 min ya se vio y anda bien).
 
 825. **Grillo espera la respuesta de Claude y la da en la misma conversación** (2026-12-15). Script nuevo `hermes/7-esperar-a-claude.sh TEMA`: Grillo lo corre después de dejar el pedido; muestra la respuesta, pide reintentar (máx. 4) o avisa que Claude no está escuchando (el timbre ahora deja un latido en `.timbre-activo`). 4 casos probados aparte. De punta a punta con un pedido en lenguaje normal («pedile a Claude que se fije si hoy hubo errores en n8n»): Claude corrió `diag-rutina.py` (0 errores) y Grillo lo contó bien. Se permite a Claude correr diagnósticos que solo leen; cambiar n8n sigue necesitando el sí de la usuaria. **Falta:** que la usuaria lo use desde su ventana, en una conversación nueva.
+
+826. **Por qué Grillo contesta con el modelo chico: cupo agotado** (2026-12-15). `gemini-3.5-flash` (Google lo cuenta como `gemini-3.6-flash`) y `gemini-flash-latest` (= `gemini-3.8-flash`) tienen tope gratis de 20 llamadas por día cada uno; las pruebas de Claude los gastaron. Se renuevan cerca de las 2:00 a. m. de Nicaragua. `5-hablar-con-grillo.ps1` ahora usa siempre `gemini-flash-lite-latest` (otro con `-modelo`), así el cupo bueno queda para la usuaria; comprobado en el registro: 0 llamadas a los buenos. Su configuración no cambió.
 
 ## Error conocido
 
