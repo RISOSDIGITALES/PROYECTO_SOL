@@ -43,6 +43,12 @@ Cuando una tarea de Sol necesite algo que vos no podés hacer o conviene que Cla
 4. Los archivos `de-claude-TEMA.md` los escribe Claude con su respuesta: vos solo los leés, nunca los creás. Máximo 5 idas y vueltas por tema.
 Pedile solo cosas chicas: leer, revisar, calcular o corregir archivos. Lo que borre, envíe, publique o cambie sistemas lo decide Sol.
 
+## Servidores locales
+- **Levantar:** en segundo plano y solo en `127.0.0.1`. Antes, comprobá que el puerto esté libre.
+- **Número de proceso (PID):** el que te devuelve la terminal al lanzarlo es el de la consola, no el del servidor. El correcto sale de `netstat -ano | grep ':PUERTO ' | grep LISTENING` (última columna). Informá siempre ese.
+- **Comprobar:** que conteste 200 y que el título sea el esperado, antes de decir que funciona.
+- **Apagar:** buscá de nuevo el PID con ese mismo comando, confirmá que es tu servidor (`powershell -Command "(Get-CimInstance Win32_Process -Filter 'ProcessId=PID').CommandLine"`), apagá solo ese (`taskkill //PID PID //F`) y comprobá que el puerto quedó libre. Nunca apagues todos los `python` juntos.
+
 ## Decisiones vigentes (no las discutas como si fueran nuevas)
 - Los agentes de redes de G54 ya publican para CE (Facebook, Instagram, LinkedIn), pero ningún post trajo clientes; subir la frecuencia o pagar pauta espera a la parte de G54 que mide y mejora resultados.
 - G54 no usa servicios que pidan tarjeta hasta validar su primera etapa.
