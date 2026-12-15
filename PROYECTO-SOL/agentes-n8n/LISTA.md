@@ -56,4 +56,4 @@ los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` 
 
 | Agente | ID | Activo | Última edición | Archivo |
 |---|---|---|---|---|
-| Vox54 — Groq Relay (proxy sin bloqueo de red) | `2ISjIHJvjYHfoHyP` | sí | 2026-09-17 | [vox54-groq-relay-proxy-sin-bloqueo-de-red.json](otros/vox54-groq-relay-proxy-sin-bloqueo-de-red.json) |
+| Vox54 — Groq Relay (proxy sin bloqueo de red) | `2ISjIHJvjYHfoHyP` | sí | 2026-12-15 | [vox54-groq-relay-proxy-sin-bloqueo-de-red.json](otros/vox54-groq-relay-proxy-sin-bloqueo-de-red.json) |
