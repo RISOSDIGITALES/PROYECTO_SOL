@@ -2,7 +2,7 @@
   "id": "6UWT1GHKZVvCDcc6",
   "name": "📞→💬 VAPI → WhatsApp Handoff",
   "active": true,
-  "updatedAt": "2026-11-17T15:28:08.518Z",
+  "updatedAt": "2026-12-15T15:38:52.900Z",
   "tags": [
     {
       "id": "2CrVJWitAB77MgTJ",
@@ -102,7 +102,7 @@
         1360
       ],
       "parameters": {
-        "jsCode": "const body = $input.first().json.body;\nconst msg = body.message;\n\nconst call = msg.call || {};\nconst telefono = (call.customer?.number || '').replace(/^\\+/, '');\nconst callId = call.id || '';\nconst transcript = msg.artifact?.transcript || '';\nconst messages = msg.artifact?.messages || [];\n\nconst historial = messages\n  .filter(m => m.role === 'user' || m.role === 'bot')\n  .map(m => `[Llamada] ${m.role === 'user' ? 'Cliente' : 'Marco'}: ${m.message || ''}`)\n  .join('\\n');\n\nreturn [{ json: {\n  telefono,\n  callId,\n  transcript,\n  historial: historial || `[Transcript] ${transcript.slice(0, 1000)}`\n}}];"
+        "jsCode": "const body = $input.first().json.body;\nconst msg = body.message;\n\nconst call = msg.call || {};\nconst telefono = (call.customer?.number || '').replace(/^\\+/, '');\nconst callId = call.id || '';\nconst transcript = msg.artifact?.transcript || '';\nconst messages = msg.artifact?.messages || [];\n\nconst historial = messages\n  .filter(m => m.role === 'user' || m.role === 'bot')\n  .map(m => `[Llamada] ${m.role === 'user' ? 'Cliente' : 'Marco'}: ${m.message || ''}`)\n  .join('\\n');\n\n// El WhatsApp sale solo si Marco llamó a enviar_whatsapp con autorizado=true (el cliente dijo que sí).\n// Vale la última llamada a la función. Si no aparece, no se manda: el lead se guarda igual.\nlet autorizo_whatsapp = false;\nconst buscar = (x) => {\n  if (Array.isArray(x)) return x.forEach(buscar);\n  if (!x || typeof x !== 'object') return;\n  const f = x.function && typeof x.function === 'object' ? x.function : x;\n  if (f.name === 'enviar_whatsapp' && f.arguments !== undefined) {\n    let a = f.arguments;\n    if (typeof a === 'string') { try { a = JSON.parse(a); } catch (e) { a = {}; } }\n    autorizo_whatsapp = !!a && (a.autorizado === true || a.autorizado === 'true');\n    return;\n  }\n  Object.values(x).forEach(buscar);\n};\nbuscar(messages.length ? messages : (msg.artifact?.messagesOpenAIFormatted || msg.messages || []));\n\nreturn [{ json: {\n  autorizo_whatsapp,\n  telefono,\n  callId,\n  transcript,\n  historial: historial || `[Transcript] ${transcript.slice(0, 1000)}`\n}}];"
       }
     },
     {
@@ -203,7 +203,7 @@
       "typeVersion": 4.2,
       "continueOnFail": true,
       "position": [
-        208,
+        440,
         1456
       ],
       "parameters": {
@@ -418,6 +418,40 @@
           "responseCode": 403
         }
       }
+    },
+    {
+      "id": "autorizo-wa",
+      "name": "🔀 ¿Autorizó el WhatsApp?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        1456
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $('🔧 Extraer Datos Llamada').first().json.autorizo_whatsapp }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
     }
   ],
   "connections": {
@@ -474,7 +508,7 @@
             "index": 0
           },
           {
-            "node": "📤 Enviar WhatsApp",
+            "node": "🔀 ¿Autorizó el WhatsApp?",
             "type": "main",
             "index": 0
           }
@@ -548,6 +582,18 @@
             "index": 0
           }
         ]
+      ]
+    },
+    "🔀 ¿Autorizó el WhatsApp?": {
+      "main": [
+        [
+          {
+            "node": "📤 Enviar WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
       ]
     }
   }
