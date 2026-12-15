@@ -28,3 +28,5 @@ Lo que se movió o se borró ese día sigue en el historial de git (`git log --f
 | `archivo/descripciones-viejas-de-agentes/` | Las descripciones de la estructura vieja de carpetas. |
 | `archivo/planilla-legacy/` | La primera versión de la planilla (antes de Nomify). |
 | `scripts/` | `diag-rutina.py` (diagnóstico diario) y `exportar-agentes.py` (copia de los agentes). |
+
+**Grillo (Hermes en la PC de la usuaria):** `hermes/LEEME.md` (cómo correrlo, modelos, timbre y habilidades).
