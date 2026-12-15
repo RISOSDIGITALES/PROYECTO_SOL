@@ -60,7 +60,7 @@ Las ya confirmadas se sacan de acá (las del 14-dic quedaron en `PROYECTO-SOL/hi
 **Para la próxima sesión (actualizado el 15-dic):**
 
 *Para hacer ya:*
-00. Propuesto el 14-dic, espera el sí de la usuaria: un vigía semanal de modelos de IA retirados (ítem 811).
+00. **21-dic (lunes), en la rutina:** ver que corrió bien el vigía de modelos de IA (`DMQYuhLY09EZfoE4`, ítem 815). Los flujos pasan a ser 43 (39 activos).
 0. **Habilidad de ordenar tareas para Don Marc** (entrada del 12-dic, ítem 808): él va a pedir ayuda para implementarla; armarla con sus propias tareas cuando la pida (sin tocar el Grillo de la usuaria). Lo de si «aprende para mejorar» ya se le respondió (14-dic). Ojo: `3-actualizar-grillo.ps1` copia con `-Force` y pisaría lo que el Grillo aprenda en `skills\mda`.
 1b. **7 borradores de Camila (Miami Art Week, ids 32-38, ítem 718):** son pruebas (la usuaria, 10-dic): no hay que avisar ni aprobarlos. **Trato 288** (pedido real por la web del 24-nov, ítem 714): que el vendedor confirme tipo de caja y fecha.
 2. **Paquete de Mónica v15:** está en git, en `docs/monica-v15/` de `DESARROLLO_SOL` (decidido el 23-nov: el ingeniero lo toma de ahí; copia en `C:\SOLANGE RESPALDOS\agente-correo-monica-SOL\v15-SOL\para-el-ingeniero\`).
@@ -549,6 +549,7 @@ LISTO_PARA_COTIZAR    → todos los datos presentes
 | 🌐 Analytics Semanal — Webhook Trigger | `ALchVw1UdgFHuDbm` | Webhook `analytics-semanal-g54` | ✅ existe, sin ejecuciones — wrapper que llama a `📊 Analytics AI Semanal — G54` |
 | 📤 WA Reply — Respuesta manual desde G54 | `2dat4nEoi8x8iLb2` | Webhook `wa-reply-g54` (clave `wa_reply` registrada en G54) | ✅ activo desde 2026-11-14 (ítem 590). El viejo `IzsQTrOI2SMUJ4xx` lo borramos a propósito el 14-ago porque no pausaba al bot |
 | CE Cotizaciones — Formulario web → CRM G54 + aviso al vendedor | `FU8QG1BVmT4r5Kjw` | Webhook `cf7-cotizacion` (Contact Form 7) | ✅ guarda en el CRM de G54 y, desde el 28-nov, avisa por correo al vendedor (ítems 504 y 733). Prueba sin tocar el CRM: `dry_run:true` (+ `aviso_prueba:true` manda el aviso solo a risosadmi) |
+| 🔭 Vigía de Modelos de IA — G54 | `DMQYuhLY09EZfoE4` | Lunes 8:00 (Miami) | ✅ activo desde 2026-12-15, ver ítem 815 |
 | 👁️ Vigía G54 — Supervisor RRSS | `zTm4tMOV9vMfUDnG` | Cada 2 horas + webhook `vigia-g54` (manual) | ✅ activo desde 2026-07-23, ver ítem 162 |
 
 **Encontrados en diagnóstico del 2026-07-09** (no documentados hasta ahora, copia en `PROYECTO-SOL/agentes-n8n/`):
@@ -627,6 +628,8 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 813. **Grillo: prueba repetida, de 37,6 a 4 minutos, y orden corregido** (2026-12-15). Corrida 1: 4,3 min, 142 000 tokens, 6 llamadas (antes 478 000 y 9); `gemini-flash-latest` estaba saturado (503) y contestó el respaldo `gemini-3.5-flash`. Pero ordenaba mal: ponía primero filas sin tocar desde marzo y abril y se saltaba las nuevas («Sin empezar», sin fecha de actualización). Habilidad 0.2.2: elige por la última fecha de la fila y junta las de más de 60 días en una línea aparte. Corrida 2: 3,5 min, 120 000 tokens, con `gemini-flash-lite-latest`; el orden ya salió bien, pero contó como vieja una fila de 54 días y no abrió ninguna fila (solo leyó la consulta), así que lo que dice que espera cada una no está comprobado. **Falta:** verlo con el modelo principal cuando no esté saturado. `ver-progreso-grillo.ps1` ya no da falsos avisos de «cuota agotada». Las dos corridas usaron respaldos distintos, así que la mejora de tiempo también depende del modelo.
 
 814. **Simulacro del Error Reporter: funciona** (2026-12-15), con el sí de la usuaria. Un flujo temporal que fallaba a propósito disparó `CKOju9JVnSMymfKv` en menos de 1 s; llegaron el Telegram (bot «Avisos Crating Express») y el correo a risosadmi. Detalle visto: el correo dice «Nodo: ?» porque busca el nombre en `execution.error.node`, que no siempre viene; Telegram sí lo muestra porque usa `lastNodeExecuted` de respaldo. **Corregido el mismo día** (asunto y cuerpo del correo), probado en un flujo temporal con los datos del error real, sin mandar otro correo; se verá en el próximo error real. Flujo temporal borrado (n8n exige desactivarlo antes de borrarlo): 42 flujos, 38 activos.
+
+815. **Vigía semanal de modelos de IA retirados** (2026-12-15), para que no se repita lo de Marco (ítem 811). Flujo `DMQYuhLY09EZfoE4`, lunes 8:00 de Miami: lee los flujos activos, saca solo qué modelos usan y avisa por Telegram y correo únicamente si uno ya no existe o no pudo revisar. Groq y OpenRouter, contra su lista; Zhipu, con una llamada mínima gratis, porque `glm-4.5-flash` funciona pero no figura en su lista. La voz de Marco (VAPI) está escrita a mano en el nodo «🔎 Modelos en uso»: si se cambia en VAPI, cambiarla ahí. Hoy todo vigente; 5 casos probados sin enviar nada. **No cubre:** OpenAI, Pollinations, el relevo de Vox54 ni Grillo. **Falta:** ver la primera corrida del lunes 21-dic.
 
 ## Error conocido
 

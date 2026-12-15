@@ -1,0 +1,341 @@
+{
+  "id": "DMQYuhLY09EZfoE4",
+  "name": "🔭 Vigía de Modelos de IA — G54",
+  "active": true,
+  "updatedAt": "2026-12-15T14:24:27.186Z",
+  "tags": [],
+  "settings": {
+    "errorWorkflow": "CKOju9JVnSMymfKv",
+    "timezone": "America/New_York",
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "cron",
+      "name": "⏰ Lunes 8:00 (Miami)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "📥 n8n: flujos activos",
+      "name": "📥 n8n: flujos activos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "url": "https://n8n.mdarthurdigital.com/api/v1/workflows?active=true&limit=250",
+        "options": {
+          "timeout": 60000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "GBLSmCbCbzRirBc7",
+          "name": "n8n API — Self (Vigía)"
+        }
+      }
+    },
+    {
+      "id": "🔎 Modelos en uso",
+      "name": "🔎 Modelos en uso",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Saca de los flujos ACTIVOS qué modelos de IA usa cada uno, por proveedor. No hay lista que mantener a mano.\nconst usos = { groq: {}, openrouter: {}, zhipu: {} };\nconst sumar = (p, m, f) => { (usos[p][m] = usos[p][m] || []); if (!usos[p][m].includes(f)) usos[p][m].push(f); };\nconst flujos = ($input.first().json.data || []).filter(w => w.active);\nconst yo = $workflow.id;\nfor (const w of flujos) {\n  if (w.id === yo) continue;\n  for (const n of w.nodes || []) {\n    if (n.disabled) continue;\n    const t = JSON.stringify(n.parameters || {}).replace(/\\\\/g, '');\n    for (const [, m] of t.matchAll(/[\"'`](openai\\/gpt-oss[\\w.-]*|whisper-large[\\w.-]*|llama-\\d[\\w.-]*)[\"'`]/g)) sumar('groq', m, w.name);\n    for (const [, m] of t.matchAll(/[\"'`](glm-[\\w.-]+)[\"'`]/g)) sumar('zhipu', m, w.name);\n    for (const [, m] of t.matchAll(/[\"'`]([\\w-]+\\/[\\w.-]+:free|google\\/[\\w.:-]+)[\"'`]/g)) sumar('openrouter', m, w.name);\n    // Cualquier otro nombre de modelo escrito en un nodo que llama a ese proveedor\n    const host = t.includes('api.groq.com') ? 'groq' : t.includes('openrouter.ai') ? 'openrouter' : t.includes('bigmodel.cn') ? 'zhipu' : null;\n    if (host) for (const [, m] of t.matchAll(/[\"'`]?model[\"'`]?\\s*:\\s*[\"'`]([\\w.\\/:-]+)[\"'`]/g)) sumar(host, m, w.name);\n  }\n}\n// La voz de Marco vive en VAPI (no en n8n) y usa este modelo de Groq. Si se cambia allá, cambiarlo acá.\nsumar('groq', 'openai/gpt-oss-120b', 'Voz de Marco por teléfono (VAPI)');\nreturn [{ json: { usos, flujos_leidos: flujos.length } }];"
+      }
+    },
+    {
+      "id": "📋 Groq: modelos vigentes",
+      "name": "📋 Groq: modelos vigentes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.groq.com/openai/v1/models",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "groqApi"
+      },
+      "credentials": {
+        "groqApi": {
+          "id": "jORffbRhRNohHT1B",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "id": "📋 OpenRouter: modelos vigentes",
+      "name": "📋 OpenRouter: modelos vigentes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "url": "https://openrouter.ai/api/v1/models",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "🔧 Zhipu: por probar",
+      "name": "🔧 Zhipu: por probar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "alwaysOutputData": true,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return Object.keys($('🔎 Modelos en uso').first().json.usos.zhipu).map(model => ({ json: { model } }));"
+      }
+    },
+    {
+      "id": "🧪 Zhipu: llamada mínima",
+      "name": "🧪 Zhipu: llamada mínima",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.model || '', max_tokens: 5, thinking: { type: 'disabled' }, messages: [{ role: 'user', content: 'hola' }] }) }}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "rWF3VkYbayILPZTH",
+          "name": "Zhipu GLM � Fallback IA (G54)"
+        }
+      }
+    },
+    {
+      "id": "⚖️ Comparar",
+      "name": "⚖️ Comparar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const { usos, flujos_leidos } = $('🔎 Modelos en uso').first().json;\nconst problemas = [], sinRevisar = [];\nif (!flujos_leidos || !Object.keys(usos.groq).length) sinRevisar.push('la lista de flujos de n8n');\n\nfor (const [prov, nombre, nodo] of [['groq', 'Groq', '📋 Groq: modelos vigentes'], ['openrouter', 'OpenRouter', '📋 OpenRouter: modelos vigentes']]) {\n  const ids = (($(nodo).first().json.body || {}).data || []).map(m => m.id);\n  if (!ids.length) { sinRevisar.push(nombre); continue; }\n  for (const [m, fl] of Object.entries(usos[prov])) if (!ids.includes(m)) problemas.push({ nombre, m, fl });\n}\n// Zhipu no lista sus modelos gratis: se prueba cada uno con una llamada mínima.\n// 400/404 = el modelo ya no existe. Saturación (429/5xx) no es un retiro.\nconst pedidos = $('🔧 Zhipu: por probar').all();\n$input.all().forEach((it, i) => {\n  const m = pedidos[i] && pedidos[i].json.model; if (!m) return;\n  const c = it.json.statusCode;\n  if (c === 400 || c === 404) problemas.push({ nombre: 'Zhipu', m, fl: usos.zhipu[m] });\n  else if (c === 401 || c === 403) sinRevisar.push('Zhipu (rechazó la clave)');\n});\nif (!problemas.length && !sinRevisar.length) return [];\nlet texto = '';\nif (problemas.length) texto += '⚠️ Modelos de IA que el proveedor ya no ofrece:\\n' + problemas.map(p => `\\n• ${p.m} (${p.nombre})\\n  Lo usan: ${p.fl.join(', ')}`).join('\\n') + '\\n\\nHay que cambiarlos por uno vigente.';\nif (sinRevisar.length) texto += (texto ? '\\n\\n' : '') + 'No se pudo revisar: ' + [...new Set(sinRevisar)].join(', ') + '.';\nreturn [{ json: { texto, problemas: problemas.length } }];"
+      }
+    },
+    {
+      "id": "tg",
+      "name": "📲 Aviso por Telegram",
+      "webhookId": "ded13e8b-091d-4d49-a3fa-4196781854bb",
+      "notes": "25-nov: segundo canal de avisos. Si se vence la autorización del correo, los errores siguen llegando por Telegram (chat de la usuaria).",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        1760,
+        -100
+      ],
+      "parameters": {
+        "chatId": "8156971141",
+        "text": "={{ $json.texto }}\n(El mismo aviso va por correo a risosadmi.)",
+        "additionalFields": {
+          "disable_web_page_preview": true,
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "VkR1EffB7eiiUqRO",
+          "name": "Telegram — Avisos Crating Express (Mónica)"
+        }
+      }
+    },
+    {
+      "id": "em",
+      "name": "📧 Aviso por correo",
+      "webhookId": "fe4c83af-9501-4a79-856a-0ff603d21449",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "onError": "continueRegularOutput",
+      "position": [
+        1760,
+        100
+      ],
+      "parameters": {
+        "fromEmail": "Growth54 <risosadmi@gmail.com>",
+        "toEmail": "risosadmi@gmail.com",
+        "subject": "⚠️ Modelos de IA para revisar en n8n",
+        "emailType": "html",
+        "options": {
+          "allowUnauthorizedCerts": false,
+          "appendAttribution": false
+        },
+        "html": "=<div style=\"font-family:Arial,sans-serif;max-width:640px;color:#333;white-space:pre-line\">{{ $json.texto }}</div>"
+      },
+      "credentials": {
+        "smtp": {
+          "id": "iWBBSSe5AWsCMo89",
+          "name": "Gmail SMTP — risosadmi"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "📥 n8n: flujos activos": {
+      "main": [
+        [
+          {
+            "node": "🔎 Modelos en uso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔎 Modelos en uso": {
+      "main": [
+        [
+          {
+            "node": "📋 Groq: modelos vigentes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📋 Groq: modelos vigentes": {
+      "main": [
+        [
+          {
+            "node": "📋 OpenRouter: modelos vigentes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📋 OpenRouter: modelos vigentes": {
+      "main": [
+        [
+          {
+            "node": "🔧 Zhipu: por probar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔧 Zhipu: por probar": {
+      "main": [
+        [
+          {
+            "node": "🧪 Zhipu: llamada mínima",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧪 Zhipu: llamada mínima": {
+      "main": [
+        [
+          {
+            "node": "⚖️ Comparar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⏰ Lunes 8:00 (Miami)": {
+      "main": [
+        [
+          {
+            "node": "📥 n8n: flujos activos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⚖️ Comparar": {
+      "main": [
+        [
+          {
+            "node": "📲 Aviso por Telegram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "📧 Aviso por correo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
