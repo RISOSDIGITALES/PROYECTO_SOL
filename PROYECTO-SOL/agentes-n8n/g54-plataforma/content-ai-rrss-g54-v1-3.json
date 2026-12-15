@@ -2,7 +2,7 @@
   "id": "wyO1f93A66imn9qw",
   "name": "🎨 Content AI — RRSS G54 v1.3",
   "active": true,
-  "updatedAt": "2026-12-12T13:37:14.225Z",
+  "updatedAt": "2026-12-15T20:22:51.531Z",
   "tags": [],
   "settings": {
     "executionOrder": "v1",
@@ -1041,6 +1041,103 @@
         "mode": "runOnceForEachItem",
         "jsCode": "const __httpConTope = (o) => this.helpers.httpRequest(Object.assign({ timeout: 120000 }, o)); // 17-nov: tope por defecto de 2 min si la llamada no trae uno\n// 🔓 Sesiones G54 (17-nov): cada login maestro crea un token que no vence y n8n guarda la salida de cada corrida.\n// Este nodo deja pasar todo igual, anota el token nuevo y cierra los de corridas anteriores de este mismo login\n// (más de 30 min: ninguna corrida dura tanto). En reposo queda como mucho una sesión abierta por login.\nconst BASE = (() => { try { return String(($('⚙️ Config Growth54').item.json.G54_BASE_URL)).replace(/\\/+$/, ''); } catch (e) { return ''; } })();\nconst st = $getWorkflowStaticData('global');\nconst k = 'sesionesG54__' + \"\\ud83d\\udd10 G54: Login Sesi\\u00f3n\";\nconst ahora = Date.now();\nconst quedan = [];\nfor (const s of (Array.isArray(st[k]) ? st[k] : [])) {\n  if (ahora - s.t > 30 * 60e3) {\n    try { await __httpConTope({ method: 'POST', url: s.b + '/api/auth/logout', headers: { Authorization: 'Bearer ' + s.tok, Accept: 'application/json' }, json: true, timeout: 5000 }); } catch (e) {}\n  } else quedan.push(s);\n}\nconst tok = $input.item.json && $input.item.json.access_token;\nif (tok && BASE) quedan.push({ tok, b: BASE, t: ahora });\nst[k] = quedan.slice(-50);\nreturn $input.item;\n"
       }
+    },
+    {
+      "id": "promesas-revisar",
+      "name": "🛡️ Revisar Promesas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1964,
+        -340
+      ],
+      "parameters": {
+        "jsCode": "// Control de promesas (15-dic): la IA a veces se saltea la regla «nunca inventes garantías, descuentos ni cifras».\n// Se compara con los datos de ESTA empresa y con la idea aprobada: lo que ellos mencionan, se permite.\nconst revisar = (post, ctx) => {\n  const plano = (t) => String(t || '').replace(/[\\u2010-\\u2015\\u2212]/g, '-').replace(/[\\u00a0\\u202f]/g, ' ');\n  const datos = plano([ctx.empresa_descripcion, ctx.empresa_propuesta_valor, typeof ctx.servicios_resumen === 'string' ? ctx.servicios_resumen : JSON.stringify(ctx.servicios_resumen || ''), ctx.tema_texto, ctx.keyword_principal, ctx.estrategia_pilares].join('\\n'));\n  // Garantías: no alcanza con que los datos digan «garantizamos»; tiene que ser sobre lo mismo (entrega, dinero, daños).\n  const temas = { 'la entrega o el plazo': /entreg|plazo|puntual|mismo d[ií]a|a tiempo|atras|retras|deliver|deadline|on[- ]time|same[- ]day|turnaround|punctual/i, 'devolver el dinero': /devoluci|devolv|reembols|dinero|money|refund/i, 'que no habrá daños': /daño|rotura|intact|damage|breakage/i };\n  const trozos = (t) => t.match(/\\b(?:garant(?:[ií]a|iz)|guarant(?:ee|y)|warrant(?:y|ies)|money[- ]back)[^.\\n]*/gi) || [];\n  const garantiaMala = (f) => { for (const g of trozos(f)) { const t = Object.entries(temas).filter(([, r]) => r.test(g)); const enDatos = trozos(datos);\n    if (!t.length && !enDatos.length) return 'una garantía'; for (const [n, r] of t) if (!enDatos.some(d => r.test(d))) return 'garantizar ' + n; } return ''; };\n  const grupos = [\n    ['un descuento', /\\bdescuentos?\\b|\\brebajas?\\b|\\bdiscount(?:s|ed)?\\b/i],\n    ['algo gratis', /\\bgratis\\b|\\bgratuit[oa]s?\\b|\\bfor free\\b|\\bfree of charge\\b|\\bfree (?:shipping|delivery|pickup|storage|installation)\\b/i],\n    ['una promoción', /\\bofertas? (?:especial|limitada|por tiempo)\\w*|\\bpromoci(?:ó|o)n(?:es)?\\b|\\bspecial offers?\\b|\\blimited[- ]time\\b|\\b2x1\\b/i],\n    ['que nunca habrá atrasos', /\\bnever miss (?:a|an|your|another)\\b[^.]{0,20}\\bdeadlines?\\b|\\bcero (?:retrasos|atrasos|demoras)\\b|\\bzero delays?\\b/i],\n  ];\n  const gratisOk = /\\b(?:cotizaci[oó]n|presupuesto|estimado|consulta|asesor[ií]a)\\w*\\s+(?:es\\s+)?(?:gratis|gratuit[oa]s?)\\b/gi; // cotizar gratis no es una promesa\n  const malas = [];\n  for (const campo of ['hook', 'mensaje', 'mensaje_linkedin', 'hook_tiktok', 'mensaje_tiktok', 'cta', 'cta_tiktok', 'texto_canva_titulo', 'texto_canva_subtitulo']) {\n    const limpio = plano(post[campo]).replace(/https?:\\/\\/\\S+/g, ' ');\n    for (const frase of limpio.split(/(?<=[.!?])\\s+|\\n+/)) {\n      const f = frase.replace(gratisOk, ' ');\n      const por = grupos.filter(([, r]) => r.test(f) && !r.test(datos)).map(([n]) => n);\n      const gar = garantiaMala(f); if (gar) por.unshift(gar);\n      for (const m of f.matchAll(/(?:\\$\\s?\\d[\\d.,]*|\\b\\d[\\d.,]*\\s?%|\\b\\d+\\+?\\s+(?:años|years)\\b)/gi)) {\n        const n = m[0].replace(/\\s+/g, '').toLowerCase();\n        if (!/^100%$/.test(n) && !datos.replace(/\\s+/g, '').toLowerCase().includes(n)) por.push('la cifra ' + m[0].trim());\n      }\n      if (por.length) malas.push({ campo, frase: frase.trim(), por: por.join(' y ') });\n    }\n  }\n  return malas;\n};\nconst leer = (j) => { const t = j.candidates?.[0]?.content?.parts?.[0]?.text || j.choices?.[0]?.message?.content || ''; try { return JSON.parse(t); } catch (e) { const m = t.match(/\\{[\\s\\S]*\\}/); try { return m ? JSON.parse(m[0]) : null; } catch (e2) { return null; } } };\nconst ctx = $('🔧 Preparar Contexto para IA').first().json;\nconst entrada = $input.first().json;\nconst post = leer(entrada);\nconst promesas = post ? revisar(post, ctx) : []; // si vino roto, lo corta «Parsear Post Español»\nif (!promesas.length) return [{ json: { ...entrada, promesas }, pairedItem: { item: 0 } }];\nconst prompt_correccion = `Este post promete cosas que la empresa no ofrece en sus datos. Corregí SOLO estas frases:\n${promesas.map(p => `- Campo \"${p.campo}\": «${p.frase}» (promete ${p.por})`).join('\\n')}\n\nCómo corregir:\n- Sacá la promesa y dejá el resto de la frase con sentido, en el mismo idioma y con el mismo trato.\n- La frase corregida tiene que quedar completa, con su verbo y bien escrita. Ejemplo: «We guarantee same-day delivery, so you never miss a deadline» pasa a «We offer same-day delivery».\n- No la cambies por otra promesa ni por otra forma de decir lo mismo. No agregues datos.\n- Los demás campos y frases van idénticos, letra por letra.\n\nPOST:\n${JSON.stringify(post, null, 1)}\n\nDevuelve ÚNICAMENTE el JSON completo, con los mismos campos.`;\nreturn [{ json: { ...entrada, promesas, prompt_correccion }, pairedItem: { item: 0 } }];\n"
+      }
+    },
+    {
+      "id": "promesas-if",
+      "name": "🔀 ¿Promesas inventadas?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2184,
+        -340
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "p1",
+              "leftValue": "={{ $json.promesas.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "promesas-groq",
+      "name": "🤖 Groq: Corregir Promesas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        2404,
+        -440
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "groqApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'openai/gpt-oss-120b', messages: [ { role: 'system', content: $('🔧 Armar Prompt del Post').item.json.prompt_sistema }, { role: 'user', content: $json.prompt_correccion } ], temperature: 0.2, max_tokens: 4000, reasoning_effort: 'low', response_format: { type: 'json_object' } }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "credentials": {
+        "groqApi": {
+          "id": "jORffbRhRNohHT1B",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "id": "promesas-correccion",
+      "name": "🛡️ Revisar Corrección",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2624,
+        -440
+      ],
+      "parameters": {
+        "jsCode": "// Control de promesas (15-dic): la IA a veces se saltea la regla «nunca inventes garantías, descuentos ni cifras».\n// Se compara con los datos de ESTA empresa y con la idea aprobada: lo que ellos mencionan, se permite.\nconst revisar = (post, ctx) => {\n  const plano = (t) => String(t || '').replace(/[\\u2010-\\u2015\\u2212]/g, '-').replace(/[\\u00a0\\u202f]/g, ' ');\n  const datos = plano([ctx.empresa_descripcion, ctx.empresa_propuesta_valor, typeof ctx.servicios_resumen === 'string' ? ctx.servicios_resumen : JSON.stringify(ctx.servicios_resumen || ''), ctx.tema_texto, ctx.keyword_principal, ctx.estrategia_pilares].join('\\n'));\n  // Garantías: no alcanza con que los datos digan «garantizamos»; tiene que ser sobre lo mismo (entrega, dinero, daños).\n  const temas = { 'la entrega o el plazo': /entreg|plazo|puntual|mismo d[ií]a|a tiempo|atras|retras|deliver|deadline|on[- ]time|same[- ]day|turnaround|punctual/i, 'devolver el dinero': /devoluci|devolv|reembols|dinero|money|refund/i, 'que no habrá daños': /daño|rotura|intact|damage|breakage/i };\n  const trozos = (t) => t.match(/\\b(?:garant(?:[ií]a|iz)|guarant(?:ee|y)|warrant(?:y|ies)|money[- ]back)[^.\\n]*/gi) || [];\n  const garantiaMala = (f) => { for (const g of trozos(f)) { const t = Object.entries(temas).filter(([, r]) => r.test(g)); const enDatos = trozos(datos);\n    if (!t.length && !enDatos.length) return 'una garantía'; for (const [n, r] of t) if (!enDatos.some(d => r.test(d))) return 'garantizar ' + n; } return ''; };\n  const grupos = [\n    ['un descuento', /\\bdescuentos?\\b|\\brebajas?\\b|\\bdiscount(?:s|ed)?\\b/i],\n    ['algo gratis', /\\bgratis\\b|\\bgratuit[oa]s?\\b|\\bfor free\\b|\\bfree of charge\\b|\\bfree (?:shipping|delivery|pickup|storage|installation)\\b/i],\n    ['una promoción', /\\bofertas? (?:especial|limitada|por tiempo)\\w*|\\bpromoci(?:ó|o)n(?:es)?\\b|\\bspecial offers?\\b|\\blimited[- ]time\\b|\\b2x1\\b/i],\n    ['que nunca habrá atrasos', /\\bnever miss (?:a|an|your|another)\\b[^.]{0,20}\\bdeadlines?\\b|\\bcero (?:retrasos|atrasos|demoras)\\b|\\bzero delays?\\b/i],\n  ];\n  const gratisOk = /\\b(?:cotizaci[oó]n|presupuesto|estimado|consulta|asesor[ií]a)\\w*\\s+(?:es\\s+)?(?:gratis|gratuit[oa]s?)\\b/gi; // cotizar gratis no es una promesa\n  const malas = [];\n  for (const campo of ['hook', 'mensaje', 'mensaje_linkedin', 'hook_tiktok', 'mensaje_tiktok', 'cta', 'cta_tiktok', 'texto_canva_titulo', 'texto_canva_subtitulo']) {\n    const limpio = plano(post[campo]).replace(/https?:\\/\\/\\S+/g, ' ');\n    for (const frase of limpio.split(/(?<=[.!?])\\s+|\\n+/)) {\n      const f = frase.replace(gratisOk, ' ');\n      const por = grupos.filter(([, r]) => r.test(f) && !r.test(datos)).map(([n]) => n);\n      const gar = garantiaMala(f); if (gar) por.unshift(gar);\n      for (const m of f.matchAll(/(?:\\$\\s?\\d[\\d.,]*|\\b\\d[\\d.,]*\\s?%|\\b\\d+\\+?\\s+(?:años|years)\\b)/gi)) {\n        const n = m[0].replace(/\\s+/g, '').toLowerCase();\n        if (!/^100%$/.test(n) && !datos.replace(/\\s+/g, '').toLowerCase().includes(n)) por.push('la cifra ' + m[0].trim());\n      }\n      if (por.length) malas.push({ campo, frase: frase.trim(), por: por.join(' y ') });\n    }\n  }\n  return malas;\n};\nconst leer = (j) => { const t = j.candidates?.[0]?.content?.parts?.[0]?.text || j.choices?.[0]?.message?.content || ''; try { return JSON.parse(t); } catch (e) { const m = t.match(/\\{[\\s\\S]*\\}/); try { return m ? JSON.parse(m[0]) : null; } catch (e2) { return null; } } };\nconst ctx = $('🔧 Preparar Contexto para IA').first().json;\nconst antes = $('🛡️ Revisar Promesas').first().json;\nconst original = leer(antes), nuevo = leer($input.first().json);\nconst lista = (l) => l.map(p => `«${p.frase}» (${p.por})`).join(' | ').slice(0, 600);\nif (!nuevo || !String(nuevo.hook || '').trim() || String(nuevo.mensaje || '').trim().length < 80) {\n  throw new Error('Content AI: el post promete algo que no está en los datos de la empresa y no se pudo corregir (la IA no contestó bien). No se guarda; la idea queda sin usar. ' + lista(antes.promesas));\n}\n// Solo se toman los campos que había que corregir: el resto queda como estaba.\nconst post = { ...original };\nfor (const c of new Set(antes.promesas.map(p => p.campo))) if (String(nuevo[c] || '').trim()) post[c] = nuevo[c];\nconst quedan = revisar(post, ctx);\nif (quedan.length) throw new Error('Content AI: el post sigue prometiendo algo que no está en los datos de la empresa después de corregirlo. No se guarda; la idea queda sin usar. ' + lista(quedan));\nreturn [{ json: { choices: [{ message: { content: JSON.stringify(post) } }], promesas_corregidas: antes.promesas }, pairedItem: { item: 0 } }];\n"
+      }
     }
   ],
   "connections": {
@@ -1292,7 +1389,7 @@
       "main": [
         [
           {
-            "node": "🔍 Parsear Post Español",
+            "node": "🛡️ Revisar Promesas",
             "type": "main",
             "index": 0
           }
@@ -1355,7 +1452,7 @@
       "main": [
         [
           {
-            "node": "🔍 Parsear Post Español",
+            "node": "🛡️ Revisar Promesas",
             "type": "main",
             "index": 0
           }
@@ -1373,7 +1470,7 @@
       "main": [
         [
           {
-            "node": "🔍 Parsear Post Español",
+            "node": "🛡️ Revisar Promesas",
             "type": "main",
             "index": 0
           }
@@ -1414,6 +1511,57 @@
         [
           {
             "node": "🏢 G54: Cambiar Empresa Activa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🛡️ Revisar Promesas": {
+      "main": [
+        [
+          {
+            "node": "🔀 ¿Promesas inventadas?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔀 ¿Promesas inventadas?": {
+      "main": [
+        [
+          {
+            "node": "🤖 Groq: Corregir Promesas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🔍 Parsear Post Español",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🤖 Groq: Corregir Promesas": {
+      "main": [
+        [
+          {
+            "node": "🛡️ Revisar Corrección",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🛡️ Revisar Corrección": {
+      "main": [
+        [
+          {
+            "node": "🔍 Parsear Post Español",
             "type": "main",
             "index": 0
           }
