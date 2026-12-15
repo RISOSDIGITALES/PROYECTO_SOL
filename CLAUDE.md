@@ -61,11 +61,12 @@ Las ya confirmadas se sacan de acá (las del 14-dic quedaron en `PROYECTO-SOL/hi
 
 *Para hacer ya:*
 000. **16-dic, al empezar y antes de cualquier otra prueba con Grillo:** con el cupo renovado, correr una sola vez `hermes/4-probar-ordenar-tareas.ps1` (habilidad 0.2.3) y anotar qué modelo contestó. Si contestó el chico, no vale: no repetir ese día (ítem 826). Después, también una sola vez y con `-modelo gemini-3.5-flash`: `5-hablar-con-grillo.ps1` con los encargos 10 (llamada inventada, 6 errores: monto, promesa de WhatsApp, transporte, dato repetido, no preguntó cómo lo conoció, dos idiomas) y 11 (reporte; cambiar «de hoy» por «del 15-dic» y encender el timbre). Las tres pruebas gastan casi las 20 llamadas del día (ítem 827).
+0a. **Post 227 de Crating Express, ya publicado** (ítem 830): garantiza la entrega el mismo día; la usuaria decide si cambia esa frase en Facebook.
 00. **21-dic (lunes), en la rutina:** ver que corrió bien el vigía de modelos de IA (`DMQYuhLY09EZfoE4`, ítem 815). Los flujos pasan a ser 43 (39 activos).
 0. **Habilidad de ordenar tareas para Don Marc** (entrada del 12-dic, ítem 808): él va a pedir ayuda para implementarla; armarla con sus propias tareas cuando la pida (sin tocar el Grillo de la usuaria). Lo de si «aprende para mejorar» ya se le respondió (14-dic). Ojo: `3-actualizar-grillo.ps1` copia con `-Force` y pisaría lo que el Grillo aprenda en `skills\mda`.
 1b. **7 borradores de Camila (Miami Art Week, ids 32-38, ítem 718):** son pruebas (la usuaria, 10-dic): no hay que avisar ni aprobarlos. **Trato 288** (pedido real por la web del 24-nov, ítem 714): que el vendedor confirme tipo de caja y fecha.
 2. **Paquete de Mónica v15:** está en git, en `docs/monica-v15/` de `DESARROLLO_SOL` (decidido el 23-nov: el ingeniero lo toma de ahí; copia en `C:\SOLANGE RESPALDOS\agente-correo-monica-SOL\v15-SOL\para-el-ingeniero\`).
-4b. **Inventario:** la página de Notion está en la papelera (ítem 817); **en el reporte del 15-dic, agregar al final esta línea para Don Marc (aprobada por la usuaria):** «El inventario de tareas de RISOS quedó en la papelera de Notion con la sección anterior. ¿Lo paso a la nueva de Paperclip? Ojo: ahí proponía que RISOS todavía no necesita un agente coordinador.» Después, esperar su respuesta.
+4b. **Inventario:** la página de Notion está en la papelera (ítem 817); la pregunta a Don Marc (¿lo paso a la sección nueva de Paperclip?) va al final del reporte del 15-dic; esperar su respuesta.
 4e. **Mónica con el tono y la firma de Lea Sandoval** (ítem 738): probada en real y subida a `DESARROLLO_SOL` (último: `53de6f9`, con los resaltados del ítem 743 probados en real); **2-dic: el ingeniero ya lo subió** (según la usuaria); falta que Don Marc lo pruebe.
 4d. **Personajes de G54 (Don Marc, 28-nov, sin prioridad; 30-nov: primero la estrategia de marketing, un avatar o varios, la define Don Marc con la usuaria):** proponer qué personajes necesita G54 (vendedor, explicador de la plataforma, uno por servicio) y cómo definir nombre, aspecto y ropa de cada uno. **1-dic:** la usuaria subió a Notion la propuesta de la familia de avatares (`Growth54_Sistema_de_Agentes_Completo.pdf`).
 4g. **Reunión con Don Marc** (solo cuando él la convoque; no proponerla)  sobre los papeles de Marco, Mónica, Lea y el Carpinterito en CE** (1-dic; 2-dic: «vamos a pulir esto también», ahí revisa también las notas de avatares): la agenda él; preparación hecha el 2-dic (en el chat). El Carpinterito es el avatar animado inicial de Marco (antes Alex). Notas a la propuesta de avatares para la reunión: https://claude.ai/artifact/NWP86zLcxkN4Bk2EiDhUXA
@@ -660,6 +661,18 @@ El reporte se escribe en primera persona, en tono conversacional, siguiendo el o
 
 ---
 
+### 2026-12-15 (Martes)
+
+Arranqué con la rutina: cero errores, la cola de posts vacía y los comentarios de Don Marc del 14, que dio el visto bueno y no dejó pedidos nuevos. Después hice un simulacro del aviso de errores, que llegó bien por Telegram y correo, y a raíz de lo que pasó ayer con Marco dejé un vigía que cada lunes revisa si alguno de los modelos de IA que usamos fue retirado. También volví sobre la voz de Marco: en las simulaciones el modelo nuevo fallaba en español, porque daba por enviado un WhatsApp que el cliente no había autorizado y repetía preguntas, así que lo cambié a gpt-4.1-mini. Además decidí que Marco no escriba primero por WhatsApp: al final de la llamada da el número para que escriba el cliente. Falta confirmarlo con una llamada real.
+
+Buena parte del día fue de Grillo. Ahora él y Claude se pasan tareas y se avisan en el momento, y probé que levanta y apaga un servidor local. Descubrí que a veces contestaba con un modelo más limitado porque las pruebas gastaban el cupo gratis de 20 llamadas por día, y lo corregí. Mejoré tres de sus habilidades y le sumé dos: escribir mensajes cortos y revisar un post antes de aprobarlo. Al probar esta última con posts reales apareció que uno ya publicado de Crating Express garantiza la entrega el mismo día, algo que su perfil no respalda. Por eso agregué un control en Content AI y en Reels AI, para todas las empresas de G54: si el texto promete una garantía, un descuento o una cifra que la empresa no tiene en sus datos, lo corrige antes de guardarlo, y si no puede, no lo guarda y avisa. Ese post lo dejé como está por ahora.
+
+Todo quedó subido y el uso semanal está en 12 %. Mañana, con el cupo renovado, sigo con las pruebas de Grillo en el modelo bueno.
+
+- El inventario de tareas de RISOS quedó en la papelera de Notion con la sección anterior. ¿Lo paso a la nueva de Paperclip? Ojo: ahí proponía que RISOS todavía no necesita un agente coordinador.
+
+---
+
 ### 2026-12-14 (Lunes)
 
 Arranqué con la rutina: cero errores, los informes del lunes a su hora y los comentarios de Don Marc del 12, que dio el visto bueno y dijo que le hace falta su propia versión de la habilidad que ordena mis tareas. Repasé los pendientes y casi todo espera a otros, así que me dediqué a Grillo: le sumé a la habilidad el dato de que el SEO, los anuncios y la web de G54 son del ingeniero, y desde hoy las pruebas las corre Claude desde la terminal sin que yo copie comandos. En la primera prueba cumplió todas las reglas; los errores que quedaban venían de un archivo de contexto viejo, que actualicé. Después lo aligeré para que lea menos de Notion y use el modelo rápido, y cada llamada bajó casi a la mitad, pero no pude medir el tiempo total: Google estaba saturado y descubrí que la cuota gratis tiene un tope de 20 llamadas por día por modelo, cuando cada tarea de Grillo gasta entre 9 y 13. La prueba queda para mañana con la cuota nueva.
@@ -681,15 +694,5 @@ Después fueron tareas menores: agregué el correo nuevo, risosdos@mdarthur.com,
 Todo quedó subido y el uso semanal está en 48 %.
 
 - «¿Quizá me ayuda a mí también?» (la habilidad de ordenar tareas): sí; lee las tareas del Seguimiento de TAREAS y sus comentarios y las ordena en Hoy, Esta semana, Cuando haya tiempo y Esperando a otros. Se le puede armar una igual con sus propias tareas cuando quiera.
-
----
-
-### 2026-12-11 (Viernes)
-
-Arranqué con la rutina: cero errores, la cola de posts vacía y los comentarios de Don Marc del 10, que dio el visto bueno, sugirió sumar en su momento tácticas de TikTok a las habilidades de redes de G54 y dejó lo de los personajes a un paso de definirse. Después limpié la lista de pendientes para dejar solo lo nuestro, leí lo que dejó Don Marc sobre Paperclip y anoté lo esencial para usarlo en paralelo a Hermes, actualicé el Éxodo con TikTok encendido y el pedido de ver sus métricas en el panel, y saqué del mapa del sitio de Crating Express la página de cajones y refuerzos, que seguía apareciendo porque Rank Math la tenía guardada en caché.
-
-La tarde fue de Grillo. Primero no arrancaba: la base de datos interna de Hermes tenía índices dañados por los intentos de ayer desde Claude, y la reparé desde mi PowerShell sin perder nada. Con eso repetí la revisión de la conversación de Marco y encontró los 11 errores escondidos, incluido el que se le había escapado ayer. Después lo conecté a Notion solo para leer y le armé una habilidad nueva que lee mis tareas del Seguimiento de TAREAS y los comentarios de Don Marc y me las ordena en hoy, esta semana, cuando haya tiempo y esperando a otros; en la segunda corrida ya aplicó casi todas las correcciones y le ajusté la última regla. También probé que encuentra archivos en la computadora por nombre y fecha: acertó los 8 que toqué hoy.
-
-Todo quedó subido y el uso semanal está en 45 %.
 
 ---
