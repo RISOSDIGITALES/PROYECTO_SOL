@@ -3,7 +3,7 @@
 # Uso (desde la raíz del repo):  python PROYECTO-SOL/scripts/exportar-agentes.py
 # Borra y vuelve a crear la carpeta agentes-n8n, así que siempre refleja lo que hay hoy en n8n.
 # Los valores a tapar salen de .secrets.local.md (nunca se escriben en este archivo).
-import json, re, shutil, unicodedata, urllib.request, datetime, pathlib
+import json, re, shutil, time, unicodedata, urllib.request, datetime, pathlib
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 DESTINO = RAIZ / 'PROYECTO-SOL' / 'agentes-n8n'
@@ -60,18 +60,26 @@ def tapar(texto):
 
 def get(url):
     req = urllib.request.Request(url, headers={'X-N8N-API-KEY': sec['N8N_API_TOKEN'], 'User-Agent': 'export'})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read())
+    for intento in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read())
+        except OSError:
+            if intento == 3:
+                raise
+            time.sleep(5 * (intento + 1))
 
 
 lista = [w for w in get('https://n8n.mdarthurdigital.com/api/v1/workflows?limit=250')['data'] if not no_publicar(w)]
+# Se baja todo antes de borrar nada: un corte de internet a la mitad ya no deja la copia incompleta (pasó el 15-dic).
+completos = {w['id']: get(f"https://n8n.mdarthurdigital.com/api/v1/workflows/{w['id']}") for w in lista}
 if DESTINO.exists():
     # Se vacía por dentro en vez de borrar la carpeta: si una terminal está parada en ella, Windows no deja borrarla.
     for hijo in DESTINO.iterdir():
         shutil.rmtree(hijo) if hijo.is_dir() else hijo.unlink()
 filas = []
 for w in sorted(lista, key=lambda w: (grupo(w), w['name'])):
-    full = get(f"https://n8n.mdarthurdigital.com/api/v1/workflows/{w['id']}")
+    full = completos[w['id']]
     # Sin pinData ni staticData: pueden traer datos reales de contactos o tokens guardados por el flujo
     limpio = {k: full.get(k) for k in ('id', 'name', 'active', 'updatedAt', 'tags', 'settings', 'nodes', 'connections')}
     g = grupo(w)
