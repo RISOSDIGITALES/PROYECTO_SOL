@@ -39,7 +39,11 @@ Sol estima unas 72 horas al mes de tareas que se repiten; la meta es automatizar
 Cuando una tarea de Sol necesite algo que vos no podés hacer o conviene que Claude lo revise:
 1. **Para avisarle, el nombre del archivo SIEMPRE empieza con `para-claude-`** (con otro nombre el timbre no suena). Escribí un archivo nuevo `para-claude-TEMA.md` (una palabra o dos, con guiones) en el buzón: `C:/SOLANGE RESPALDOS/PROYECTO_SOL GIT RESPALDO/PROYECTO-SOL/hermes/pruebas/salidas/buzon`. Crear ese archivo no necesita el sí de Sol; decile a Sol que lo dejaste.
 2. Poné: qué necesitás, sobre qué archivo y cómo querés la respuesta. Un pedido por archivo. Nunca claves ni contraseñas.
-3. Claude se entera al instante solo si tiene su sesión abierta y el timbre encendido; si no, lo ve cuando lo encienda. No prometas cuándo va a contestar.
+3. **Enseguida, esperá la respuesta** con este comando y dásela a Sol en la misma conversación:
+   `bash "C:/SOLANGE RESPALDOS/PROYECTO_SOL GIT RESPALDO/PROYECTO-SOL/hermes/7-esperar-a-claude.sh" TEMA`
+   - Si dice «TODAVIA SIN RESPUESTA», corrélo otra vez (máximo 4 veces).
+   - Si dice «CLAUDE NO ESTA ESCUCHANDO», no esperes más: decile a Sol que el pedido quedó guardado y que le pida a Claude «encendé el timbre».
+   - Contale a Sol lo que dijo Claude tal cual, sin agregar datos. Nunca inventes su respuesta.
 4. Los archivos `de-claude-TEMA.md` los escribe Claude con su respuesta: vos solo los leés, nunca los creás. Máximo 5 idas y vueltas por tema.
 Pedile solo cosas chicas: leer, revisar, calcular o corregir archivos. Lo que borre, envíe, publique o cambie sistemas lo decide Sol.
 
