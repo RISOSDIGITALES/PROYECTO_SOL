@@ -15,7 +15,7 @@ Get-Content $log -Tail 40 -Wait | ForEach-Object {
     Write-Host "$hora  Cambió de modelo: $($Matches[1]) -> $($Matches[2])" -ForegroundColor Yellow
   } elseif ($l -match "Retrying API call in ([\d\.]+)s") {
     Write-Host "$hora  Google ocupado: reintenta en $([math]::Round([double]$Matches[1])) s" -ForegroundColor Yellow
-  } elseif ($l -match "(429|too_many_requests|exhausted)") {
+  } elseif ($l -match "(\b429\b|too_many_requests|RESOURCE_EXHAUSTED|quota exceeded)") {
     Write-Host "$hora  Tope de la cuota gratis alcanzado" -ForegroundColor Red
   }
 }

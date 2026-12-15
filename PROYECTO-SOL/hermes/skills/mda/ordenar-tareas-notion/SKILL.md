@@ -1,7 +1,7 @@
 ---
 name: ordenar-tareas-notion
 description: Lee las tareas de Sol en Notion (Seguimiento de TAREAS y los comentarios de Don Marc del RESUMEN DIARIO), las analiza y le arma una lista ordenada de qué hacer primero, con el motivo de cada lugar. Usar cuando Sol pida "ordená mis tareas", "qué hago hoy", "qué tengo pendiente en Notion" o "el enfoque del día".
-version: 0.2.1
+version: 0.2.2
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -34,7 +34,7 @@ Imprime las propiedades de la página («VB Mc», «Comnts Mc») y la primera en
 
 **No busques en Notion** (`notion-search`): los dos ids de arriba ya son los correctos. Las herramientas se llaman `mcp__notion__notion_query_data_sources` y `mcp__notion__notion_fetch`.
 
-**Seguimiento de TAREAS, con pocas llamadas:** una sola consulta a la base (`notion-query-data-sources`) y, después, `notion-fetch` de **como máximo 4 filas**: las que estén «En curso» con la fecha de «Actualizacion/ Termino» más reciente. Las demás se ordenan con lo que trae la consulta. Cada lectura queda en la conversación y se reenvía en cada paso: leer de más te hace lento.
+**Seguimiento de TAREAS, con pocas llamadas:** una sola consulta a la base (`notion-query-data-sources`) y, después, `notion-fetch` de **como máximo 4 filas**: las de **última fecha** más reciente, sin contar RESUMEN DIARIO (ese ya lo leíste). La última fecha de una fila es la más nueva entre «Asignacion / Reasignacion» y «Actualizacion/ Termino»; si una falta, vale la otra. El Estado no importa para elegir: las filas nuevas suelen estar «Sin empezar» y sin fecha de actualización. Las demás se ordenan con lo que trae la consulta. Cada lectura queda en la conversación y se reenvía en cada paso: leer de más te hace lento.
 
 ## Cómo ordenar
 
@@ -44,10 +44,11 @@ Antes de ordenar, sacá de la lista:
 - lo repetido: si dos filas hablan de lo mismo, una sola tarea;
 - lo que **no es de Sol**: Mónica (el agente de correo de CE) es asunto del ingeniero y de Don Marc; no la listes en ningún grupo, ni en «Esperando a otros».
 
-Antes de poner algo en «Hoy», revisá tres cosas:
+Antes de poner algo en «Hoy», revisá estas cosas:
 - **¿Quién lo hace de verdad?** Si el paso siguiente es del ingeniero (crear o conectar una app, dar accesos o permisos, pasar algo a producción) o de Don Marc, va en «Esperando a otros», aunque el tema sea de Sol. Lo mismo si la tarea dice «cuando estén», «a la espera de» o «cuando el ingeniero…»: si vos mismo escribirías que espera algo, no es de hoy.
 - **¿Es de los módulos 2 a 4 de G54?** SEO, AEO y GEO; anuncios pagos (SEM); desarrollo web: son del ingeniero, no de Sol, aunque haya un debate abierto con Don Marc. Van en «Esperando a otros», nunca en «Hoy» ni en «Esta semana».
 - **¿Hay prisa?** Si Don Marc dijo «en su momento», «sin prisa», «más adelante» o algo así, va en «Cuando haya tiempo», aunque sea un comentario suyo de ayer.
+- **¿Está viva?** Si la última fecha de la fila tiene más de 60 días, es una categoría vieja que quedó «En curso» sin que nadie la cierre: no va en «Hoy», ni en «Esta semana», ni en «Cuando haya tiempo», aunque tenga un comentario de Don Marc (también es viejo). Nombralas todas juntas en una sola línea al final: «Sin movimiento hace más de 60 días (¿cerrarlas?): …».
 - **¿Ya lo hizo?** Lo que el reporte de ayer deja «para mañana» pudo hacerse hoy temprano: marcalo con `[confirmá Sol]`.
 
 Después ordená lo que queda en tres grupos:
@@ -63,7 +64,7 @@ Antes de entregar, revisá: que ninguna tarea aparezca en dos grupos y que los n
 ## Cómo entregarlo
 
 - Una línea de resumen: cuántas tareas leíste y cuántas quedaron en cada grupo.
-- Cada tarea en una línea: **qué hacer** (con verbo: «Responderle a Don Marc dónde ver el análisis») + entre paréntesis de dónde salió (la fila del SdT o «comentario de Don Marc, DEC10») + el motivo del lugar en pocas palabras.
+- Cada tarea en una línea: **qué hacer** (con verbo: «Responderle a Don Marc dónde ver el análisis») + entre paréntesis de dónde salió (el nombre de la fila del SdT y su última fecha, como «KPI, MAR16», o «comentario de Don Marc, DEC10», solo si está en la entrada del RESUMEN DIARIO que leíste) + el motivo del lugar en pocas palabras.
 - Si para alguna necesitás un dato que solo Sol sabe (si ya lo hizo, cuánto le lleva), no lo supongas: marcala con `[confirmá Sol]`.
 - Nada de humor dentro de la lista. Si querés bromear, una línea aparte al final.
 
