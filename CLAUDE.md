@@ -640,6 +640,8 @@ Además: el lector de adjuntos de Mónica y el relevo de Vox54 ya tienen el avis
 
 819. **El WhatsApp después de una llamada sale solo si el cliente dijo que sí** (2026-12-15). Antes, `6UWT1GHKZVvCDcc6` lo mandaba al terminar toda llamada «exitosa». Ahora un nodo nuevo, «🔀 ¿Autorizó el WhatsApp?», exige que Marco haya llamado a `enviar_whatsapp` con `autorizado=true` (vale la última); el lead se guarda igual. 7 casos probados en un flujo temporal, sin enviar nada. **Falta:** verlo en una llamada real: no había ninguna guardada con esa función, y si VAPI la mandara en otro formato, el WhatsApp no saldría ni con un «sí». Copia anterior en `respaldos-locales/`.
 
+820. **WhatsApp tras la llamada: a quien nunca escribió probablemente no le llega** (2026-12-15). El flujo `6UWT1GHKZVvCDcc6` manda texto libre, y Meta solo lo entrega si la persona escribió en las últimas 24 h; fuera de eso hace falta una plantilla aprobada. La cuenta de CE no tiene ninguna útil (solo `hello_world`). Solo se consultó, no se creó nada. **Falta (decide la usuaria):** mandar a aprobar una plantilla en español e inglés; con eso se cambia el nodo «📤 Enviar WhatsApp».
+
 ## Error conocido
 
 `API Error: 400 messages: text content blocks must be non-empty` — ocurre en la interfaz web de Claude Code (no en n8n) cuando el historial de conversación tiene bloques de texto vacíos tras llamadas a herramientas. Es un bug de la plataforma. Si ocurre: iniciar nueva sesión; este archivo CLAUDE.md proporciona todo el contexto necesario automáticamente.
