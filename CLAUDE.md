@@ -60,7 +60,7 @@ Las ya confirmadas se sacan de acá (las del 14-dic quedaron en `PROYECTO-SOL/hi
 **Para la próxima sesión (actualizado el 15-dic):**
 
 *Para hacer ya:*
-00. Propuestos el 14-dic, esperan el sí de la usuaria: simulacro del Error Reporter (manda un mensaje al chat de avisos) y un vigía semanal de modelos de IA retirados (ítem 811).
+00. Propuesto el 14-dic, espera el sí de la usuaria: un vigía semanal de modelos de IA retirados (ítem 811).
 0. **Habilidad de ordenar tareas para Don Marc** (entrada del 12-dic, ítem 808): él va a pedir ayuda para implementarla; armarla con sus propias tareas cuando la pida (sin tocar el Grillo de la usuaria). Lo de si «aprende para mejorar» ya se le respondió (14-dic). Ojo: `3-actualizar-grillo.ps1` copia con `-Force` y pisaría lo que el Grillo aprenda en `skills\mda`.
 1b. **7 borradores de Camila (Miami Art Week, ids 32-38, ítem 718):** son pruebas (la usuaria, 10-dic): no hay que avisar ni aprobarlos. **Trato 288** (pedido real por la web del 24-nov, ítem 714): que el vendedor confirme tipo de caja y fecha.
 2. **Paquete de Mónica v15:** está en git, en `docs/monica-v15/` de `DESARROLLO_SOL` (decidido el 23-nov: el ingeniero lo toma de ahí; copia en `C:\SOLANGE RESPALDOS\agente-correo-monica-SOL\v15-SOL\para-el-ingeniero\`).
@@ -625,6 +625,8 @@ El dia de hoy comencé revisando que agentes corrían hoy y que resultado había
 812. **Corte de día 15-dic — diagnóstico limpio; Don Marc sin pedidos nuevos** (2026-12-15): 42 flujos (38 activos), 0 errores desde el 14-dic 20:00 UTC; solo disparadores. Cola de posts vacía (empresas 1 y 6); panel, docs y firma de Meta sin cambios. Notion (entrada del 14-dic, «MUY BIEN», «GRACIAS por el RESUMEN»): todo «ok»; sobre el modelo retirado de Marco, «ohhhh»; sobre si la habilidad aprende, «Bien Sol, GRACIAS por estas noticias» (respondido, cerrado). Ítems 805-807 archivados. El conector `n8n-mcp` no cargó en esta sesión (tiempo agotado).
 
 813. **Grillo: prueba repetida, de 37,6 a 4 minutos, y orden corregido** (2026-12-15). Corrida 1: 4,3 min, 142 000 tokens, 6 llamadas (antes 478 000 y 9); `gemini-flash-latest` estaba saturado (503) y contestó el respaldo `gemini-3.5-flash`. Pero ordenaba mal: ponía primero filas sin tocar desde marzo y abril y se saltaba las nuevas («Sin empezar», sin fecha de actualización). Habilidad 0.2.2: elige por la última fecha de la fila y junta las de más de 60 días en una línea aparte. Corrida 2: 3,5 min, 120 000 tokens, con `gemini-flash-lite-latest`; el orden ya salió bien, pero contó como vieja una fila de 54 días y no abrió ninguna fila (solo leyó la consulta), así que lo que dice que espera cada una no está comprobado. **Falta:** verlo con el modelo principal cuando no esté saturado. `ver-progreso-grillo.ps1` ya no da falsos avisos de «cuota agotada». Las dos corridas usaron respaldos distintos, así que la mejora de tiempo también depende del modelo.
+
+814. **Simulacro del Error Reporter: funciona** (2026-12-15), con el sí de la usuaria. Un flujo temporal que fallaba a propósito disparó `CKOju9JVnSMymfKv` en menos de 1 s; llegaron el Telegram (bot «Avisos Crating Express») y el correo a risosadmi. Detalle visto: el correo dice «Nodo: ?» porque busca el nombre en `execution.error.node`, que no siempre viene; Telegram sí lo muestra porque usa `lastNodeExecuted` de respaldo. **Falta (a decidir):** copiar ese respaldo al correo. Flujo temporal borrado (n8n exige desactivarlo antes de borrarlo): 42 flujos, 38 activos.
 
 ## Error conocido
 
