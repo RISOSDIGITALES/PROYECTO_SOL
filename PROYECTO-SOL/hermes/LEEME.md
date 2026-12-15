@@ -28,7 +28,7 @@ Asistente personal de la usuaria: solo sus tareas. Historia completa: ítems 809
 | `borrador-reporte-diario` 0.2.0 (usa `leer-dia.py`) | forma bien; contenido, falta con un modelo bueno |
 | `revisar-conversacion-marco` 0.2.0 (suma llamadas) | encontró 4 de 6 errores con el chico; falta con uno bueno |
 | `mensajes-cortos` 0.1.0 | bien con el chico |
-| `revisar-post` 0.1.0 (usa `revisar-post.py`) | bien con dos posts inventados; falta uno real |
+| `revisar-post` 0.1.0 (usa `revisar-post.py`) | bien con posts inventados y reales |
 
 ## Lo aprendido al escribirlas
 - El modelo chico se saltea la habilidad si la tarea parece fácil: poner lo esencial en `AGENTS-mda-prueba.md` y «primer paso obligatorio: abrirla con `skill_view`».

@@ -6,7 +6,8 @@ sys.stdout.reconfigure(encoding="utf-8"); sys.stdin.reconfigure(encoding="utf-8"
 red = (sys.argv[1] if len(sys.argv) > 1 else "").lower()
 emp = sys.argv[2] if len(sys.argv) > 2 else "1"
 if red not in ("facebook", "instagram", "linkedin", "tiktok"): sys.exit("ERROR: falta la red (facebook, instagram, linkedin o tiktok)")
-post = sys.stdin.read().strip()
+plano = lambda t: re.sub(r"[\u2010-\u2015\u2212]", "-", t).replace("\u00a0", " ").replace("\u202f", " ")  # la IA usa guiones y espacios especiales
+post = plano(sys.stdin.read()).strip()
 if len(post) < 20: sys.exit("ERROR: no llegó el texto del post")
 def g(u):
     r = urllib.request.Request("https://apigrowth.mdarthurdigital.com/api/n8n/companies/" + u, headers={"User-Agent": "grillo", "Accept": "application/json"})
@@ -17,6 +18,7 @@ try:
     datos = "\n".join(f"{k}: {e[k]}" for k in campos if e.get(k)) + "\nSERVICIOS:\n" + "\n".join(f"- {x['name']}: {x.get('description') or ''}" for x in s if x.get("is_active", True))
 except Exception as x:
     e, datos = {}, None; print(f"AVISO: no pude leer los datos de la empresa ({x}); las cifras quedan sin comparar.\n")
+if datos: datos = plano(datos)
 F, B = [], []
 def ver(ok, bien, mal): (B if ok else F).append(bien if ok else mal)
 tags = re.findall(r"#\w+", post); urls = re.findall(r"(?:https?://|www\.)\S+|\b[\w-]+\.(?:com|net|org)\b\S*", post)
