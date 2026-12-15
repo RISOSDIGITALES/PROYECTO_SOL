@@ -60,6 +60,7 @@ Las ya confirmadas se sacan de acá (las del 14-dic quedaron en `PROYECTO-SOL/hi
 **Para la próxima sesión (actualizado el 15-dic):**
 
 *Para hacer ya:*
+000. **En la rutina, hasta que se resuelva:** ver si Meta aprobó la plantilla `seguimiento_llamada` (GET `graph.facebook.com/v19.0/1449711680212677/message_templates?name=seguimiento_llamada&fields=status,language,category,rejected_reason`, con la credencial de WhatsApp de n8n `7ivJXD93zYeBwZsD` en un flujo temporal). Aprobada: seguir con el ítem 820. Si Meta la pasó a MARKETING, avisar antes (cuesta más).
 00. **21-dic (lunes), en la rutina:** ver que corrió bien el vigía de modelos de IA (`DMQYuhLY09EZfoE4`, ítem 815). Los flujos pasan a ser 43 (39 activos).
 0. **Habilidad de ordenar tareas para Don Marc** (entrada del 12-dic, ítem 808): él va a pedir ayuda para implementarla; armarla con sus propias tareas cuando la pida (sin tocar el Grillo de la usuaria). Lo de si «aprende para mejorar» ya se le respondió (14-dic). Ojo: `3-actualizar-grillo.ps1` copia con `-Force` y pisaría lo que el Grillo aprenda en `skills\mda`.
 1b. **7 borradores de Camila (Miami Art Week, ids 32-38, ítem 718):** son pruebas (la usuaria, 10-dic): no hay que avisar ni aprobarlos. **Trato 288** (pedido real por la web del 24-nov, ítem 714): que el vendedor confirme tipo de caja y fecha.
@@ -640,7 +641,7 @@ Además: el lector de adjuntos de Mónica y el relevo de Vox54 ya tienen el avis
 
 819. **El WhatsApp después de una llamada sale solo si el cliente dijo que sí** (2026-12-15). Antes, `6UWT1GHKZVvCDcc6` lo mandaba al terminar toda llamada «exitosa». Ahora un nodo nuevo, «🔀 ¿Autorizó el WhatsApp?», exige que Marco haya llamado a `enviar_whatsapp` con `autorizado=true` (vale la última); el lead se guarda igual. 7 casos probados en un flujo temporal, sin enviar nada. **Falta:** verlo en una llamada real: no había ninguna guardada con esa función, y si VAPI la mandara en otro formato, el WhatsApp no saldría ni con un «sí». Copia anterior en `respaldos-locales/`.
 
-820. **WhatsApp tras la llamada: a quien nunca escribió probablemente no le llega** (2026-12-15). El flujo `6UWT1GHKZVvCDcc6` manda texto libre, y Meta solo lo entrega si la persona escribió en las últimas 24 h; fuera de eso hace falta una plantilla aprobada. La cuenta de CE no tiene ninguna útil (solo `hello_world`). Solo se consultó, no se creó nada. **Falta (decide la usuaria):** mandar a aprobar una plantilla en español e inglés; con eso se cambia el nodo «📤 Enviar WhatsApp».
+820. **WhatsApp tras la llamada: a quien nunca escribió probablemente no le llega** (2026-12-15). El flujo `6UWT1GHKZVvCDcc6` manda texto libre, y Meta solo lo entrega si la persona escribió en las últimas 24 h; fuera de eso hace falta una plantilla aprobada. La cuenta de CE no tiene ninguna útil (solo `hello_world`). Con el sí de la usuaria se mandó a aprobar `seguimiento_llamada` (`es` y `en_US`, categoría UTILITY, sin variables): en revisión de Meta. El flujo no cambió. **Falta:** la aprobación; saber si la cuenta tiene forma de pago (nuestro token no puede verlo; nada de tarjetas sin el sí); y después cambiar «📤 Enviar WhatsApp» para que use la plantilla según el idioma de la llamada (`leadData.idioma`).
 
 ## Error conocido
 
