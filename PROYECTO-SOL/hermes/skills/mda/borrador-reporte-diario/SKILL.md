@@ -1,7 +1,7 @@
 ---
 name: borrador-reporte-diario
 description: Arma el borrador del reporte diario de Sol para Don Marc a partir de los ítems del día en el changelog del repositorio. Usar cuando Sol pida "el reporte", "el resumen del día" o "el borrador para Notion".
-version: 0.1.1
+version: 0.2.0
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -16,11 +16,13 @@ Tarea 3 del inventario de tareas repetitivas de RISOS. **Vos armás el borrador;
 
 ## De dónde sale
 
-1. Leé `C:\SOLANGE RESPALDOS\PROYECTO_SOL GIT RESPALDO\CLAUDE.md` con la herramienta de archivos. Buscá los ítems numerados del changelog (líneas que empiezan con un número y un punto, como `759. **...** (2026-12-05)`) cuya fecha entre paréntesis sea la del día que pide Sol. Si no dice el día, usá la fecha de hoy y decí cuál usaste.
-   **Leé el archivo entero antes de escribir**, no solo el changelog: el trabajo del día también aparece en la sección «Para la próxima sesión» (puntos con la fecha del día, como «10-dic») y en los ítems más largos, que el lector de archivos puede cortar (`[truncated]`; en ese caso usá en la terminal `fold -s -w 200 "<ruta>"`, que solo lee). Antes de entregar, repasá que cada cosa hecha ese día esté en el borrador.
-2. Si no hay ningún ítem con esa fecha, no inventes: decíselo a Sol y preguntale qué hizo.
-3. Leé también los últimos reportes de la sección «Reportes Diarios» del mismo archivo, solo como ejemplo de tono y largo.
-4. Lo que el changelog no tiene (reuniones, el counter, interrupciones, cómo se sintió el día) preguntáselo a Sol en una sola pregunta corta antes de escribir, o dejá el borrador sin eso y avisá que falta.
+1. Corré en la terminal **un solo comando** (solo lee), con la fecha que pide Sol; sin fecha, usa la de hoy:
+   `python3 "C:/SOLANGE RESPALDOS/PROYECTO_SOL GIT RESPALDO/PROYECTO-SOL/hermes/leer-dia.py" 2026-12-15`
+   Te da los ítems del día, los pendientes que nombran esa fecha y el último reporte como ejemplo de tono. **No abras el CLAUDE.md**: es enorme y con eso alcanza.
+2. Si dice «0» ítems, no inventes: decíselo a Sol y preguntale qué hizo.
+3. **Leé todos los ítems antes de escribir: los últimos corrigen a los primeros.** Si un ítem posterior cambia o deja de lado algo anterior («Dejado de lado», «Desde el ítem…», «corregido»), contá solo cómo quedó al final; si vale la pena, agregá que se probó otra cosa antes. El motivo de cada cambio es el que dice el ítem, no uno supuesto.
+4. Antes de entregar, hacé la lista de números de ítem y repasá uno por uno: cada uno tiene que estar en el borrador, aunque sea en media frase junto a otros. Lo que se probó y lo que falta probar no se mezclan: no digas que algo funciona si el ítem dice que falta confirmarlo.
+5. Lo que el changelog no tiene (reuniones, el counter, interrupciones, cómo se sintió el día) preguntáselo a Sol en una sola pregunta corta antes de escribir, o dejá el borrador sin eso y avisá que falta.
 
 ## Cómo se escribe (reglas fijas de Don Marc y de Sol)
 
@@ -29,15 +31,21 @@ Tarea 3 del inventario de tareas repetitivas de RISOS. **Vos armás el borrador;
 - **Formato:** párrafos corridos, sin viñetas, sin títulos, sin negritas.
 - **Orden:** cronológico. Empieza casi siempre con «Arranqué con la rutina: ...».
 - **Contenido:** el hilo humano (qué se pidió, qué encontró, cómo siguió), qué salió mal y cómo se resolvió. El detalle técnico (IDs, nombres de nodos, comandos) queda afuera: ya está en el changelog.
-- **Cierre:** dónde quedó y por qué. Termina con «Todo quedó subido y el uso semanal está en X %». El porcentaje no lo sabés: dejá `X` y pedíselo a Sol.
+- **Cierre:** dónde quedó y por qué. Termina con «Todo quedó subido y el uso semanal está en X %». El porcentaje no lo sabés: pedíselo a Claude con el timbre (tema `uso`, ver «Cómo avisarle a Claude Code» en tu contexto). Si no está escuchando, dejá `X` y pedíselo a Sol.
 - **Nombres:** «Don Marc», «el ingeniero», «Crating Express» o «CE». Sin correos, teléfonos ni claves.
 - **Fechas:** si nombrás una fecha, en formato de EE. UU. (`DEC05`).
+
+## Líneas para Don Marc (al final, después del cierre)
+
+- Van aparte del texto, con viñeta, **una línea por punto**: la pregunta o el tema entre comillas y la respuesta. Esto no acorta el reporte.
+- Solo si hay algo que responderle: una pregunta suya que figura en los ítems del día **sin responder**, o una línea que los pendientes marquen como aprobada por Sol. Las aprobadas se copian **tal cual**, sin cambiar una palabra.
+- Si los ítems dicen «respondido» o «cerrado», no se repite. Si no hay nada, no pongas esta parte.
 
 ## Qué no hacés
 
 - No escribís en Notion ni en el repositorio, no hacés commit ni push.
 - No agregás logros que no estén en el changelog o que Sol no te haya contado.
-- No respondés a Don Marc: eso es la habilidad `comentarios-don-marc`, y la respuesta la manda Sol.
+- No respondés a Don Marc: eso es la habilidad `comentarios-don-marc`, y la respuesta la manda Sol. Acá solo van las líneas cortas de arriba.
 
 ## Entrega
 

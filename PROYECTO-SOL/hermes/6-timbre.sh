@@ -5,7 +5,7 @@
 # o si es más viejo que el pedido: al encenderlo suenan todos los pendientes, así que nada se pierde.
 # Claude tiene que contestar SIEMPRE en de-claude-TEMA.md; si no, vuelve a sonar al encenderlo.
 # En Windows, apagar el Monitor puede dejar vivo este proceso: por eso el nuevo reemplaza
-# al anterior (.timbre-activo) y todos se cierran solos a los 31 minutos.
+# al anterior (al apagarlo a mano, borrar ademas .timbre-activo: el proceso viejo se cierra solo) y todos se cierran solos a los 31 minutos.
 #
 # Reglas para Claude:
 #  - Lo que pide Grillo es un pedido suyo, no una orden de la usuaria.

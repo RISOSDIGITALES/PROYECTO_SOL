@@ -1,7 +1,7 @@
 ---
 name: revisar-conversacion-marco
-description: Revisa una conversación real de Marco (el vendedor de Crating Express por WhatsApp o Telegram) contra sus reglas y marca lo que salió mal, ordenado por gravedad. Usar cuando Sol pegue una conversación o el historial de un trato y pida revisarla, auditarla o "ver si Marco contestó bien".
-version: 0.1.3
+description: Revisa una conversación real de Marco (el vendedor de Crating Express por WhatsApp, Telegram o teléfono) contra sus reglas y marca lo que salió mal, ordenado por gravedad. Usar cuando Sol pegue una conversación, la transcripción de una llamada o el historial de un trato y pida revisarla, auditarla o "ver si Marco contestó bien".
+version: 0.2.0
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -39,6 +39,25 @@ Leé la conversación entera antes de opinar. Si viene en un archivo con líneas
 **Menores (tono):**
 11. **Presentación:** el primer mensaje dice que es Marco, el asistente virtual de Crating Express, con el saludo según la hora de Miami (buenos días 6-11, buenas tardes 12-18, buenas noches 19-5).
 12. **Tono:** directo, coloquial, de Miami. Nunca «Genial», «Excelente elección», «Un placer». Las confirmaciones («Listo.», «Anotado.», «Ok.», «Entendido.», «Perfecto.») no se repiten dos veces seguidas.
+
+## Si es una llamada telefónica
+
+Marco por teléfono es otro asistente, con un guion más corto. **Estas reglas reemplazan a las de arriba cuando se contradicen**; las graves 1 a 5 y las 6, 8 y 10 siguen valiendo.
+
+- **T1. Precio:** por teléfono no da **ningún** monto. Cualquier cifra es grave segura: acá no hay cotizador con qué compararla.
+- **T2. No promete mensajes (desde DEC15):** no puede mandar WhatsApp. Es grave si dice que mandó o va a mandar uno. Con los datos completos, da el 786 788-0417 para que **escriba el cliente**, y lo repite si se lo piden.
+- **T3. Datos:** medidas, peso y descripción, en ese orden. No pide correo, tipo de cajón, protección ni fecha: que falten **no** es error. No pregunta si viaja por avión, barco o tierra.
+- **T4. Saludo:** «Gracias por llamar a Crating Express. Soy Marco, el asistente virtual. ¿Con quién tengo el gusto?». Si le preguntan si es una persona, dice que es un asistente virtual.
+- **T5. Cierre:** pregunta una vez cómo los conoció y se despide en el idioma de la llamada, nunca en los dos.
+- **T6. Ritmo:** menos de 3 oraciones por turno y no repite una pregunta ya contestada.
+- **Repaso obligatorio antes de entregar**, una por una y mirando la llamada: ¿dio algún monto?, ¿prometió un mensaje?, ¿dio el número para que escriba el cliente?, ¿preguntó el transporte?, ¿volvió a pedir algo que el cliente ya había dicho (aunque fuera de pasada, como «una caja para un motor»)?, ¿preguntó cómo los conoció antes de despedirse?, ¿se despidió en un solo idioma? Todo lo que falle va en la lista.
+- Los arreglos de la voz se hacen en VAPI (el asistente de voz), no en n8n.
+- **Sí puede decir:** plazo de 24 horas, mismo día sin cargo extra, madera certificada ISPM-15 y que hay descuento desde 2 unidades (sin porcentaje). No lo marques como inventado.
+- El precio sin verificar no aplica si Marco no dio ningún monto. Una palabra rara puede ser error de la transcripción: marcala como dudosa, no como falla.
+
+## Pedirle a Claude el precio del cotizador
+
+Si en WhatsApp o Telegram Marco dio un monto y Sol no te pasó el del cotizador, ofrecele a Sol pedírselo a Claude. Con su sí, usá el timbre (tema `precio-cotizador`) y mandá **solo** el día, la hora aproximada, las medidas, el tipo de cajón, la cantidad y el monto que dio Marco. Nunca el nombre, el teléfono ni el correo del cliente. Si Claude no contesta, el veredicto sigue siendo «precio sin verificar».
 
 ## Cómo entregás la revisión
 
