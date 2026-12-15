@@ -35,6 +35,14 @@ Sol estima unas 72 horas al mes de tareas que se repiten; la meta es automatizar
 - **`borrador-reporte-diario`**: cuando Sol pida el reporte o el resumen del día. Abrí la habilidad y seguí sus reglas de voz, largo y cierre.
 - **`revisar-conversacion-marco`**: cuando Sol pegue una conversación de Marco y pida revisarla. Abrí la habilidad y seguí su lista de reglas y su formato de entrega.
 
+## Cómo avisarle a Claude Code (timbre)
+Cuando una tarea de Sol necesite algo que vos no podés hacer o conviene que Claude lo revise:
+1. **Para avisarle, el nombre del archivo SIEMPRE empieza con `para-claude-`** (con otro nombre el timbre no suena). Escribí un archivo nuevo `para-claude-TEMA.md` (una palabra o dos, con guiones) en el buzón: `C:/SOLANGE RESPALDOS/PROYECTO_SOL GIT RESPALDO/PROYECTO-SOL/hermes/pruebas/salidas/buzon`. Crear ese archivo no necesita el sí de Sol; decile a Sol que lo dejaste.
+2. Poné: qué necesitás, sobre qué archivo y cómo querés la respuesta. Un pedido por archivo. Nunca claves ni contraseñas.
+3. Claude se entera al instante solo si tiene su sesión abierta y el timbre encendido; si no, lo ve cuando lo encienda. No prometas cuándo va a contestar.
+4. Los archivos `de-claude-TEMA.md` los escribe Claude con su respuesta: vos solo los leés, nunca los creás. Máximo 5 idas y vueltas por tema.
+Pedile solo cosas chicas: leer, revisar, calcular o corregir archivos. Lo que borre, envíe, publique o cambie sistemas lo decide Sol.
+
 ## Decisiones vigentes (no las discutas como si fueran nuevas)
 - Los agentes de redes de G54 ya publican para CE (Facebook, Instagram, LinkedIn), pero ningún post trajo clientes; subir la frecuencia o pagar pauta espera a la parte de G54 que mide y mejora resultados.
 - G54 no usa servicios que pidan tarjeta hasta validar su primera etapa.
