@@ -1,0 +1,71 @@
+// 16-dic (ítem 835): control de promesas de la plataforma G54 (Community AI y Sales AI).
+// La IA no puede prometer una garantía, algo gratis, un descuento, una promoción o devolver el dinero
+// si los datos de la empresa no lo dicen SOBRE LO MISMO. Si lo hace, esa oración se cambia por un aviso
+// de que lo confirma el equipo (los enlaces de la oración se conservan). Sin llamadas extra de IA.
+// Multiempresa: no hay ningún dato de un cliente acá.
+function quitarPromesasNoAutorizadas(msg, fuentes) {
+  if (!msg) return { msg, cambiado: false, quitadas: [] };
+  const plano = t => String(t || '').replace(/[‐-―−]/g, '-').replace(/[  ]/g, ' ').replace(/[‘’]/g, "'");
+  const NEG = /(?:\b(?:no|not|nunca|never|cannot|tampoco|ning[uú]n[oa]?)\b|n't\b)[^,;:.!?]{0,45}$/i;
+  const TIPOS = {
+    'una garantía': /\bgarantiz\w+|\bguarante(?:e|es|ed|eing)\b|\b(?:con|tenemos|ofrecemos|damos|incluye|tiene)\s+(?:una\s+)?garant[ií]a|\b(?:with|have|offer|includes?)\s+(?:an?\s+)?(?:\w+\s+)?(?:guarantee|warranty)/gi,
+    'algo gratis': /\bgratis\b|\bgratuit[oa]s?\b|\bsin (?:ning[uú]n )?(?:cargo|costo|coste)s?\b(?!\s+ocult)|\bno (?:extra |additional )?(?:charge|cost|fee)s?\b|\bno (?:tienen?|hay|llevan?|genera|aplica|te cobramos|cobramos)\s+(?:ning[uú]n |un )?(?:cargo|costo|coste|recargo)s?\b(?!\s+ocult)|\bno (?:te |le |les )?cobramos (?:por |el |la )*(?:env[ií]o|entrega|retiro|recogida|recolecci[oó]n|transporte|pick-?up|instalaci[oó]n|almacenaje)|\b(?:don't|do not|never) charge (?:extra )?for\b|\bfree of charge\b|\bfor free\b|\b(?:is|are|it's|completely|totally|absolutely)\s+free\b(?!\s+(?:to|of|from)\b)|\bfree\s+(?:\w+\s+)?(?:shipping|delivery|pick-?up|storage|installation|service)\b/gi,
+    'un descuento': /\bdescuentos?\b|\brebajas?\b|\bdiscount(?:s|ed)?\b/gi,
+    'una promoción': /\bpromoci(?:ó|o)n(?:es)?\b|\bofertas? (?:especial|limitada)\w*|\bspecial offers?\b|\bpromotions?\b|\b2x1\b/gi,
+    'devolver el dinero': /\b(?:te|le|les|se)\s+(?:lo\s+)?(?:devolvemos|reembolsamos|devuelve|reembolsa)\b|\bdevoluci[oó]n (?:total|completa|del dinero)|\breembolso (?:total|completo)|\b(?:full|complete) refund\b|\bmoney[- ]back\b|\bwe(?:'ll| will| can)? refund\b/gi,
+  };
+  // Sobre qué es la promesa. «El mismo día» va aparte: «sin cargo por urgencia» no significa envío gratis.
+  const URG = /mismo d[ií]a|urgen|same[- ]day|\brush\b|expedit/i;
+  const TEMAS = [
+    ['cotización', /cotiza|presupuesto|estimado|consulta|asesor|\bquotes?\b|\bestimates?\b|consultation/i],
+    ['plazo', /plazo|puntual|a tiempo|atras|retras|deadline|on[- ]time|punctual|entreg|deliver/i],
+    ['transporte', /entreg|env[ií]o|retir|recog|recolec|transporte|deliver|shipping|pick-?up/i],
+    ['daños', /dañ|romp|rotur|intact|damage|break|broken/i],
+    ['instalación', /instala|install/i],
+    ['almacenaje', /almacen|storage/i],
+    ['dinero', /dinero|devol|reembols|money|refund/i],
+  ];
+  const temasDe = (f, tipo) => {
+    if (tipo === 'algo gratis' && URG.test(f)) return ['urgencia'];
+    return TEMAS.filter(([n, r]) => r.test(f) && !(n === 'plazo' && tipo === 'algo gratis') && !(n === 'transporte' && tipo === 'una garantía')).map(([n]) => n);
+  };
+  const afirma = (f, re) => [...f.matchAll(re)].some(m => /^no\b/i.test(m[0]) || !NEG.test(f.slice(0, m.index)));
+  const trozos = t => plano(t).split(/(?<=[.!?])\s+|\n+/).filter(Boolean);
+  // Las reglas del tipo «nunca ofrezcas descuentos» no cuentan como dato de la empresa
+  const datos = trozos(fuentes).filter(l => !/\bnunca\b|\bnever\b|\bno (?:prometas|inventes|ofrezcas|digas|des)\b|\bdo not\b|\bdon't\b/i.test(l));
+  const permitido = (frase, tipo, re) => {
+    const temas = temasDe(frase, tipo);
+    if (tipo === 'algo gratis' && temas.length === 1 && temas[0] === 'cotización') return true; // cotizar gratis no es una promesa
+    const enDatos = datos.filter(d => afirma(d, re));
+    if (!enDatos.length) return false;
+    if (tipo === 'un descuento' || tipo === 'una promoción') {
+      const pct = (frase.match(/\d[\d.,]*\s?%/g) || []).map(x => x.replace(/\s/g, ''));
+      return pct.every(p => datos.some(d => d.replace(/\s/g, '').includes(p)));
+    }
+    return temas.every(t => enDatos.some(d => temasDe(d, tipo).includes(t)));
+  };
+  const quitadas = [];
+  const revisar = p => {
+    const f = plano(p);
+    const pregunta = /\?\s*$/.test(f);
+    return Object.entries(TIPOS).filter(([t, re]) => !(pregunta && t !== 'algo gratis') && afirma(f, re) && !permitido(f, t, re)).map(([t]) => t);
+  };
+  const ingles = /\b(the|you|your|we|our|quote|thanks|please|is|are|will|yes)\b/i.test(msg)
+    && !/\b(el|la|los|las|que|tu|te|nuestro|gracias|es|son|para|con|por)\b/i.test(msg);
+  const aviso = ingles ? 'Our team will confirm that for you' : 'Ese punto te lo confirma nuestro equipo';
+  let puesto = false;
+  const partes = String(msg).split(/((?<=[.!?])\s+|\n+)/); // los separadores quedan, para no perder los saltos de línea
+  const nuevo = partes.map((p, i) => {
+    if (i % 2 || !p) return p;
+    const por = revisar(p);
+    if (!por.length) return p;
+    quitadas.push({ frase: p.trim(), por: por.join(' y ') });
+    const links = (p.match(/https?:\/\/[^\s)<>"']+/g) || []).map(u => u.replace(/[.,;!?]+$/, ''));
+    if (puesto) return links.join(' ');
+    puesto = true;
+    const saludo = (p.match(/^(?:hola|hello|hi|hey|buen[oa]s (?:d[ií]as|tardes|noches)|good (?:morning|afternoon|evening))\b[^,.!]{0,30}[,.!]/i) || [''])[0];
+    const av = /,$/.test(saludo) && !ingles ? aviso.charAt(0).toLowerCase() + aviso.slice(1) : (/,$/.test(saludo) ? 'our' + aviso.slice(3) : aviso);
+    return (saludo ? saludo + ' ' : '') + av + (links.length ? ': ' + links.join(' ') : '.');
+  }).join('').replace(/[ \t]{2,}/g, ' ').trim();
+  return quitadas.length ? { msg: nuevo, cambiado: true, quitadas } : { msg, cambiado: false, quitadas };
+}

@@ -1,0 +1,48 @@
+// node scripts/prueba_traba_promesas_g54.js
+const fs = require('fs'), path = require('path');
+const quitar = new Function(fs.readFileSync(path.join(__dirname, 'traba_promesas_g54.js'), 'utf8') + '\nreturn quitarPromesasNoAutorizadas;')();
+const A = `Nos enfocamos en embalaje, garantizando un diseño 100% personalizado.
+- Servicio el mismo día disponible, sin cargo adicional por urgencia
+- Descuentos por volumen en pedidos de 2+ unidades
+Entregas puntuales, sin costos ocultos.
+- NUNCA inventes una política de devoluciones ni digas que el envío es gratis.`;
+const B = 'Envío gratis en compras grandes.\nGarantía: ofrecemos garantía de 1 año contra roturas.\n20% de descuento en diciembre.\nSi no te gusta, te devolvemos el dinero.';
+const casos = [ // [datos, mensaje, ¿debe cambiar?]
+  [A, 'buenos días. Yes, we guarantee same‑day delivery at no extra charge.', 1],
+  [A, 'buenos días, pickup and delivery within Miami-Dade are free, no extra charge.', 1],
+  [A, 'Sí, ofrecemos servicio de pickup y entrega sin cargo adicional en Miami. Más info aquí: https://wa.me/1786', 1],
+  [A, 'Sí, el envío es gratis: https://wa.me/1786', 1],
+  [A, 'Sí, ofrecemos entrega el mismo día sin cargo extra; lo vemos en WhatsApp: https://wa.me/1786', 0],
+  [A, 'Sí, desde 2 unidades hay descuento. ¿Te gustaría una cotización?', 0],
+  [A, 'Te damos un 30% de descuento.', 1],
+  [A, 'Este mes tenemos una promoción especial.', 1],
+  [A, 'No tenemos promociones este mes.', 0],
+  [A, 'No podemos garantizar al 100 % que no habrá ningún daño.', 0],
+  [A, "We don’t have information about same‑day delivery guarantees.", 0],
+  [A, 'Te garantizamos que la caja no se rompe.', 1],
+  [A, 'Garantizamos un diseño a tu medida.', 0],
+  [A, 'Si llega tarde, te devolvemos el dinero.', 1],
+  [A, 'Al ser fabricados a medida, cada caso se evalúa directamente. Escríbenos a x@y.com.', 0],
+  [A, 'La cotización es gratis y sin compromiso.', 0],
+  [A, 'Feel free to send us the measurements.', 0],
+  [A, 'Our prices are transparent, free of hidden fees.', 0],
+  [A, 'Trabajamos sin costos ocultos.', 0],
+  [A, 'Hola Ana, el retiro es gratis.\n\n¿Qué medidas tiene?\n- Largo\n- Ancho', 1],
+  [B, 'Sí, el envío es gratis en compras grandes.', 0],
+  [B, 'Ofrecemos garantía de 1 año contra roturas.', 0],
+  [B, 'Garantizamos que llega a tiempo.', 1],
+  [B, 'Tenemos 20% de descuento en diciembre.', 0],
+  [B, 'Tenemos 50% de descuento en diciembre.', 1],
+  [B, 'La instalación es gratis.', 1],
+  [B, 'Si no te gusta, te devolvemos el dinero.', 0],
+  [A, 'Sí, el pickup y la entrega dentro de Miami no tienen cargo adicional. Más detalles por WhatsApp: https://wa.me/1786', 1],
+  [A, 'No cobramos el envío en Miami.', 1],
+  [A, "We don’t charge for delivery.", 1],
+  [A, 'El servicio el mismo día no tiene cargo adicional.', 0],
+  [A, 'No hay costos ocultos.', 0],
+  [A, 'El envío no es gratis.', 0],
+  ['', 'Hola, ¿en qué te puedo ayudar?', 0], ['', '', 0],
+];
+let mal = 0;
+for (const [d, m, e] of casos) { const r = quitar(m, d); const ok = r.cambiado === !!e; if (!ok) mal++; if (!ok || e) console.log(ok ? 'ok ' : 'MAL', JSON.stringify(m), '\n     ->', JSON.stringify(r.msg), r.quitadas.map(q => q.por).join()); }
+console.log(`${casos.length - mal}/${casos.length} bien`); process.exit(mal ? 1 : 0);
