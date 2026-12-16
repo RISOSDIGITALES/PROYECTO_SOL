@@ -6,7 +6,7 @@ Asistente personal de la usuaria: solo sus tareas. Historia completa: ítems 809
 - **Nunca `hermes.exe` desde el Bash de Claude** (lo rompió el 10-dic). Siempre con `run_in_terminal`, cwd `PROYECTO-SOL`.
 - `3-actualizar-grillo.ps1`: copia personalidad, contexto, configuración y habilidades a su Grillo. Correrlo tras cada cambio. Pisa lo que Grillo haya aprendido en `skills\mda`.
 - `5-hablar-con-grillo.ps1 NOMBRE`: manda `pruebas/salidas/buzon/NOMBRE.txt` y deja `NOMBRE-respuesta.txt`. Usa el modelo chico; otro con `-modelo`.
-- `4-probar-ordenar-tareas.ps1`: prueba la habilidad de ordenar tareas con el modelo bueno.
+- `4-probar-ordenar-tareas.ps1`: prueba la habilidad de ordenar tareas con el modelo bueno. Antes hace una llamada corta: si sale «NO ARRANCA», Google está saturado, intentar más tarde. Al final dice «VALE» o «NO VALE» (si contestó el chico, no repetir ese día).
 - `ver-progreso-grillo.ps1`: avance en vivo. Varias pestañas: cerrarlas al terminar (máximo 6).
 
 ## Modelos (todos gratis, de Google)
