@@ -23,6 +23,7 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
     ['daños', /dañ|romp|rotur|intact|damage|break|broken/i],
     ['instalación', /instala|install/i],
     ['almacenaje', /almacen|storage/i],
+    ['ir al lugar', /on-?site|a domicilio|en tu (?:ubicaci[oó]n|casa|zona)|visita|ir a medir|at your (?:location|place|home)/i],
     ['dinero', /dinero|devol|reembols|money|refund/i],
   ];
   const temasDe = (f, tipo) => {
@@ -42,6 +43,7 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
       const pct = (frase.match(/\d[\d.,]*\s?%/g) || []).map(x => x.replace(/\s/g, ''));
       return pct.every(p => datos.some(d => d.replace(/\s/g, '').includes(p)));
     }
+    if (!temas.length) return enDatos.some(d => !temasDe(d, tipo).length); // sin tema claro: solo vale si los datos también lo dicen en general
     return temas.every(t => enDatos.some(d => temasDe(d, tipo).includes(t)));
   };
   const quitadas = [];

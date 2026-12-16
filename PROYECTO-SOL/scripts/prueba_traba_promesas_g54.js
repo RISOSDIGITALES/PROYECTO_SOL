@@ -41,6 +41,11 @@ const casos = [ // [datos, mensaje, ¿debe cambiar?]
   [A, 'El servicio el mismo día no tiene cargo adicional.', 0],
   [A, 'No hay costos ocultos.', 0],
   [A, 'El envío no es gratis.', 0],
+  [A, 'We offer on-site service in Miami-Dade at no extra charge. For details: https://wa.me/1786', 1],
+  [A, 'Vamos a medir a tu casa sin cargo.', 1],
+  [A, 'Sí, es gratis.', 1],
+  [B, 'Free shipping on big orders.', 0],
+  ['Todo nuestro soporte es gratis.', 'El soporte es gratis.', 0],
   ['', 'Hola, ¿en qué te puedo ayudar?', 0], ['', '', 0],
 ];
 let mal = 0;
