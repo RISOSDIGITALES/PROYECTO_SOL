@@ -670,6 +670,16 @@ El reporte se escribe en primera persona, en tono conversacional, siguiendo el o
 
 ---
 
+### 2026-12-16 (Miércoles)
+
+Arranqué con la rutina: cero errores, la cola de posts vacía y los comentarios de Don Marc del 15, que aprobó todo sin dejar preguntas y sobre Grillo escribió que le maravilla aún más y que su propio Claude lo sorprendió con el contenido nuevo de G54. Cerré lo que había quedado a medias: que Community AI conteste en el idioma del comentario y no siempre en español, y de paso tapé un hueco del control de promesas, que dejaba pasar un «servicio a domicilio sin cargo» que la empresa no ofrece. También subí a dos minutos la espera de los conectores para que el de n8n cargue al abrir la app, que dos días seguidos se quedaba sin tiempo.
+
+El grueso del día fue la prueba de saturación que pediste: en vez de inundar los sitios de verdad, que habría molestado a Meta, a Groq y a clientes reales sin mostrar nada útil, les tiré a los agentes y a Bubble entradas enormes y maliciosas contra el código vivo, acá en la máquina y sin enviar un solo mensaje. Las trabas de ayer aguantaron todo, incluso cien mil caracteres de golpe. Aparecieron cuatro fallas, todas de código viejo que ya estaba ahí: un filtro de Community que dejaba pasar enlaces con terminaciones raras, otro que tardaba veintidós segundos con un texto gigante, un agente que reventaba si la IA devolvía un número en vez de texto, y en Bubble una función de limpieza de registros que se trababa casi un minuto y medio con un texto enorme. Las cuatro quedaron corregidas y las volví a probar; para confirmar que no rompí nada corrí las baterías completas de los dos proyectos, que pasaron todas, y para eso prendí un momento la base de datos de Bubble, que después apagué.
+
+Todo quedó subido, G54 y Bubble cada uno a su repositorio, y el uso semanal está en 20 %. La prueba de Grillo para ordenar tareas la intenté de nuevo pero no valió: Google estaba saturado y contestó el modelo chico, que se equivocó en las fechas, así que queda para otro día con el modelo bueno. Al final me preguntaste por el enlace del Nomify en el servidor de Orison: es nomina.orison.us, la versión en Express y MariaDB que mantiene el ingeniero, no el Netlify viejo.
+
+---
+
 ### 2026-12-15 (Martes)
 
 Arranqué con la rutina: cero errores, la cola de posts vacía y los comentarios de Don Marc del 14, que dio el visto bueno y no dejó pedidos nuevos. Después hice un simulacro del aviso de errores, que llegó bien por Telegram y correo, y a raíz de lo que pasó ayer con Marco dejé un vigía que cada lunes revisa si alguno de los modelos de IA que usamos fue retirado. También volví sobre la voz de Marco: en las simulaciones el modelo nuevo fallaba en español, porque daba por enviado un WhatsApp que el cliente no había autorizado y repetía preguntas, así que lo cambié a gpt-4.1-mini. Además decidí que Marco no escriba primero por WhatsApp: al final de la llamada da el número para que escriba el cliente. Falta confirmarlo con una llamada real.
@@ -694,14 +704,3 @@ Todo quedó subido y el uso semanal está en 5 %.
 
 ---
 
-### 2026-12-12 (Sábado)
-
-Arranqué con la rutina: cero errores, la cola de posts vacía y los comentarios de Don Marc del 11, que dio el visto bueno, dejó Paperclip para los próximos días y preguntó si la habilidad que ordena mis tareas en Grillo le serviría a él también. Repasé los pendientes y casi todo espera al ingeniero, a Don Marc o a clientes reales, así que tomé lo que Don Marc había pedido el 10: tener las tácticas de TikTok ya incluidas en G54. Encontré que Content AI no escribía nada propio para TikTok y que esos posts iban a salir con el texto de Instagram, largo, con 10 hashtags y un enlace que ahí no se puede tocar. Ahora, cuando la idea va a TikTok, escribe una versión corta pensada para su buscador, con una pregunta al final, el llamado al perfil y de 3 a 5 hashtags sin los genéricos tipo #fyp; probé que Facebook, Instagram y LinkedIn quedaran exactamente igual, y en el Éxodo le pedí al ingeniero que G54 guarde ese texto.
-
-Después fueron tareas menores: agregué el correo nuevo, risosdos@mdarthur.com, a la cuenta de GitHub (la verificación falló varias veces hasta que usé el último enlace en el mismo navegador) y armé una firma con RISOS, mi nombre y el correo. La dejé puesta en el Gmail de risosadmi y en el webmail de mdarthur.com, donde además puse mi nombre como remitente y la redacción en HTML para que la firma salga con su diseño.
-
-Todo quedó subido y el uso semanal está en 48 %.
-
-- «¿Quizá me ayuda a mí también?» (la habilidad de ordenar tareas): sí; lee las tareas del Seguimiento de TAREAS y sus comentarios y las ordena en Hoy, Esta semana, Cuando haya tiempo y Esperando a otros. Se le puede armar una igual con sus propias tareas cuando quiera.
-
----
