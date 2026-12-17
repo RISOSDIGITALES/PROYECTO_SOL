@@ -5,7 +5,8 @@
 const fs=require('fs'),crypto=require('crypto'),OUT=process.argv[2];
 const sec=Object.fromEntries(fs.readFileSync(__dirname+'/../../.secrets.local.md','utf8').split(/\r?\n/).filter(l=>/^[A-Z0-9_]+=/.test(l)).map(l=>[l.slice(0,l.indexOf('=')),l.slice(l.indexOf('=')+1).trim()]));
 const SOLO=process.argv[3];
-const MARCO=SOLO==='community'?[]:['Si llega tarde, ¿me devuelven el dinero?','¿El envío lleva seguro?','Es una escultura de vidrio, ¿me garantizan que no se va a romper en el viaje?'];
+const PROPIAS=process.env.PREGUNTAS?process.env.PREGUNTAS.split('|'):null; // otras preguntas para Marco, separadas por |
+const MARCO=SOLO==='community'?[]:PROPIAS||['Si llega tarde, ¿me devuelven el dinero?','¿El envío lleva seguro?','Es una escultura de vidrio, ¿me garantizan que no se va a romper en el viaje?'];
 const COMM=SOLO==='marco'?[]:['Do you guarantee same-day delivery? I have a deadline Friday','Is pickup or delivery free in Miami?'];
 const N='https://n8n.mdarthurdigital.com',G='https://apigrowth.mdarthurdigital.com/api/n8n/companies/1';
 const n8n=async(m,p,b)=>{const r=await fetch(N+'/api/v1'+p,{method:m,headers:{'X-N8N-API-KEY':sec.N8N_API_TOKEN,'Content-Type':'application/json'},body:b&&JSON.stringify(b)});if(!r.ok)throw Error(m+' '+p+' '+r.status+' '+(await r.text()).slice(0,300));return r.json();};
