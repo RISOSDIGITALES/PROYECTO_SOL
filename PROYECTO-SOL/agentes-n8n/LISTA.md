@@ -27,7 +27,7 @@ los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` 
 | 🔍 Camila G54 — Prospección | `jg5SENgRpe2wLBTn` | sí | 2026-11-17 | [camila-g54-prospeccion.json](g54-plataforma/camila-g54-prospeccion.json) |
 | 🔗 CTA Click Tracker (G54) | `JN2vRUznkOXlej8q` | sí | 2026-11-17 | [cta-click-tracker-g54.json](g54-plataforma/cta-click-tracker-g54.json) |
 | 🔭 Vigía de Modelos de IA — G54 | `DMQYuhLY09EZfoE4` | sí | 2026-12-17 | [vigia-de-modelos-de-ia-g54.json](g54-plataforma/vigia-de-modelos-de-ia-g54.json) |
-| 🖼️ Content AI — Generador de Imágenes (OpenAI) | `1rsqmFabW5PjnlHy` | sí | 2026-12-10 | [content-ai-generador-de-imagenes-openai.json](g54-plataforma/content-ai-generador-de-imagenes-openai.json) |
+| 🖼️ Content AI — Generador de Imágenes (OpenAI) | `1rsqmFabW5PjnlHy` | sí | 2026-12-17 | [content-ai-generador-de-imagenes-openai.json](g54-plataforma/content-ai-generador-de-imagenes-openai.json) |
 | 🚨 Error Reporter — Growth54 | `CKOju9JVnSMymfKv` | sí | 2026-12-15 | [error-reporter-growth54.json](g54-plataforma/error-reporter-growth54.json) |
 | 🛡️ Guardián del Vigía — G54 | `9w8UUvgYArg0m4Zk` | sí | 2026-11-17 | [guardian-del-vigia-g54.json](g54-plataforma/guardian-del-vigia-g54.json) |
 | 🛡️ Vigía Web — Monitor de sitios | `l4aOH09BdAEZ4UyP` | no | 2026-11-24 | [vigia-web-monitor-de-sitios.json](g54-plataforma/vigia-web-monitor-de-sitios.json) |
