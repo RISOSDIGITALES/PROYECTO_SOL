@@ -22,6 +22,9 @@ const casos=[ // texto, lo que escribió la IA, motivo esperado, extra
  ['¿Me mandan la cotización?','Sí, te llegará la cotización al correo en breve.',null],
  ['Protege?','We can add foam so it travels well protected.',null,{en:1}],
  ['Will it arrive on time?','Yes, your crate will arrive on time. What are the dimensions?','plazo'],
+ ['¿Cuándo?','Te la entregamos el lunes sin falta.','plazo'],
+ ['¿Cuándo llega?','Tu pedido llegará el martes.','plazo'],
+ ['¿Vienen?','Un especialista puede ir a medir el martes.',null],
  ['¿Y la cotización?','Claro, la cotización estará lista hoy.',null],
  ['¿Cuándo me contactan?','Un vendedor te contacta hoy mismo.',null],
 ];

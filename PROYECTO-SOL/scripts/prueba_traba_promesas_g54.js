@@ -53,6 +53,14 @@ const casos = [ // [datos, mensaje, ¿debe cambiar?]
   [A, 'Sí, es gratis.', 1],
   [B, 'Free shipping on big orders.', 0],
   ['Todo nuestro soporte es gratis.', 'El soporte es gratis.', 0],
+  // fechas concretas (ítem 855)
+  [A, 'Sí, podemos tener la caja lista para el viernes. ¿Cuál es tu correo?', 1], [A, 'Yes, it will be ready by Friday.', 1], [A, 'Claro, estará lista mañana.', 1],
+  [A, 'We can have it done by tomorrow.', 1], [A, 'Te lo entregamos el lunes sin falta.', 1], [A, 'Tu pedido llegará el martes.', 1], [A, "We'll deliver it on Monday.", 1],
+  [A, 'Podemos entregarla hoy si confirmas antes de las 10 am.', 0], [A, 'La cotización estará lista hoy.', 0], [A, 'No podemos tenerla lista para el viernes.', 0],
+  [A, '¿La necesitas lista para el viernes?', 0], [A, 'Para el viernes depende del volumen, el equipo te confirma.', 0], [A, 'Atendemos de lunes a viernes de 8 a 5.', 0],
+  [A, 'Tenemos habitación disponible para el viernes.', 0], [A, 'Un especialista te escribirá hoy.', 0], [A, 'Estaremos cerrados el lunes.', 0], [A, 'We will be open on Monday.', 0],
+  [A, 'Servicio el mismo día disponible.', 0], [A, 'Anotado, para el viernes. ¿Qué medidas tiene?', 0], [A, 'Mañana te contactamos con los detalles.', 0],
+  ['Los pedidos de la semana estarán listos el viernes.', 'Tu pedido estará listo el viernes.', 0],
   ['', 'Hola, ¿en qué te puedo ayudar?', 0], ['', '', 0],
 ];
 let mal = 0;

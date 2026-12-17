@@ -15,7 +15,11 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
     'devolver el dinero': /\b(?:te|le|les|se)\s+(?:lo\s+)?(?:devolvemos|reembolsamos|devuelve|reembolsa)\b|\bdevoluci[oó]n (?:total|completa|del dinero)|\breembolso (?:total|completo)|\b(?:full|complete) refund\b|\bmoney[- ]back\b|\bwe(?:'ll| will| can)? refund\b/gi,
     // 17-dic (ítem 846): afirmar cuándo o cómo va a llegar algo. «Para que llegue segura» (propósito) no se toca.
     'cómo o cuándo llega': /\b(?:llegar[áa]n?|(?:asegur|promet)\w+\s+(?:de\s+)?que[^.;:!?]{0,50}?\blleg\w+)[^.;:!?]{0,60}?(?:\bsegur[oa]s?\b|a tiempo|puntual|\bintact[oa]s?\b|sin (?:\w+ )?(?:demoras?|retrasos?|atrasos?|daños?|contratiempos|problemas)|perfect[oa]s? (?:condiciones|estado))|(?:\bwill|'ll)\s+(?:\w+\s+)?(?:arrive|reach|get there|be there)\b[^.;:!?]{0,60}?(?:\bsafe(?:ly)?\b|on time|on schedule|\bintact\b|undamaged|without (?:any )?(?:delays?|damage|issues?)|perfect condition)|\b(?:same[- ]day|mismo d[ií]a)\b[^.,;:!?]{0,40}\b(?:ensures?|asegura)\b|\b(?:ensur\w+|assur\w+|asegur(?:a|amos|ando|o)|promis\w+|prometemos)\b[^.;:!?]{0,60}?(?:\btimely\b|\bpunctual|on[- ]time|\bsafe(?:ly)? (?:and \w+ )?(?:arrival|delivery)|\barriv\w+[^.;:!?]{0,40}?(?:\bsafe|\bintact)|(?:entrega|llegada)s? (?:segur|puntual|a tiempo|sin )|\bllegada\b)/gi,
+    // 17-dic (ítem 855): asegurar una fecha concreta. Con condición («si confirmas», «depende») o si es una cotización, pasa.
+    'una fecha': /(?:\b(?:podemos|tendremos|tendr[aá]s|estar[aá]n?|te (?:lo |la |los |las )?tenemos|we can|we will|we'll|will|it'll|you'll)(?![\wáéíóú])[^.!?]{0,60}?(?:\blist[oa]s?\b|\bentreg\w*|\bready\b|\bdeliver\w*|\bdone\b|\bfinished\b|\barrive\b)|\b(?:(?:te|se) (?:lo |la |los |las )?(?:entregamos|entregar?emos|llevamos)|entregaremos|llegar[aá]n?)(?![\wáéíóú]))[^.!?]{0,30}?\b(?:hoy|ma[ñn]ana|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|today|tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b/gi,
   };
+  // Una fecha con condición no es una promesa
+  const CONDICION = /depend|seg[uú]n|sujet|\bsi (?:confirm|nos|la|el|tu|hay)|\bif\b|subject to|cotizaci|presupuesto|\bquote|\bestimate|confirm(?:a|ar[aá]|en|amos)\b|disponib|availab|puedes|you can/i;
   // Sobre qué es la promesa. «El mismo día» va aparte: «sin cargo por urgencia» no significa envío gratis.
   const URG = /mismo d[ií]a|urgen|same[- ]day|\brush\b|expedit/i;
   const TEMAS = [
@@ -52,7 +56,7 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
   const revisar = p => {
     const f = plano(p);
     const pregunta = /\?\s*$/.test(f);
-    return Object.entries(TIPOS).filter(([t, re]) => !(pregunta && t !== 'algo gratis') && afirma(f, re) && !permitido(f, t, re)).map(([t]) => t);
+    return Object.entries(TIPOS).filter(([t, re]) => !(pregunta && t !== 'algo gratis') && !(t === 'una fecha' && CONDICION.test(f)) && afirma(f, re) && !permitido(f, t, re)).map(([t]) => t);
   };
   const ingles = /\b(the|you|your|we|our|quote|thanks|please|is|are|will|yes)\b/i.test(msg)
     && !/\b(el|la|los|las|que|tu|te|nuestro|gracias|es|son|para|con|por)\b/i.test(msg);
