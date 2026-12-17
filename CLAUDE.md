@@ -679,6 +679,16 @@ El reporte se escribe en primera persona, en tono conversacional, siguiendo el o
 
 ---
 
+### 2026-12-17 (Jueves)
+
+Arranqué con la rutina: cero errores y los comentarios de Don Marc del DEC16, que dejó todo aprobado y sin preguntas. La mayor parte del día fue para que los agentes no prometan lo que la empresa no puede asegurar. Los probé con la IA real, sin enviar nada a nadie, y aparecieron frases como «podemos tener la caja lista para el viernes» o «tu carga llegará segura y a tiempo». Ahora Marco, Sales AI y Community AI cambian esa parte por un aviso de que la fecha la confirma el equipo, y Content AI y Reels AI la corrigen antes de guardar el post; salvo Marco, que es de Crating Express, vale para todas las empresas de G54. También corregí en Facebook un post ya publicado que garantizaba la entrega el mismo día, y me queda uno parecido en Instagram. Además, Ideas AI buscaba tendencias pensando solo en carga y ahora las busca según el rubro de cada empresa.
+
+Al revisar los modelos de IA encontré que el generador de imágenes de G54 no funcionaba desde el DEC01, porque OpenAI retiró el modelo que usaba; lo cambié por uno nuevo y ya genera, aunque falta probarlo desde el panel. La voz de Marco usa otro modelo que se apaga el JAN14: ya elegí el reemplazo y conversó bien en simulaciones, pero lo dejo para cuando pueda hacer una llamada de prueba, a más tardar la primera semana de enero. El vigía de los lunes ahora avisa con la fecha de apagado, para que esto no vuelva a pasar sin que nos enteremos. En Bubble también actualicé los modelos de OpenAI que se van a apagar.
+
+Con Grillo salió la primera prueba válida de ordenar mis tareas: leyó bien las 16, con sus fechas, pero fue vago en lo que tocaba hacer hoy. Lo ajusté y al repetirla Google se saturó a mitad de camino y contestó el modelo chico, así que la repito mañana temprano. El reporte del día y la revisión de llamadas le salieron bien. Todo quedó subido.
+
+---
+
 ### 2026-12-16 (Miércoles)
 
 Arranqué con la rutina: cero errores, la cola de posts vacía y los comentarios de Don Marc del 15, que aprobó todo sin dejar preguntas y sobre Grillo escribió que le maravilla aún más y que su propio Claude lo sorprendió con el contenido nuevo de G54. Cerré lo que había quedado a medias: que Community AI conteste en el idioma del comentario y no siempre en español, y de paso tapé un hueco del control de promesas, que dejaba pasar un «servicio a domicilio sin cargo» que la empresa no ofrece. También subí a dos minutos la espera de los conectores para que el de n8n cargue al abrir la app, que dos días seguidos se quedaba sin tiempo.
@@ -700,16 +710,3 @@ Todo quedó subido y el uso semanal está en 12 %. Mañana, con el cupo renovado
 - El inventario de tareas de RISOS quedó en la papelera de Notion con la sección anterior. ¿Lo paso a la nueva de Paperclip? Ojo: ahí proponía que RISOS todavía no necesita un agente coordinador.
 
 ---
-
-### 2026-12-14 (Lunes)
-
-Arranqué con la rutina: cero errores, los informes del lunes a su hora y los comentarios de Don Marc del 12, que dio el visto bueno y dijo que le hace falta su propia versión de la habilidad que ordena mis tareas. Repasé los pendientes y casi todo espera a otros, así que me dediqué a Grillo: le sumé a la habilidad el dato de que el SEO, los anuncios y la web de G54 son del ingeniero, y desde hoy las pruebas las corre Claude desde la terminal sin que yo copie comandos. En la primera prueba cumplió todas las reglas; los errores que quedaban venían de un archivo de contexto viejo, que actualicé. Después lo aligeré para que lea menos de Notion y use el modelo rápido, y cada llamada bajó casi a la mitad, pero no pude medir el tiempo total: Google estaba saturado y descubrí que la cuota gratis tiene un tope de 20 llamadas por día por modelo, cuando cada tarea de Grillo gasta entre 9 y 13. La prueba queda para mañana con la cuota nueva.
-
-Por la tarde hice una revisión general: no hay secretos en el repositorio y casi todos los flujos tienen conectado el aviso de errores. También adelgacé el CLAUDE.md de este proyecto en un 19 % y el de Bubble a menos de la mitad, moviendo lo ya hecho y la referencia vieja a archivos aparte, para gastar menos uso en cada sesión. Al revisar si Groq le servía a Grillo encontré que Groq retiró en agosto el modelo que usaba Marco por teléfono; los agentes de n8n ya estaban en el nuevo, pero la voz en VAPI no, y VAPI ya ni dejaba guardarlo. Como no se podía poner un respaldo, decidí cambiarlo al modelo nuevo sin tocar nada más; falta una llamada real para confirmar que contesta bien y sin pausas.
-
-Todo quedó subido y el uso semanal está en 5 %.
-
-- «¿Si aprende para mejorar?» (la habilidad de ordenar tareas): sí puede; Hermes revisa cada conversación y ajusta solo sus habilidades y su memoria. Para la suya conviene que esos ajustes los apruebe usted antes de que queden.
-
----
-
