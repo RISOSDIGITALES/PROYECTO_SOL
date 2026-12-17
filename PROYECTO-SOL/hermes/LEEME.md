@@ -24,7 +24,7 @@ Asistente personal de la usuaria: solo sus tareas. Historia completa: ítems 809
 | Habilidad | Estado al 17-dic |
 |---|---|
 | `comentarios-don-marc` | bien |
-| `ordenar-tareas-notion` 0.2.3 | 17-dic, con el modelo bueno: fechas, conteos y grupos bien; «Hoy» salió vago (no abre las bases internas) |
+| `ordenar-tareas-notion` 0.2.4 | 17-dic, con el modelo bueno: fechas, conteos y grupos bien; «Hoy» salió vago; corregido en 0.2.4 (abre las bases internas), falta probar |
 | `borrador-reporte-diario` 0.2.0 (usa `leer-dia.py`) | forma bien; contenido, falta con un modelo bueno |
 | `revisar-conversacion-marco` 0.2.0 (suma llamadas) | encontró 4 de 6 errores con el chico; falta con uno bueno |
 | `mensajes-cortos` 0.1.0 | bien con el chico |
