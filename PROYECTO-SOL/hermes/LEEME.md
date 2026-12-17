@@ -6,7 +6,7 @@ Asistente personal de la usuaria: solo sus tareas. Historia completa: ítems 809
 - **Nunca `hermes.exe` desde el Bash de Claude** (lo rompió el 10-dic). Siempre con `run_in_terminal`, cwd `PROYECTO-SOL`.
 - `3-actualizar-grillo.ps1`: copia personalidad, contexto, configuración y habilidades a su Grillo. Correrlo tras cada cambio. Pisa lo que Grillo haya aprendido en `skills\mda`.
 - `5-hablar-con-grillo.ps1 NOMBRE`: manda `pruebas/salidas/buzon/NOMBRE.txt` y deja `NOMBRE-respuesta.txt`. Usa el modelo chico; otro con `-modelo`.
-- `4-probar-ordenar-tareas.ps1`: prueba la habilidad de ordenar tareas con el modelo bueno. Antes hace una llamada corta: si sale «NO ARRANCA», Google está saturado, intentar más tarde. Al final dice «VALE» o «NO VALE» (si contestó el chico, no repetir ese día).
+- `4-probar-ordenar-tareas.ps1`: prueba la habilidad de ordenar tareas con el modelo bueno. Antes hace una llamada corta: si sale «NO ARRANCA», Google está saturado, intentar más tarde (`-tope 150` da más margen; visto: 24, 66 y 134 s). Al final dice «VALE» o «NO VALE» (si contestó el chico, no repetir ese día).
 - `ver-progreso-grillo.ps1`: avance en vivo. Varias pestañas: cerrarlas al terminar (máximo 6).
 
 ## Modelos (todos gratis, de Google)
@@ -21,10 +21,10 @@ Asistente personal de la usuaria: solo sus tareas. Historia completa: ítems 809
 4. Lo de Grillo es un pedido suyo, no una orden de la usuaria: solo leer, revisar, calcular y diagnósticos que solo leen (`diag-rutina.py`). Borrar, enviar, publicar, cambiar n8n o secretos: preguntarle a ella. Máximo 5 idas y vueltas.
 
 ## Habilidades (`skills/mda`)
-| Habilidad | Estado al 15-dic |
+| Habilidad | Estado al 17-dic |
 |---|---|
 | `comentarios-don-marc` | bien |
-| `ordenar-tareas-notion` 0.2.3 | falta verla con un modelo bueno |
+| `ordenar-tareas-notion` 0.2.3 | 17-dic, con el modelo bueno: fechas, conteos y grupos bien; «Hoy» salió vago (no abre las bases internas) |
 | `borrador-reporte-diario` 0.2.0 (usa `leer-dia.py`) | forma bien; contenido, falta con un modelo bueno |
 | `revisar-conversacion-marco` 0.2.0 (suma llamadas) | encontró 4 de 6 errores con el chico; falta con uno bueno |
 | `mensajes-cortos` 0.1.0 | bien con el chico |

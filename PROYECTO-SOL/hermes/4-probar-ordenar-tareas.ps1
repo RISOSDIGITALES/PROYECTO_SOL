@@ -7,7 +7,8 @@
 # Antes de empezar hace una llamada corta: si no contesta un modelo bueno en menos de 1 minuto, Google está
 # saturado y no arranca (ítem 834). Al final dice si la prueba vale según qué modelo escribió la respuesta.
 # -hermes: solo para probar este script con un Hermes simulado, sin gastar llamadas.
-param([string]$hermes = "$env:LOCALAPPDATA\hermes\bin\hermes.exe")
+# -tope: segundos máximos del chequeo previo (60 por defecto; subirlo solo si la usuaria quiere correrla igual).
+param([string]$hermes = "$env:LOCALAPPDATA\hermes\bin\hermes.exe", [int]$tope = 60)
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $repo = "C:\SOLANGE RESPALDOS\PROYECTO_SOL GIT RESPALDO\PROYECTO-SOL\hermes"
 $salidas = "$repo\pruebas\salidas"
@@ -30,7 +31,7 @@ $inicio = Get-Date
 & $hermes -p prueba-mda -z "Responde solo: ok" --usage-file $usoChequeo 2>&1 | Out-Null
 $segundos = [math]::Round(((Get-Date) - $inicio).TotalSeconds)
 $modelo = Get-ModeloUsado $usoChequeo
-if (($buenos -notcontains $modelo) -or ($segundos -gt 60)) {
+if (($buenos -notcontains $modelo) -or ($segundos -gt $tope)) {
   Write-Host "NO ARRANCA: contestó $modelo en $segundos s. Google está saturado; intentar más tarde."
   exit 1
 }
