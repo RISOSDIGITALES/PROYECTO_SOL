@@ -15,7 +15,7 @@ ruta = lambda x: os.path.join(RES, f'vigia-modelos-{x}-2026-12-17.json')
 NODO = '📋 OpenAI: fechas de apagado'
 USO = [("const usos = { groq: {}, openrouter: {}, zhipu: {} };", "const usos = { groq: {}, openrouter: {}, zhipu: {}, openai: {} };"),
  ("    // Cualquier otro nombre de modelo escrito", "    for (const [, m] of t.matchAll(/[\"'`]((?:gpt-(?!oss)|tts-|whisper-1|o\\d)[\\w.-]*)[\"'`]/g)) sumar('openai', m, w.name);\n    // Cualquier otro nombre de modelo escrito"),
- ("// La voz de Marco (VAPI) usa gpt-4.1-mini de OpenAI desde el 15-dic: este vigía no revisa OpenAI.", "// Modelos que se usan fuera de n8n: si se cambian allá, actualizarlos acá a mano.\nfor (const [prov, m, donde] of [['openai', 'gpt-4.1-mini', 'la voz de Marco por teléfono (VAPI)']]) sumar(prov, m, donde);")]
+ ("// La voz de Marco (VAPI) usa gpt-4.1-mini de OpenAI desde el 15-dic: este vigía no revisa OpenAI.", "// Modelos que se usan fuera de n8n: si se cambian allá, actualizarlos acá a mano.\nfor (const [prov, m, donde] of [['openai', 'gpt-6-luna', 'la voz de Marco por teléfono (VAPI)']]) sumar(prov, m, donde);")]
 COMP = [("if (!problemas.length && !sinRevisar.length) return [];", """// OpenAI publica la fecha de apagado de cada modelo: se avisa desde 60 días antes.
 const filas = String($('""" + NODO + """').first().json.data || '').split('\\n').filter(l => /^\\|\\s*\\**\\s*[A-Z][a-z]{2} \\d{1,2}, \\d{4}/.test(l)).map(l => l.split('|'));
 if (filas.length < 10) sinRevisar.push('OpenAI (no se pudo leer su página de fechas)');
