@@ -55,7 +55,7 @@ const espera=s=>new Promise(r=>setTimeout(r,s*1000));
   }
  }finally{
   await n8n('POST','/workflows/'+wf.id+'/deactivate').catch(e=>console.log(e.message));
-  await n8n('DELETE','/workflows/'+wf.id);
+  for(let i=0;i<8;i++){await espera(5);try{await n8n('DELETE','/workflows/'+wf.id);break;}catch(e){if(i===7)throw e;}} // n8n tarda en despublicar
   console.log('\nflujo temporal borrado; flujos ahora:',(await n8n('GET','/workflows?limit=250')).data.length,'| unidades de Groq:',uso);
  }
  if(OUT)fs.writeFileSync(OUT+'/resultado-ia-real.json',JSON.stringify(res,null,1));

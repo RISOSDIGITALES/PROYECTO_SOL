@@ -16,7 +16,7 @@ los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` 
 | 🎬 Reels AI — G54 | `Xqb5sXsFDRz0Diys` | sí | 2026-12-17 | [reels-ai-g54.json](g54-plataforma/reels-ai-g54.json) |
 | 🎵 TikTok — Publicar (G54) | `fHfdlpZCHjCSrCGp` | sí | 2026-11-16 | [tiktok-publicar-g54.json](g54-plataforma/tiktok-publicar-g54.json) |
 | 👁️ Vigía G54 — Supervisor RRSS | `zTm4tMOV9vMfUDnG` | sí | 2026-11-18 | [vigia-g54-supervisor-rrss.json](g54-plataforma/vigia-g54-supervisor-rrss.json) |
-| 💬 Sales AI — Motor de Conversación G54 | `otycsrxrMEMuxuwD` | sí | 2026-12-16 | [sales-ai-motor-de-conversacion-g54.json](g54-plataforma/sales-ai-motor-de-conversacion-g54.json) |
+| 💬 Sales AI — Motor de Conversación G54 | `otycsrxrMEMuxuwD` | sí | 2026-12-17 | [sales-ai-motor-de-conversacion-g54.json](g54-plataforma/sales-ai-motor-de-conversacion-g54.json) |
 | 📊 Analytics AI Semanal — G54 | `EX9K1AZwKeouSJ9G` | sí | 2026-12-10 | [analytics-ai-semanal-g54.json](g54-plataforma/analytics-ai-semanal-g54.json) |
 | 📢 Distribution AI — RRSS G54 v1.0 | `IRCoya91PKPjpT1T` | sí | 2026-12-10 | [distribution-ai-rrss-g54-v1-0.json](g54-plataforma/distribution-ai-rrss-g54-v1-0.json) |
 | 📤 WA Reply — Respuesta manual desde G54 | `2dat4nEoi8x8iLb2` | sí | 2026-11-17 | [wa-reply-respuesta-manual-desde-g54.json](g54-plataforma/wa-reply-respuesta-manual-desde-g54.json) |
@@ -26,7 +26,7 @@ los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` 
 | 🔄 LinkedIn — Renovar token (G54) | `JsLFysLfQIxGZN5f` | sí | 2026-11-17 | [linkedin-renovar-token-g54.json](g54-plataforma/linkedin-renovar-token-g54.json) |
 | 🔍 Camila G54 — Prospección | `jg5SENgRpe2wLBTn` | sí | 2026-11-17 | [camila-g54-prospeccion.json](g54-plataforma/camila-g54-prospeccion.json) |
 | 🔗 CTA Click Tracker (G54) | `JN2vRUznkOXlej8q` | sí | 2026-11-17 | [cta-click-tracker-g54.json](g54-plataforma/cta-click-tracker-g54.json) |
-| 🔭 Vigía de Modelos de IA — G54 | `DMQYuhLY09EZfoE4` | sí | 2026-12-15 | [vigia-de-modelos-de-ia-g54.json](g54-plataforma/vigia-de-modelos-de-ia-g54.json) |
+| 🔭 Vigía de Modelos de IA — G54 | `DMQYuhLY09EZfoE4` | sí | 2026-12-17 | [vigia-de-modelos-de-ia-g54.json](g54-plataforma/vigia-de-modelos-de-ia-g54.json) |
 | 🖼️ Content AI — Generador de Imágenes (OpenAI) | `1rsqmFabW5PjnlHy` | sí | 2026-12-10 | [content-ai-generador-de-imagenes-openai.json](g54-plataforma/content-ai-generador-de-imagenes-openai.json) |
 | 🚨 Error Reporter — Growth54 | `CKOju9JVnSMymfKv` | sí | 2026-12-15 | [error-reporter-growth54.json](g54-plataforma/error-reporter-growth54.json) |
 | 🛡️ Guardián del Vigía — G54 | `9w8UUvgYArg0m4Zk` | sí | 2026-11-17 | [guardian-del-vigia-g54.json](g54-plataforma/guardian-del-vigia-g54.json) |

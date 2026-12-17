@@ -14,7 +14,7 @@ ruta = lambda f, x: os.path.join(RES, f'{f}-{x}-resultado-2026-12-17.json')
 ANCLA = "  const grupos = [\n"
 NUEVO = r"""  // 17-dic (ítem 846): prometer el resultado del viaje con otras palabras («para que tu carga llegue segura y a tiempo»,
   // «our same-day delivery ensures…»). La empresa no controla cuándo ni cómo llega: solo vale si sus datos lo dicen.
-  const TARDE = /on[- ]time|on schedule|without (?:any )?(?:delays?|issues?|setbacks?|surprises)|no delays|a tiempo|puntual|sin (?:\w+ )?(?:demoras?|retrasos?|atrasos?|contratiempos|sorpresas|problemas)/i;
+  const TARDE = /on[- ]time|\btimely\b|\bsafe arrivals?\b|llegada segura|on schedule|without (?:any )?(?:delays?|issues?|setbacks?|surprises)|no delays|a tiempo|puntual|sin (?:\w+ )?(?:demoras?|retrasos?|atrasos?|contratiempos|sorpresas|problemas)/i;
   const SANO = /\bsafe(?:ly)?\b|\bsecurely\b|\bintact\w*|undamaged|without (?:any )?damage|perfect condition|\bprotected\b|\bsegur[oa]s?\b|\bproteg\w+|sin (?:\w+ )?daños?|perfect[oa]s? (?:condiciones|estado)/i;
   const SUAVE = /\b(?:help\w*|ayud\w*|contribu\w*|how to|c[oó]mo|wants?|needs?|quier\w*|quer[eé]\w*|necesit\w*|if|whether|when|si|cuando|no|not|never|nunca)\b|n't\b/i; // consejo, deseo, condición o negación: no es promesa
   const resultado = (f) => { const r = new Set(); if (/\?\s*$/.test(f)) return r;

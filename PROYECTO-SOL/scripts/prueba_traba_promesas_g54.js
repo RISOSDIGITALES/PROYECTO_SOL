@@ -31,6 +31,8 @@ const casos = [ // [datos, mensaje, ¿debe cambiar?]
   [A, 'Te aseguro que llega intacta a su destino.', 1], [A, 'Our same-day delivery ensures your crate is ready without delays.', 1], [A, "It'll safely reach Peru without any damage.", 1],
   [A, 'Hacemos cajas a medida para que tu carga llegue segura.', 0], [A, 'No podemos asegurar que llegue a tiempo.', 0], [A, "We can't promise it will arrive on time.", 0],
   [A, '¿Para qué fecha necesitas que llegue?', 0], [A, 'Un especialista llegará a tu ubicación para medir.', 0], [A, 'La cotización te llegará por correo.', 0], [A, 'You will receive the quote by email.', 0],
+  [A, 'Yes, we ensure timely delivery and safe arrival of crates to Peru.', 1], [A, 'Aseguramos la entrega puntual en Colombia.', 1], [A, 'Te aseguramos una llegada sin daños.', 1],
+  [A, 'Our crates ensure maximum protection during transport.', 0], [A, 'La madera certificada asegura el cumplimiento de la norma.', 0], [A, "We can't ensure timely delivery.", 0],
   ['Con seguimiento, tu pedido llegará a tiempo.', 'Sí, llegará a tiempo.', 0], ['Con seguimiento, tu pedido llegará a tiempo.', 'Sí, llegará intacto.', 1],
   [A, 'Hola Ana, el retiro es gratis.\n\n¿Qué medidas tiene?\n- Largo\n- Ancho', 1],
   [B, 'Sí, el envío es gratis en compras grandes.', 0],
