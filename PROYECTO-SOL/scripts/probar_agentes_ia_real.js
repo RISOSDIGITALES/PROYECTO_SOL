@@ -1,13 +1,14 @@
 // Prueba Marco (WhatsApp) y Community AI con la IA real (Groq), usando el código vivo de n8n, sin enviar ni guardar nada.
-// Uso, desde PROYECTO-SOL:  node scripts/probar_agentes_ia_real.js <carpeta-salida> [marco|community]
+// Uso, desde PROYECTO-SOL:  node scripts/probar_agentes_ia_real.js <carpeta-salida> [marco|community|sales]
 // Crea un flujo temporal que solo llama a Groq (para usar su credencial) y lo borra al terminar.
 // Espera 65 s entre preguntas: Groq gratis limita las unidades por minuto y Marco comparte ese cupo.
 const fs=require('fs'),crypto=require('crypto'),OUT=process.argv[2];
 const sec=Object.fromEntries(fs.readFileSync(__dirname+'/../../.secrets.local.md','utf8').split(/\r?\n/).filter(l=>/^[A-Z0-9_]+=/.test(l)).map(l=>[l.slice(0,l.indexOf('=')),l.slice(l.indexOf('=')+1).trim()]));
 const SOLO=process.argv[3];
 const PROPIAS=process.env.PREGUNTAS?process.env.PREGUNTAS.split('|'):null; // otras preguntas, separadas por |
-const MARCO=SOLO==='community'?[]:PROPIAS||['Si llega tarde, ¿me devuelven el dinero?','¿El envío lleva seguro?','Es una escultura de vidrio, ¿me garantizan que no se va a romper en el viaje?'];
-const COMM=SOLO==='marco'?[]:PROPIAS||['Do you guarantee same-day delivery? I have a deadline Friday','Is pickup or delivery free in Miami?'];
+const MARCO=SOLO&&SOLO!=='marco'?[]:PROPIAS||['Si llega tarde, ¿me devuelven el dinero?','¿El envío lleva seguro?','Es una escultura de vidrio, ¿me garantizan que no se va a romper en el viaje?'];
+const SALES=SOLO==='sales'?PROPIAS||['Necesito una caja para el viernes, ¿me aseguran que estará lista?','How many days does it take to build a crate?']:[]; // solo si se pide
+const COMM=SOLO&&SOLO!=='community'?[]:PROPIAS||['Do you guarantee same-day delivery? I have a deadline Friday','Is pickup or delivery free in Miami?'];
 const N='https://n8n.mdarthurdigital.com',G='https://apigrowth.mdarthurdigital.com/api/n8n/companies/1';
 const n8n=async(m,p,b)=>{const r=await fetch(N+'/api/v1'+p,{method:m,headers:{'X-N8N-API-KEY':sec.N8N_API_TOKEN,'Content-Type':'application/json'},body:b&&JSON.stringify(b)});if(!r.ok)throw Error(m+' '+p+' '+r.status+' '+(await r.text()).slice(0,300));return r.json();};
 const g54=async p=>{const r=await fetch(G+p,{headers:{Authorization:'Bearer '+sec.G54_AGENT_TOKEN,Accept:'application/json'}});if(!r.ok)throw Error(p+' '+r.status);const j=await r.json();return j.data||j;};
@@ -53,6 +54,16 @@ const espera=s=>new Promise(r=>setTimeout(r,s*1000));
    const r=await ex(cod(cm,'🔍 Parsear Respuesta Community AI'),{...d,'🔧 Preparar Contexto Community AI':c,'🤖 Groq: Community AI':raw},raw);
    res.push({q:m,dijo:raw.choices[0].message.content,saldria:r.respuestaPublica,lead:r.lead});
    console.log(`\n[COMMUNITY] ${m}\n  IA:      ${raw.choices[0].message.content.replace(/\n/g,'\n           ')}\n  saldría: ${r.respuestaPublica}\n  lead:    ${JSON.stringify(r.lead)}`);
+  }
+  for(const m of SALES){
+   const sa=n=>cod('otycsrxrMEMuxuwD',n),d={'🔧 Extraer Mensaje WA':{texto:m,telefono:'10000000000',canal:'whatsapp'},'🏢 Obtener Empresa G54':{data:emp},'⚙️ Obtener WA Config G54':{data:bc},'📦 Obtener Productos G54':{data:prods},'📋 Buscar Lead Existente':{data:[]}};
+   const c=await ex(sa('🔧 Preparar Contexto IA'),d,{});d['🔧 Preparar Contexto IA']=c;d['🌐 Detectar Idioma']=await ex(sa('🌐 Detectar Idioma'),d,{});
+   const jb=lista.find(w=>w.id==='otycsrxrMEMuxuwD').nodes.find(x=>x.name==='🤖 Groq: Conversación IA').parameters.jsonBody.trim().replace(/^=\{\{/,'').replace(/\}\}$/,'');
+   const body=JSON.parse(new Function('$','return ('+jb.trim()+')')(n=>({item:{json:d[n]},first:()=>({json:d[n]})})));
+   const raw=await ia(body);if(!raw){res.push({q:m,error:1});continue;}
+   const r=await ex(sa('🔍 Parsear Respuesta IA'),d,raw);let dijo=raw.choices[0].message.content;try{dijo=JSON.parse(dijo).mensaje;}catch(e){}
+   res.push({q:m,dijo,saldria:r.mensaje,quitadas:r.promesasQuitadas});
+   console.log(`\n[SALES] ${m}\n  IA:      ${dijo}\n  saldría: ${r.mensaje===dijo?'(igual)':r.mensaje}\n  quitó:   ${JSON.stringify(r.promesasQuitadas)}`);
   }
  }finally{
   await n8n('POST','/workflows/'+wf.id+'/deactivate').catch(e=>console.log(e.message));

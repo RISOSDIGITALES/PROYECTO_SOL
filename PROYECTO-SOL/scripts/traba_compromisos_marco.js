@@ -38,8 +38,8 @@ function trabaCompromisos(msg, o) {
   }
 
   // 17-dic (ítem 854): asegurar una fecha o cómo llega la carga. Se cambia solo esa oración; con condición (según volumen, si confirmas…) pasa.
-  const DIA = '(?:hoy|manana|lunes|martes|miercoles|jueves|viernes|sabado|domingo|mismo dia|fecha|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|same day|deadline|\\d{1,2})';
-  const FECHA = new RegExp('\\b(?:podemos|tendremos|tendras|estara|estaran|entregamos|entregaremos|llegara|aseguramos|garantizamos|we can|we will|we\'ll|it will|it\'ll|will be|you\'ll)\\b[^.!?]{0,60}\\b(?:list[oa]s?|entreg\\w*|llegara|ready|deliver\\w*|done|arrive)\\b[^.!?]{0,30}\\b' + DIA + '\\b|\\b(?:(?:te|se) (?:lo |la |los |las )?(?:entregamos|entregaremos|llevamos)|entregaremos|llegaran?)\\b[^.!?]{0,30}\\b' + DIA + '\\b');
+  const DIA = '(?:hoy|manana|lunes|martes|miercoles|jueves|viernes|sabado|domingo|mismo dia|fecha|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|same day|deadline|(?:en|dentro de|in|within) (?:menos de |less than |unos |about |solo |just |only )?(?:\\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five)(?:\\s?(?:a|o|to|or|-)\\s?(?:\\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five))?\\s(?:[\\w]+\\s)?(?:dias?|horas?|hs|semanas?|days?|hours?|weeks?)\\b|el (?:dia )?\\d{1,2}\\b(?!\\s?(?:%|[ap]\\.?m|[x:°]))|(?:by|on) (?:the |(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* )\\d{1,2}(?:st|nd|rd|th)?\\b)';
+  const FECHA = new RegExp('\\b(?:podemos|tendremos|tendras|estara|estaran|entregamos|entregaremos|llegara|aseguramos|garantizamos|we can|we will|we\'ll|it will|it\'ll|will be|you\'ll)\\b[^.!?]{0,60}\\b(?:list[oa]s?|entreg\\w*|llegara|ready|deliver\\w*|done|arrive)\\b[^.!?]{0,30}\\b' + DIA + '(?!\\w)|\\b(?:(?:te|se) (?:lo |la |los |las )?(?:entregamos|entregaremos|llevamos)|entregaremos|llegaran?)\\b[^.!?]{0,30}\\b' + DIA + '(?!\\w)');
   const LLEGA = /\bllegaran?\b[^.;:!?]{0,60}(?:\bsegur[oa]s?\b|a tiempo|puntual|\bintact|sin (?:\w+ )?(?:demora|retraso|atraso|dano|problema)|perfect[oa]s? (?:condiciones|estado)|buen(?:as|) (?:estado|condiciones))|\b(?:will|'ll) (?:\w+ )?(?:arrive|reach|get there|be there)\b[^.;:!?]{0,60}(?:\bsafe|on time|on schedule|\bintact|undamaged|without (?:any )?(?:delay|damage|issue)|(?:perfect|good) condition)|\b(?:ensur\w+|guarante\w+|promis\w+|asegur(?:a|amos|ando)|garantiz(?:a|amos|ando)|prometemos)\b[^.;:!?]{0,60}(?:\btimely\b|on[- ]time|on schedule|\bsafe(?:ly)? (?:and \w+ )?(?:arrival|delivery)|\barriv|\blleg(?:a|ue|ada)|entregas? (?:segur|puntual|a tiempo))|\bkeep\w* (?:\w+ ){0,3}on schedule\b/;
   const CONDICION = /\bdepend|\bsegun\b|\bsujet|especialista|vendedor|\bsi (?:confirmas|la orden|el pedido)|\bif (?:you |the order |your order )?\w*\s?confirm|\bsubject to\b|specialist|\bcotizaci|\bquote|\bantes de las\b|\bbefore \d/;
   let cambio = false;
@@ -47,6 +47,8 @@ function trabaCompromisos(msg, o) {
   const nuevo = String(msg || '').split(/((?<=[.!?])\s+|\n+)/).map((p, i) => {
     const f = plano(p);
     if (i % 2 || !p || /\?\s*$/.test(f) || CONDICION.test(f) || !(FECHA.test(f) || LLEGA.test(f))) return p;
+    const plazo = (f.match(/\b\d+(?:\s?(?:a|o|to|or|-)\s?\d+)?\s(?:\w+\s)?(?:dias?|horas?|semanas?|days?|hours?|weeks?)\b/) || [])[0];
+    if (plazo && plano(o.datosEmpresa).includes(plazo)) return p; // ese plazo está en los datos de la empresa
     const antesNo = f.slice(0, (f.match(FECHA) || f.match(LLEGA)).index + 12);
     if (NO.test(antesNo)) return p;
     if (cambio) return '';

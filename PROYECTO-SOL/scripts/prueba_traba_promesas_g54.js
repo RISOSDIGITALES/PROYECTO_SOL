@@ -61,6 +61,12 @@ const casos = [ // [datos, mensaje, ¿debe cambiar?]
   [A, 'Tenemos habitación disponible para el viernes.', 0], [A, 'Un especialista te escribirá hoy.', 0], [A, 'Estaremos cerrados el lunes.', 0], [A, 'We will be open on Monday.', 0],
   [A, 'Servicio el mismo día disponible.', 0], [A, 'Anotado, para el viernes. ¿Qué medidas tiene?', 0], [A, 'Mañana te contactamos con los detalles.', 0],
   ['Los pedidos de la semana estarán listos el viernes.', 'Tu pedido estará listo el viernes.', 0],
+  // plazos en días y fechas con número (ítem 856)
+  [A, 'Tu caja estará lista en 3 días hábiles.', 1], [A, 'It will be ready in two days.', 1], [A, 'Te la entregamos en 24 horas.', 1], [A, 'Estará lista el 20.', 1],
+  [A, "We'll deliver it by December 20th.", 1], [A, 'Llegará en 2 a 3 semanas.', 1], [A, 'Un especialista te contacta en 24 horas.', 0], [A, 'Estará lista en 3 días si confirmas hoy.', 0],
+  [A, 'Estará lista para 20 cajas.', 0], [A, 'We will reply within 24 hours.', 0], [A, 'La recepción atiende las 24 horas.', 0], [A, '¿Para el 20 la necesitas?', 0],
+  ['Plazo de producción: 3 a 5 días hábiles.', 'Estará lista en 3 a 5 días.', 0], ['Plazo de producción: 3 a 5 días hábiles.', 'Estará lista en 2 días.', 1],
+  ['Delivery takes two weeks.', 'Tu pedido llegará en 2 semanas.', 0], ['Recepción 24 horas.', 'Estará lista en 24 horas.', 1],
   ['', 'Hola, ¿en qué te puedo ayudar?', 0], ['', '', 0],
 ];
 let mal = 0;

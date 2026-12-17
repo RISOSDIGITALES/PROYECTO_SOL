@@ -16,7 +16,7 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
     // 17-dic (ítem 846): afirmar cuándo o cómo va a llegar algo. «Para que llegue segura» (propósito) no se toca.
     'cómo o cuándo llega': /\b(?:llegar[áa]n?|(?:asegur|promet)\w+\s+(?:de\s+)?que[^.;:!?]{0,50}?\blleg\w+)[^.;:!?]{0,60}?(?:\bsegur[oa]s?\b|a tiempo|puntual|\bintact[oa]s?\b|sin (?:\w+ )?(?:demoras?|retrasos?|atrasos?|daños?|contratiempos|problemas)|perfect[oa]s? (?:condiciones|estado))|(?:\bwill|'ll)\s+(?:\w+\s+)?(?:arrive|reach|get there|be there)\b[^.;:!?]{0,60}?(?:\bsafe(?:ly)?\b|on time|on schedule|\bintact\b|undamaged|without (?:any )?(?:delays?|damage|issues?)|perfect condition)|\b(?:same[- ]day|mismo d[ií]a)\b[^.,;:!?]{0,40}\b(?:ensures?|asegura)\b|\b(?:ensur\w+|assur\w+|asegur(?:a|amos|ando|o)|promis\w+|prometemos)\b[^.;:!?]{0,60}?(?:\btimely\b|\bpunctual|on[- ]time|\bsafe(?:ly)? (?:and \w+ )?(?:arrival|delivery)|\barriv\w+[^.;:!?]{0,40}?(?:\bsafe|\bintact)|(?:entrega|llegada)s? (?:segur|puntual|a tiempo|sin )|\bllegada\b)/gi,
     // 17-dic (ítem 855): asegurar una fecha concreta. Con condición («si confirmas», «depende») o si es una cotización, pasa.
-    'una fecha': /(?:\b(?:podemos|tendremos|tendr[aá]s|estar[aá]n?|te (?:lo |la |los |las )?tenemos|we can|we will|we'll|will|it'll|you'll)(?![\wáéíóú])[^.!?]{0,60}?(?:\blist[oa]s?\b|\bentreg\w*|\bready\b|\bdeliver\w*|\bdone\b|\bfinished\b|\barrive\b)|\b(?:(?:te|se) (?:lo |la |los |las )?(?:entregamos|entregar?emos|llevamos)|entregaremos|llegar[aá]n?)(?![\wáéíóú]))[^.!?]{0,30}?\b(?:hoy|ma[ñn]ana|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|today|tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b/gi,
+    'una fecha': /(?:\b(?:podemos|tendremos|tendr[aá]s|estar[aá]n?|te (?:lo |la |los |las )?tenemos|we can|we will|we'll|will|it'll|you'll)(?![\wáéíóú])[^.!?]{0,60}?(?:\blist[oa]s?\b|\bentreg\w*|\bready\b|\bdeliver\w*|\bdone\b|\bfinished\b|\barrive\b)|\b(?:(?:te|se) (?:lo |la |los |las )?(?:entregamos|entregar?emos|llevamos)|entregaremos|llegar[aá]n?)(?![\wáéíóú]))[^.!?]{0,30}?\b(?:(?:hoy|ma[ñn]ana|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|today|tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b|(?:en|dentro de|in|within) (?:menos de |less than |unos |about |solo |just |only )?(?:\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five)(?:\s?(?:a|o|to|or|-)\s?(?:\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five))?\s(?:[\wáéíóú]+\s)?(?:d[ií]as?|horas?|hs|semanas?|days?|hours?|weeks?)\b|el (?:d[ií]a )?\d{1,2}\b(?!\s?(?:%|[ap]\.?m|[x:°]))|(?:by|on) (?:the |(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* )\d{1,2}(?:st|nd|rd|th)?\b)/gi,
   };
   // Una fecha con condición no es una promesa
   const CONDICION = /depend|seg[uú]n|sujet|\bsi (?:confirm|nos|la|el|tu|hay)|\bif\b|subject to|cotizaci|presupuesto|\bquote|\bestimate|confirm(?:a|ar[aá]|en|amos)\b|disponib|availab|puedes|you can/i;
@@ -40,9 +40,17 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
   const trozos = t => plano(t).split(/(?<=[.!?])\s+|\n+/).filter(Boolean);
   // Las reglas del tipo «nunca ofrezcas descuentos» no cuentan como dato de la empresa
   const datos = trozos(fuentes).filter(l => !/\bnunca\b|\bnever\b|\bno (?:prometas|inventes|ofrezcas|digas|des)\b|\bdo not\b|\bdon't\b/i.test(l));
+  const CIFRA = { un: 1, una: 1, one: 1, dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5 };
+  const plazosDe = f => [...f.matchAll(/\b(?:\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five)(?:\s?(?:a|o|to|or|-)\s?(?:\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five))?\s(?:[\wáéíóú]+\s)?(?:d[ií]as?|horas?|hs|semanas?|days?|hours?|weeks?)\b/gi)].map(m => ({
+    u: /d[ií]a|day/i.test(m[0]) ? 'd' : /hora|hs|hour/i.test(m[0]) ? 'h' : 's',
+    n: (m[0].toLowerCase().match(/\d+|\b(?:una?|one|dos|two|tres|three|cuatro|four|cinco|five)\b/g) || []).map(x => CIFRA[x] || +x) }));
   const permitido = (frase, tipo, re) => {
     const temas = temasDe(frase, tipo);
     if (tipo === 'algo gratis' && temas.length === 1 && temas[0] === 'cotización') return true; // cotizar gratis no es una promesa
+    if (tipo === 'una fecha') { // «en 3 días» vale si los datos dan ese mismo plazo (ítem 856)
+      const p = plazosDe(frase);
+      if (p.length) return p.every(x => datos.some(d => /plazo|entreg|list[oa]|produc|fabric|demora|tard|env[ií]|turnaround|ready|deliver|ship|lead time/i.test(d) && plazosDe(d).some(y => y.u === x.u && x.n.every(k => y.n.includes(k)))));
+    }
     const enDatos = datos.filter(d => afirma(d, re));
     if (!enDatos.length) return false;
     if (tipo === 'un descuento' || tipo === 'una promoción') {

@@ -25,6 +25,13 @@ const casos=[ // texto, lo que escribió la IA, motivo esperado, extra
  ['¿Cuándo?','Te la entregamos el lunes sin falta.','plazo'],
  ['¿Cuándo llega?','Tu pedido llegará el martes.','plazo'],
  ['¿Vienen?','Un especialista puede ir a medir el martes.',null],
+ ['¿Cuánto tarda?','Tu caja estará lista en 3 días hábiles.','plazo'],
+ ['How long?','It will be ready in two days.','plazo',{en:1}],
+ ['¿El 20?','Sí, te la entregamos el 20.','plazo'],
+ ['¿Cuánto tarda?','Depende del volumen; el equipo te confirma la fecha.',null],
+ ['¿Medidas?','Podemos hacerla lista para apilar, de 20 x 30.',null],
+ ['¿Cuándo me responden?','Un especialista te contacta en 24 horas.',null],
+ ['¿Cuánto tarda?','Tu caja estará lista en 3 días hábiles.',null,{datos:'Plazo de producción: 3 días hábiles.'}],
  ['¿Y la cotización?','Claro, la cotización estará lista hoy.',null],
  ['¿Cuándo me contactan?','Un vendedor te contacta hoy mismo.',null],
 ];
