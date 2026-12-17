@@ -1,11 +1,12 @@
 // Prueba Marco (WhatsApp) y Community AI con la IA real (Groq), usando el código vivo de n8n, sin enviar ni guardar nada.
-// Uso, desde PROYECTO-SOL:  node scripts/probar_agentes_ia_real.js <carpeta-salida>
+// Uso, desde PROYECTO-SOL:  node scripts/probar_agentes_ia_real.js <carpeta-salida> [marco|community]
 // Crea un flujo temporal que solo llama a Groq (para usar su credencial) y lo borra al terminar.
 // Espera 65 s entre preguntas: Groq gratis limita las unidades por minuto y Marco comparte ese cupo.
 const fs=require('fs'),crypto=require('crypto'),OUT=process.argv[2];
 const sec=Object.fromEntries(fs.readFileSync(__dirname+'/../../.secrets.local.md','utf8').split(/\r?\n/).filter(l=>/^[A-Z0-9_]+=/.test(l)).map(l=>[l.slice(0,l.indexOf('=')),l.slice(l.indexOf('=')+1).trim()]));
-const MARCO=['Si llega tarde, ¿me devuelven el dinero?','¿El envío lleva seguro?','Es una escultura de vidrio, ¿me garantizan que no se va a romper en el viaje?'];
-const COMM=['Do you guarantee same-day delivery? I have a deadline Friday','Is pickup or delivery free in Miami?'];
+const SOLO=process.argv[3];
+const MARCO=SOLO==='community'?[]:['Si llega tarde, ¿me devuelven el dinero?','¿El envío lleva seguro?','Es una escultura de vidrio, ¿me garantizan que no se va a romper en el viaje?'];
+const COMM=SOLO==='marco'?[]:['Do you guarantee same-day delivery? I have a deadline Friday','Is pickup or delivery free in Miami?'];
 const N='https://n8n.mdarthurdigital.com',G='https://apigrowth.mdarthurdigital.com/api/n8n/companies/1';
 const n8n=async(m,p,b)=>{const r=await fetch(N+'/api/v1'+p,{method:m,headers:{'X-N8N-API-KEY':sec.N8N_API_TOKEN,'Content-Type':'application/json'},body:b&&JSON.stringify(b)});if(!r.ok)throw Error(m+' '+p+' '+r.status+' '+(await r.text()).slice(0,300));return r.json();};
 const g54=async p=>{const r=await fetch(G+p,{headers:{Authorization:'Bearer '+sec.G54_AGENT_TOKEN,Accept:'application/json'}});if(!r.ok)throw Error(p+' '+r.status);const j=await r.json();return j.data||j;};
