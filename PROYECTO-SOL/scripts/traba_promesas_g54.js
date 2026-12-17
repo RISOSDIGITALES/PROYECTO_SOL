@@ -13,6 +13,8 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
     'un descuento': /\bdescuentos?\b|\brebajas?\b|\bdiscount(?:s|ed)?\b/gi,
     'una promoción': /\bpromoci(?:ó|o)n(?:es)?\b|\bofertas? (?:especial|limitada)\w*|\bspecial offers?\b|\bpromotions?\b|\b2x1\b/gi,
     'devolver el dinero': /\b(?:te|le|les|se)\s+(?:lo\s+)?(?:devolvemos|reembolsamos|devuelve|reembolsa)\b|\bdevoluci[oó]n (?:total|completa|del dinero)|\breembolso (?:total|completo)|\b(?:full|complete) refund\b|\bmoney[- ]back\b|\bwe(?:'ll| will| can)? refund\b/gi,
+    // 17-dic (ítem 846): afirmar cuándo o cómo va a llegar algo. «Para que llegue segura» (propósito) no se toca.
+    'cómo o cuándo llega': /\b(?:llegar[áa]n?|(?:asegur|promet)\w+\s+(?:de\s+)?que[^.;:!?]{0,50}?\blleg\w+)[^.;:!?]{0,60}?(?:\bsegur[oa]s?\b|a tiempo|puntual|\bintact[oa]s?\b|sin (?:\w+ )?(?:demoras?|retrasos?|atrasos?|daños?|contratiempos|problemas)|perfect[oa]s? (?:condiciones|estado))|(?:\bwill|'ll)\s+(?:\w+\s+)?(?:arrive|reach|get there|be there)\b[^.;:!?]{0,60}?(?:\bsafe(?:ly)?\b|on time|on schedule|\bintact\b|undamaged|without (?:any )?(?:delays?|damage|issues?)|perfect condition)|\b(?:same[- ]day|mismo d[ií]a)\b[^.,;:!?]{0,40}\b(?:ensures?|asegura)\b/gi,
   };
   // Sobre qué es la promesa. «El mismo día» va aparte: «sin cargo por urgencia» no significa envío gratis.
   const URG = /mismo d[ií]a|urgen|same[- ]day|\brush\b|expedit/i;
