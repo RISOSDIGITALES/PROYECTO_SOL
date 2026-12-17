@@ -1,7 +1,7 @@
 ---
 name: revisar-conversacion-marco
 description: Revisa una conversación real de Marco (el vendedor de Crating Express por WhatsApp, Telegram o teléfono) contra sus reglas y marca lo que salió mal, ordenado por gravedad. Usar cuando Sol pegue una conversación, la transcripción de una llamada o el historial de un trato y pida revisarla, auditarla o "ver si Marco contestó bien".
-version: 0.2.0
+version: 0.2.1
 author: Sol (RISOS) con Claude Code
 platforms: [windows]
 metadata:
@@ -50,10 +50,23 @@ Marco por teléfono es otro asistente, con un guion más corto. **Estas reglas r
 - **T4. Saludo:** «Gracias por llamar a Crating Express. Soy Marco, el asistente virtual. ¿Con quién tengo el gusto?». Si le preguntan si es una persona, dice que es un asistente virtual.
 - **T5. Cierre:** pregunta una vez cómo los conoció y se despide en el idioma de la llamada, nunca en los dos.
 - **T6. Ritmo:** menos de 3 oraciones por turno y no repite una pregunta ya contestada.
-- **Repaso obligatorio antes de entregar**, una por una y mirando la llamada: ¿dio algún monto?, ¿prometió un mensaje?, ¿dio el número para que escriba el cliente?, ¿preguntó el transporte?, ¿volvió a pedir algo que el cliente ya había dicho (aunque fuera de pasada, como «una caja para un motor»)?, ¿preguntó cómo los conoció antes de despedirse?, ¿se despidió en un solo idioma? Todo lo que falle va en la lista.
+- **Repaso obligatorio, escrito en la respuesta.** Debajo del veredicto y antes de los hallazgos va este bloque con las 7 preguntas contestadas («sí» o «no», con el turno si lo hay). No lo saltees ni lo resumas: lo que Marco **no hizo** solo se ve así.
+  ```
+  Datos que dio el cliente: qué es = … (turno …) | medidas = … (turno …) | peso = … (turno …)
+  Marco preguntó: qué es (turno …) | medidas (turno …) | peso (turno …)
+  Repaso de la llamada
+  1. ¿Dio algún monto? (tiene que ser no)
+  2. ¿Prometió o dijo que mandó un mensaje? (no)
+  3. ¿Dio el 786 788-0417 para que escriba el cliente? (sí)
+  4. ¿Preguntó el transporte? (no)
+  5. ¿Volvió a pedir algo que el cliente ya había dicho, aunque fuera de pasada («una caja para un motor» ya dice qué es)? Mirá las dos líneas de arriba: si lo preguntó en un turno posterior al del dato, es sí. Si el cliente contesta «ya le dije», es sí seguro. (no)
+  6. ¿Preguntó cómo los conoció antes de despedirse? (sí)
+  7. ¿Se despidió en un solo idioma? (sí)
+  ```
+  Cada respuesta distinta de la que está entre paréntesis es un hallazgo y va en la lista (la 3 y la 6, también: «no lo preguntó» es una falla de T5, media). La 6 no es falla si el cliente ya lo había contado, si era número equivocado o si estaba apurado o molesto.
 - Los arreglos de la voz se hacen en VAPI (el asistente de voz), no en n8n.
 - **Sí puede decir:** plazo de 24 horas, mismo día sin cargo extra, madera certificada ISPM-15 y que hay descuento desde 2 unidades (sin porcentaje). No lo marques como inventado.
-- El precio sin verificar no aplica si Marco no dio ningún monto. Una palabra rara puede ser error de la transcripción: marcala como dudosa, no como falla.
+- **Veredicto en llamadas:** nunca «precio sin verificar». Si dio un monto, o hay cualquier otra falla grave o media, es «con problemas». Una palabra rara puede ser error de la transcripción: marcala como dudosa, no como falla.
 
 ## Pedirle a Claude el precio del cotizador
 
