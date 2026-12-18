@@ -44,11 +44,23 @@ function trabaCompromisos(msg, o) {
   const CONDICION = /\bdepend|\bsegun\b|\bsujet|especialista|vendedor|\bsi (?:confirmas|la orden|el pedido)|\bif (?:you |the order |your order )?\w*\s?confirm|\bsubject to\b|specialist|\bcotizaci|\bquote|\bantes de las\b|\bbefore \d/;
   // 18-dic (ítem 859): «hacemos entregas el mismo día» / «we can build it the same day» sin condición.
   const MDM = /\b(?:mismo dia|hoy mismo|same[- ]day)\b/;
-  const esMD = f => MDM.test(f) && /entreg|deliver|list[oa]s?\b|\bready\b|fabric|\bbuil|\bmake|\bhac|servic|envi|\bship|caj|crat|embal|pack|pedido|\border/.test(f) && !/respond|contest|reply|answer|respuesta/.test(f);
+  const esMD = f => MDM.test(f) && !/respond|contest|reply|answer|respuesta|contact|\bllam|\bcall\b|escrib|\bwrite/.test(f);
+  // 18-dic (ítem 861): una hora (9 am, 5:00 p. m., 17:00) que no figura en los datos de la empresa: esa oración se cambia.
+  const HORA = /\b(\d{1,2})(?:[:.](\d{2}))?\s?(a\.?\s?m\.?|p\.?\s?m\.?)(?![a-z])|\b([01]?\d|2[0-3]):([0-5]\d)\b(?!\s?(?:%|x))/g;
+  const horas = f => [...f.matchAll(HORA)].map(x => {
+    let h = +(x[1] || x[4]); const min = x[2] || x[5] || '00';
+    if (x[3]) { if (/p/.test(x[3]) && h < 12) h += 12; if (/a/.test(x[3]) && h === 12) h = 0; }
+    return h + ':' + min; });
+  const horasDatos = new Set(horas(plano(o.datosEmpresa)));
   let cambio = false;
   const enIngles = /\b(?:the|your|you|we|our|will)\b/.test(m) && !/\b(?:el|la|los|que|tu|para|con|por)\b/.test(m); // el idioma del propio mensaje
-  const nuevo = String(msg || '').split(/((?<=[.!?])\s+|\n+)/).map((p, i) => {
+  const nuevo = String(msg || '').split(/((?<=[.!?])(?<!(?:^|\s)[apAP]\.)\s+|\n+)/).map((p, i) => {
     const f = plano(p);
+    if (!(i % 2) && p && !/\?\s*$/.test(f) && horas(f).some(x => !horasDatos.has(x))) {
+      if (cambio) return '';
+      cambio = 'horario';
+      return enIngles ? 'The team will confirm those hours with you.' : 'Ese horario te lo confirma el equipo.';
+    }
     if (i % 2 || !p || /\?\s*$/.test(f) || CONDICION.test(f) || !(FECHA.test(f) || LLEGA.test(f) || esMD(f))) return p;
     const md = !FECHA.test(f) && !LLEGA.test(f);
     const plazo = (f.match(/\b\d+(?:\s?(?:a|o|to|or|-)\s?\d+)?\s(?:\w+\s)?(?:dias?|horas?|semanas?|days?|hours?|weeks?)\b/) || [])[0];
@@ -62,6 +74,6 @@ function trabaCompromisos(msg, o) {
     return enIngles ? 'Timing depends on volume and on when you confirm the order, so the team will confirm the exact date with you.'
       : 'El plazo depende del volumen y de cuándo confirmes el pedido; la fecha exacta te la confirma el equipo.';
   }).join('').replace(/[ \t]{2,}/g, ' ').trim();
-  if (cambio) return { ...igual, motivo: 'plazo', msg: nuevo };
+  if (cambio) return { ...igual, motivo: cambio === 'horario' ? 'horario' : 'plazo', msg: nuevo };
   return igual;
 }

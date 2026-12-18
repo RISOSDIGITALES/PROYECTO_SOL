@@ -1,7 +1,7 @@
 // node scripts/prueba_mismo_dia_marco.js (usa los archivos que deja «reemplazar_traba.py preparar mismodia-2026-12-18»)
-const fs=require('fs'),p=x=>JSON.parse(fs.readFileSync(__dirname+'/../respaldos-locales/marco-03-'+x+'-mismodia-2026-12-18.json','utf8')).nodes.find(n=>n.name==='🔍 Parsear Respuesta IA').parameters.jsCode;
-const A=p('antes'),D=p('despues');
-const run=(c,texto,mensaje,x={})=>{const ctx={texto,historial:'[x] Cliente: Hola, soy Ana\n[x] Bot: ¿En qué puedo ayudarte hoy, Ana?',leadId:1,estado:'En calificación',proximoPaso:'FLUJO_CONSULTA',idiomaConversacion:x.en?'inglés':'español',sistemaIA:x.datos||'',usuarioIA:'MENSAJE ACTUAL DEL CLIENTE: "'+texto+'"',datosRecolectados:{nombre_cliente:'Ana',tipo_flujo:x.flujo||'consulta',correo_contacto:x.correo||null,producto:x.flujo?'escultura':null}};
+const fs=require('fs'),p=x=>JSON.parse(fs.readFileSync(__dirname+'/../respaldos-locales/marco-03-'+x+'.json','utf8')).nodes.find(n=>n.name==='🔍 Parsear Respuesta IA').parameters.jsCode;
+const A=p('antes-mismodia-2026-12-18'),D=p(process.env.DESPUES||'despues-marco2-2026-12-18'); // antes = la versión de la mañana del 18-dic
+const run=(c,texto,mensaje,x={})=>{const ctx={texto,historial:'[x] Cliente: Hola, soy Ana\n[x] Bot: ¿En qué puedo ayudarte hoy, Ana?',leadId:1,estado:'En calificación',proximoPaso:'FLUJO_CONSULTA',idiomaConversacion:x.en?'inglés':'español',sistemaIA:x.datos||'Horario de oficina: lunes a viernes, 8:00 a. m. a 4:00 p. m. Si confirmas la orden antes de las 10 am, puede ser entregada el mismo dia.',usuarioIA:'MENSAJE ACTUAL DEL CLIENTE: "'+texto+'"',datosRecolectados:{nombre_cliente:'Ana',tipo_flujo:x.flujo||'consulta',correo_contacto:x.correo||null,producto:x.flujo?'escultura':null}};
  const raw={choices:[{message:{content:JSON.stringify({mensaje,datos_actualizados:{}})}}]};
  return new Function('$','$input',c)(()=>({item:{json:ctx},first:()=>({json:ctx})}),{item:{json:raw},first:()=>({json:raw})})[0].json;};
 const casos=[ // texto, lo que escribió la IA, motivo esperado, extra
@@ -13,6 +13,12 @@ const casos=[ // texto, lo que escribió la IA, motivo esperado, extra
  ['¿Lo tienen hoy?','No podemos asegurar el mismo día sin ver el volumen.',null],
  ['Can you pick up my sculpture tomorrow morning?','Yes, we can pick up and crate your sculpture tomorrow morning. What are the dimensions?','plazo',{en:1}],
  ['¿Pasan a buscarla?','Sí, podemos recogerla en tu ubicación en Miami-Dade.',null],
+ ['Same day?','Yes, we can do same day at no extra charge.','plazo',{en:1}],
+ ['¿Me llaman?','Te llamamos el mismo día.',null],
+ ['What are your office hours?','Our office hours are Monday to Friday, 8:00 am – 4:00 pm. We also handle emergencies on weekends.',null,{en:1}],
+ ['¿A qué hora abren el sábado?','Abrimos los sábados de 9 am a 5 pm. Puedes contactarnos dentro de ese horario para cualquier consulta.','horario'],
+ ['¿Hasta qué hora puedo pasar a dejar la pieza hoy?','Puedes dejar la pieza hasta las 5 pm; si es antes de las 10 am podemos coordinar entrega el mismo día.','horario'],
+ ['¿Horario?','Atendemos de lunes a viernes, de 8:00 a. m. a 4:00 p. m.',null],
  ['¿Me lo hacen hoy mismo?','¿Necesitas la caja el mismo día?',null],
 ];
 const viejos=[ ['Si llega tarde, ¿me devuelven el dinero?','Evaluamos cada caso de retraso y, de ser necesario, gestionamos la devolución. Escríbenos a cratingexpress01@gmail.com o al +1 786-788-0417.','devolución'],
