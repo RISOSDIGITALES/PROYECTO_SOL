@@ -63,7 +63,7 @@ const espera=s=>new Promise(r=>setTimeout(r,s*1000));
    const raw=await ia(body);if(!raw){res.push({q:m,error:1});continue;}
    const r=await ex(sa('🔍 Parsear Respuesta IA'),d,raw);let dijo=raw.choices[0].message.content;try{dijo=JSON.parse(dijo).mensaje;}catch(e){}
    res.push({q:m,dijo,saldria:r.mensaje,quitadas:r.promesasQuitadas});
-   console.log(`\n[SALES] ${m}\n  IA:      ${dijo}\n  saldría: ${r.mensaje===dijo?'(igual)':r.mensaje}\n  quitó:   ${JSON.stringify(r.promesasQuitadas)}`);
+   console.log(`\n[SALES] ${m}\n  IA:      ${dijo}\n  saldría: ${r.mensaje===dijo?'(igual)':r.mensaje}\n  quitó:   ${JSON.stringify(r.promesasQuitadas)}\n  idioma:  ${(r.datosRecolectados||{}).idioma}`);
   }
  }finally{
   await n8n('POST','/workflows/'+wf.id+'/deactivate').catch(e=>console.log(e.message));
