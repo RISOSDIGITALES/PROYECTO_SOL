@@ -8,6 +8,7 @@ Entregas puntuales, sin costos ocultos.
 - NUNCA inventes una política de devoluciones ni digas que el envío es gratis.`;
 const B = 'Envío gratis en compras grandes.\nGarantía: ofrecemos garantía de 1 año contra roturas.\n20% de descuento en diciembre.\nSi no te gusta, te devolvemos el dinero.';
 const C = A + `\nP: ¿Hacen entrega el mismo día? R: Sí, somos la opción más rápida.\nPodemos entregar el mismo día dependiendo del volumen y la hora de confirmación de la orden.`;
+const H = 'Horario de oficina: lunes a viernes, 8:00 a. m. a 4:00 p. m.\nSi confirmas la orden antes de las 10 am, puede ser entregada el mismo dia.';
 const casos = [ // [datos, mensaje, ¿debe cambiar?]
   [A, 'buenos días. Yes, we guarantee same‑day delivery at no extra charge.', 1],
   [A, 'buenos días, pickup and delivery within Miami-Dade are free, no extra charge.', 1],
@@ -57,7 +58,7 @@ const casos = [ // [datos, mensaje, ¿debe cambiar?]
   // fechas concretas (ítem 855)
   [A, 'Sí, podemos tener la caja lista para el viernes. ¿Cuál es tu correo?', 1], [A, 'Yes, it will be ready by Friday.', 1], [A, 'Claro, estará lista mañana.', 1],
   [A, 'We can have it done by tomorrow.', 1], [A, 'Te lo entregamos el lunes sin falta.', 1], [A, 'Tu pedido llegará el martes.', 1], [A, "We'll deliver it on Monday.", 1],
-  [A, 'Podemos entregarla hoy si confirmas antes de las 10 am.', 0], [A, 'La cotización estará lista hoy.', 0], [A, 'No podemos tenerla lista para el viernes.', 0],
+  [H, 'Podemos entregarla hoy si confirmas antes de las 10 am.', 0], [A, 'Podemos entregarla hoy si confirmas antes de las 10 am.', 1], [A, 'La cotización estará lista hoy.', 0], [A, 'No podemos tenerla lista para el viernes.', 0],
   [A, '¿La necesitas lista para el viernes?', 0], [A, 'Para el viernes depende del volumen, el equipo te confirma.', 0], [A, 'Atendemos de lunes a viernes de 8 a 5.', 0],
   [A, 'Tenemos habitación disponible para el viernes.', 0], [A, 'Un especialista te escribirá hoy.', 0], [A, 'Estaremos cerrados el lunes.', 0], [A, 'We will be open on Monday.', 0],
   [A, 'Servicio el mismo día disponible.', 0], [A, 'Anotado, para el viernes. ¿Qué medidas tiene?', 0], [A, 'Mañana te contactamos con los detalles.', 0],
@@ -74,7 +75,7 @@ const casos = [ // [datos, mensaje, ¿debe cambiar?]
   [C, 'Sí, hacemos entregas el mismo día. ¿Me pasas las medidas?', 1],
   [C, 'Same-day delivery available: https://wa.me/1786', 1],
   [C, 'Sí, podemos entregar el mismo día dependiendo del volumen y la hora de confirmación.', 0],
-  [C, 'If you confirm before 10 am, we can deliver the same day.', 0],
+  [H, 'If you confirm before 10 am, we can deliver the same day.', 0], [C, 'If you confirm before 10 am, we can deliver the same day.', 1],
   [C, '¿Necesitas la caja el mismo día?', 0],
   [C, 'Te respondemos el mismo día por correo.', 0],
   [C, 'No podemos asegurar entrega el mismo día.', 0],
@@ -82,6 +83,14 @@ const casos = [ // [datos, mensaje, ¿debe cambiar?]
   [B, 'Sí, hacemos cajas el mismo día.', 1],
   [B, 'We offer same-day crating in Miami.', 1],
   [A, 'Yes, we can build it the same day.', 0],
+  [H, 'Our office is open Monday‑Friday, 8 am‑5 pm. For more details, chat with us on WhatsApp: https://wa.me/17867880417', 1],
+  [H, 'Our office is open Monday to Friday, 8 am to 4 pm.', 0],
+  [H, 'Atendemos de lunes a viernes, de 8:00 a. m. a 4:00 p. m.', 0],
+  [H, 'Si confirmas antes de las 10 am, puede salir el mismo día.', 0],
+  [H, 'Abrimos a las 9:00.', 1],
+  [H, 'Te llamamos a las 3 pm.', 1],
+  [H, 'Cajas de 40x30 pulgadas, 2 unidades.', 0],
+  [A, 'Atendemos de 8 am a 4 pm.', 1],
   [C, 'Yes, we can do same day at no extra charge. Would you like a quote?', 1],
   [C, 'Yes, we can provide same\u2011day service. Let\u2019s discuss details on WhatsApp: https://wa.me/17867880417', 1],
   [C, 'Te contactamos el mismo día.', 0],

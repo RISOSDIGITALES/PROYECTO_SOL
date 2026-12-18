@@ -37,7 +37,7 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
     return TEMAS.filter(([n, r]) => r.test(f) && !(n === 'plazo' && tipo === 'algo gratis') && !(n === 'transporte' && tipo === 'una garantía')).map(([n]) => n);
   };
   const afirma = (f, re) => [...f.matchAll(re)].some(m => /^no\b/i.test(m[0]) || !NEG.test(f.slice(0, m.index)));
-  const trozos = t => plano(t).split(/(?<=[.!?])\s+|\n+/).filter(Boolean);
+  const trozos = t => plano(t).split(/(?<=[.!?])(?<!(?:^|\s)[apAP]\.)\s+|\n+/).filter(Boolean);
   // Las reglas del tipo «nunca ofrezcas descuentos» no cuentan como dato de la empresa
   const datos = trozos(fuentes).filter(l => !/\bnunca\b|\bnever\b|\bno (?:prometas|inventes|ofrezcas|digas|des)\b|\bdo not\b|\bdon't\b/i.test(l));
   const CIFRA = { un: 1, una: 1, one: 1, dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5 };
@@ -69,12 +69,20 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
   const esMD = f => MD.test(f) && !MD_NO.test(f) && afirma(f, new RegExp(MD.source, 'gi'));
   const mdDatos = datos.filter(esMD);
   const mdCondicionado = mdDatos.some(d => COND_MD.test(d));
+  // 18-dic (ítem 860): una hora (8 am, 5:00 p. m., 17:00) que no figura en los datos de la empresa se quita.
+  const HORA = /\b(\d{1,2})(?:[:.](\d{2}))?\s?(a\.?\s?m\.?|p\.?\s?m\.?)(?![a-z])|\b([01]?\d|2[0-3]):([0-5]\d)\b(?!\s?(?:%|x))/gi;
+  const horas = f => [...f.matchAll(HORA)].map(m => {
+    let h = +(m[1] || m[4]); const min = m[2] || m[5] || '00';
+    if (m[3]) { if (/p/i.test(m[3]) && h < 12) h += 12; if (/a/i.test(m[3]) && h === 12) h = 0; }
+    return h + ':' + min; });
+  const horasDatos = new Set(horas(plano(fuentes))); // el texto entero: «8:00 a. m.» se partiría al cortar por oraciones
   const quitadas = [];
   const revisar = p => {
     const f = plano(p);
     const pregunta = /\?\s*$/.test(f);
     const por = Object.entries(TIPOS).filter(([t, re]) => !(pregunta && t !== 'algo gratis') && !(t === 'una fecha' && CONDICION.test(f)) && afirma(f, re) && !permitido(f, t, re)).map(([t]) => t);
     if (!pregunta && !mdDatos.length && esMD(f) && !COND_MD.test(f)) por.push('el mismo día');
+    if (horas(f).some(x => !horasDatos.has(x))) por.push('un horario');
     return por;
   };
   const sinCondicionMD = p => { const f = plano(p); return !/\?\s*$/.test(f) && mdCondicionado && esMD(f) && !COND_MD.test(f); };
@@ -82,7 +90,7 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
     && !/\b(el|la|los|las|que|tu|te|nuestro|gracias|es|son|para|con|por)\b/i.test(msg);
   const aviso = ingles ? 'Our team will confirm that for you' : 'Ese punto te lo confirma nuestro equipo';
   let puesto = false;
-  const partes = String(msg).split(/((?<=[.!?])\s+|\n+)/); // los separadores quedan, para no perder los saltos de línea
+  const partes = String(msg).split(/((?<=[.!?])(?<!(?:^|\s)[apAP]\.)\s+|\n+)/); // los separadores quedan, para no perder los saltos de línea
   const nuevo = partes.map((p, i) => {
     if (i % 2 || !p) return p;
     const por = revisar(p);
