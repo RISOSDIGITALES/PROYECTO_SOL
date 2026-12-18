@@ -1,5 +1,5 @@
 """Pone en n8n la versión actual (del disco) de una función de control, en lugar de la última subida a git.
-Uso: python reemplazar_traba.py preparar|aplicar <etiqueta>   (respalda en respaldos-locales/; preparar no toca n8n)"""
+Uso: python reemplazar_traba.py preparar|aplicar <etiqueta>   (BASE=vivo: si lo vivo aún no está en git)   (respalda en respaldos-locales/; preparar no toca n8n)"""
 import json, sys, os, subprocess, urllib.request
 sys.stdout.reconfigure(encoding='utf-8')
 AQUI = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(AQUI, '..', 'respaldos-locales')
@@ -14,7 +14,10 @@ for f, (wid, nodo, src) in F.items():
     if sys.argv[1] == 'preparar':
         vieja = lim(subprocess.run(['git', 'show', 'HEAD:./' + src], cwd=AQUI, capture_output=True, check=True).stdout.decode('utf-8')); nueva = lim(open(os.path.join(AQUI, src), encoding='utf-8').read())
         w = api(wid); json.dump(w, open(ruta(f, 'antes'), 'w', encoding='utf-8'), ensure_ascii=False)
-        n = next(n for n in w['nodes'] if n['name'] == nodo); c = n['parameters']['jsCode']; assert c.count(vieja) == 1, (f, 'la función viva no es la de git')
+        n = next(n for n in w['nodes'] if n['name'] == nodo); c = n['parameters']['jsCode']
+        if os.environ.get('BASE') == 'vivo':  # la función viva aún no está en git: se toma de n8n, de la primera línea a las dos últimas
+            a = c.index(nueva.splitlines()[0]); fin = '\n'.join(nueva.splitlines()[-2:]); vieja = c[a:c.index(fin, a) + len(fin)]
+        assert c.count(vieja) == 1, (f, 'la función viva no es la de git')
         c = c.replace(vieja, nueva); n['parameters']['jsCode'] = c; json.dump(w, open(ruta(f, 'despues'), 'w', encoding='utf-8'), ensure_ascii=False)
         p = ruta(f, 'nodo') + '.js'; open(p, 'w', encoding='utf-8').write('async function x(){' + c + '\n}'); subprocess.run(['node', '--check', p], check=True); os.remove(p)
         print('preparado', f, w['active'])

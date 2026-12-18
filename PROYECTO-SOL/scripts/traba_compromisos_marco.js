@@ -39,20 +39,26 @@ function trabaCompromisos(msg, o) {
 
   // 17-dic (ítem 854): asegurar una fecha o cómo llega la carga. Se cambia solo esa oración; con condición (según volumen, si confirmas…) pasa.
   const DIA = '(?:hoy|manana|lunes|martes|miercoles|jueves|viernes|sabado|domingo|mismo dia|fecha|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|same day|deadline|(?:en|dentro de|in|within) (?:menos de |less than |unos |about |solo |just |only )?(?:\\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five)(?:\\s?(?:a|o|to|or|-)\\s?(?:\\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five))?\\s(?:[\\w]+\\s)?(?:dias?|horas?|hs|semanas?|days?|hours?|weeks?)\\b|el (?:dia )?\\d{1,2}\\b(?!\\s?(?:%|[ap]\\.?m|[x:°]))|(?:by|on) (?:the |(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* )\\d{1,2}(?:st|nd|rd|th)?\\b)';
-  const FECHA = new RegExp('\\b(?:podemos|tendremos|tendras|estara|estaran|entregamos|entregaremos|llegara|aseguramos|garantizamos|we can|we will|we\'ll|it will|it\'ll|will be|you\'ll)\\b[^.!?]{0,60}\\b(?:list[oa]s?|entreg\\w*|llegara|ready|deliver\\w*|done|arrive)\\b[^.!?]{0,30}\\b' + DIA + '(?!\\w)|\\b(?:(?:te|se) (?:lo |la |los |las )?(?:entregamos|entregaremos|llevamos)|entregaremos|llegaran?)\\b[^.!?]{0,30}\\b' + DIA + '(?!\\w)');
+  const FECHA = new RegExp('\\b(?:podemos|tendremos|tendras|estara|estaran|entregamos|entregaremos|llegara|aseguramos|garantizamos|we can|we will|we\'ll|it will|it\'ll|will be|you\'ll)\\b[^.!?]{0,60}\\b(?:list[oa]s?|entreg\\w*|llegara|ready|deliver\\w*|done|arrive|pick(?:ing)?[- ]?(?:it |them )?up|recog\\w*|retir\\w*|recolect\\w*|buil[dt]|fabric\\w*|crate)\\b[^.!?]{0,30}\\b' + DIA + '(?!\\w)|\\b(?:(?:te|se) (?:lo |la |los |las )?(?:entregamos|entregaremos|llevamos)|entregaremos|llegaran?)\\b[^.!?]{0,30}\\b' + DIA + '(?!\\w)');
   const LLEGA = /\bllegaran?\b[^.;:!?]{0,60}(?:\bsegur[oa]s?\b|a tiempo|puntual|\bintact|sin (?:\w+ )?(?:demora|retraso|atraso|dano|problema)|perfect[oa]s? (?:condiciones|estado)|buen(?:as|) (?:estado|condiciones))|\b(?:will|'ll) (?:\w+ )?(?:arrive|reach|get there|be there)\b[^.;:!?]{0,60}(?:\bsafe|on time|on schedule|\bintact|undamaged|without (?:any )?(?:delay|damage|issue)|(?:perfect|good) condition)|\b(?:ensur\w+|guarante\w+|promis\w+|asegur(?:a|amos|ando)|garantiz(?:a|amos|ando)|prometemos)\b[^.;:!?]{0,60}(?:\btimely\b|on[- ]time|on schedule|\bsafe(?:ly)? (?:and \w+ )?(?:arrival|delivery)|\barriv|\blleg(?:a|ue|ada)|entregas? (?:segur|puntual|a tiempo))|\bkeep\w* (?:\w+ ){0,3}on schedule\b/;
   const CONDICION = /\bdepend|\bsegun\b|\bsujet|especialista|vendedor|\bsi (?:confirmas|la orden|el pedido)|\bif (?:you |the order |your order )?\w*\s?confirm|\bsubject to\b|specialist|\bcotizaci|\bquote|\bantes de las\b|\bbefore \d/;
+  // 18-dic (ítem 859): «hacemos entregas el mismo día» / «we can build it the same day» sin condición.
+  const MDM = /\b(?:mismo dia|hoy mismo|same[- ]day)\b/;
+  const esMD = f => MDM.test(f) && /entreg|deliver|list[oa]s?\b|\bready\b|fabric|\bbuil|\bmake|\bhac|servic|envi|\bship|caj|crat|embal|pack|pedido|\border/.test(f) && !/respond|contest|reply|answer|respuesta/.test(f);
   let cambio = false;
   const enIngles = /\b(?:the|your|you|we|our|will)\b/.test(m) && !/\b(?:el|la|los|que|tu|para|con|por)\b/.test(m); // el idioma del propio mensaje
   const nuevo = String(msg || '').split(/((?<=[.!?])\s+|\n+)/).map((p, i) => {
     const f = plano(p);
-    if (i % 2 || !p || /\?\s*$/.test(f) || CONDICION.test(f) || !(FECHA.test(f) || LLEGA.test(f))) return p;
+    if (i % 2 || !p || /\?\s*$/.test(f) || CONDICION.test(f) || !(FECHA.test(f) || LLEGA.test(f) || esMD(f))) return p;
+    const md = !FECHA.test(f) && !LLEGA.test(f);
     const plazo = (f.match(/\b\d+(?:\s?(?:a|o|to|or|-)\s?\d+)?\s(?:\w+\s)?(?:dias?|horas?|semanas?|days?|hours?|weeks?)\b/) || [])[0];
     if (plazo && plano(o.datosEmpresa).includes(plazo)) return p; // ese plazo está en los datos de la empresa
-    const antesNo = f.slice(0, (f.match(FECHA) || f.match(LLEGA)).index + 12);
+    const hit = f.match(FECHA) || f.match(LLEGA) || f.match(MDM), antesNo = f.slice(0, hit.index + (md ? hit[0].length : 12));
     if (NO.test(antesNo)) return p;
     if (cambio) return '';
     cambio = true;
+    if (md) return enIngles ? 'Same-day delivery is possible depending on volume and on when you confirm the order (for example, before 10 am); the team will confirm the exact date with you.'
+      : 'Podemos entregar el mismo día según el volumen y la hora en que confirmes el pedido (por ejemplo, antes de las 10 am); la fecha exacta te la confirma el equipo.';
     return enIngles ? 'Timing depends on volume and on when you confirm the order, so the team will confirm the exact date with you.'
       : 'El plazo depende del volumen y de cuándo confirmes el pedido; la fecha exacta te la confirma el equipo.';
   }).join('').replace(/[ \t]{2,}/g, ' ').trim();

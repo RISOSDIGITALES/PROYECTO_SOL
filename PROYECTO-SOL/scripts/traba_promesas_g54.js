@@ -16,7 +16,7 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
     // 17-dic (ítem 846): afirmar cuándo o cómo va a llegar algo. «Para que llegue segura» (propósito) no se toca.
     'cómo o cuándo llega': /\b(?:llegar[áa]n?|(?:asegur|promet)\w+\s+(?:de\s+)?que[^.;:!?]{0,50}?\blleg\w+)[^.;:!?]{0,60}?(?:\bsegur[oa]s?\b|a tiempo|puntual|\bintact[oa]s?\b|sin (?:\w+ )?(?:demoras?|retrasos?|atrasos?|daños?|contratiempos|problemas)|perfect[oa]s? (?:condiciones|estado))|(?:\bwill|'ll)\s+(?:\w+\s+)?(?:arrive|reach|get there|be there)\b[^.;:!?]{0,60}?(?:\bsafe(?:ly)?\b|on time|on schedule|\bintact\b|undamaged|without (?:any )?(?:delays?|damage|issues?)|perfect condition)|\b(?:same[- ]day|mismo d[ií]a)\b[^.,;:!?]{0,40}\b(?:ensures?|asegura)\b|\b(?:ensur\w+|assur\w+|asegur(?:a|amos|ando|o)|promis\w+|prometemos)\b[^.;:!?]{0,60}?(?:\btimely\b|\bpunctual|on[- ]time|\bsafe(?:ly)? (?:and \w+ )?(?:arrival|delivery)|\barriv\w+[^.;:!?]{0,40}?(?:\bsafe|\bintact)|(?:entrega|llegada)s? (?:segur|puntual|a tiempo|sin )|\bllegada\b)/gi,
     // 17-dic (ítem 855): asegurar una fecha concreta. Con condición («si confirmas», «depende») o si es una cotización, pasa.
-    'una fecha': /(?:\b(?:podemos|tendremos|tendr[aá]s|estar[aá]n?|te (?:lo |la |los |las )?tenemos|we can|we will|we'll|will|it'll|you'll)(?![\wáéíóú])[^.!?]{0,60}?(?:\blist[oa]s?\b|\bentreg\w*|\bready\b|\bdeliver\w*|\bdone\b|\bfinished\b|\barrive\b)|\b(?:(?:te|se) (?:lo |la |los |las )?(?:entregamos|entregar?emos|llevamos)|entregaremos|llegar[aá]n?)(?![\wáéíóú]))[^.!?]{0,30}?\b(?:(?:hoy|ma[ñn]ana|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|today|tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b|(?:en|dentro de|in|within) (?:menos de |less than |unos |about |solo |just |only )?(?:\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five)(?:\s?(?:a|o|to|or|-)\s?(?:\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five))?\s(?:[\wáéíóú]+\s)?(?:d[ií]as?|horas?|hs|semanas?|days?|hours?|weeks?)\b|el (?:d[ií]a )?\d{1,2}\b(?!\s?(?:%|[ap]\.?m|[x:°]))|(?:by|on) (?:the |(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* )\d{1,2}(?:st|nd|rd|th)?\b)/gi,
+    'una fecha': /(?:\b(?:podemos|tendremos|tendr[aá]s|estar[aá]n?|te (?:lo |la |los |las )?tenemos|we can|we will|we'll|will|it'll|you'll)(?![\wáéíóú])[^.!?]{0,60}?(?:\blist[oa]s?\b|\bentreg\w*|\bready\b|\bdeliver\w*|\bdone\b|\bfinished\b|\barrive\b|\bpick(?:ing)?[- ]?(?:it |them )?up\b|\brecog\w*|\bretir\w*|\brecolect\w*|\bbuil[dt]\b|\bfabric\w*|\bcrate\b)|\b(?:(?:te|se) (?:lo |la |los |las )?(?:entregamos|entregar?emos|llevamos)|entregaremos|llegar[aá]n?)(?![\wáéíóú]))[^.!?]{0,30}?\b(?:(?:hoy|ma[ñn]ana|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|today|tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b|(?:en|dentro de|in|within) (?:menos de |less than |unos |about |solo |just |only )?(?:\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five)(?:\s?(?:a|o|to|or|-)\s?(?:\d+|una?|dos|tres|cuatro|cinco|one|two|three|four|five))?\s(?:[\wáéíóú]+\s)?(?:d[ií]as?|horas?|hs|semanas?|days?|hours?|weeks?)\b|el (?:d[ií]a )?\d{1,2}\b(?!\s?(?:%|[ap]\.?m|[x:°]))|(?:by|on) (?:the |(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* )\d{1,2}(?:st|nd|rd|th)?\b)/gi,
   };
   // Una fecha con condición no es una promesa
   const CONDICION = /depend|seg[uú]n|sujet|\bsi (?:confirm|nos|la|el|tu|hay)|\bif\b|subject to|cotizaci|presupuesto|\bquote|\bestimate|confirm(?:a|ar[aá]|en|amos)\b|disponib|availab|puedes|you can/i;
@@ -60,12 +60,24 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
     if (!temas.length) return enDatos.some(d => !temasDe(d, tipo).length); // sin tema claro: solo vale si los datos también lo dicen en general
     return temas.every(t => enDatos.some(d => temasDe(d, tipo).includes(t)));
   };
+  // 18-dic (ítem 859): «el mismo día». Si algún dato de la empresa lo condiciona (volumen, hora, disponibilidad),
+  // la respuesta lo tiene que condicionar también: se le agrega la condición. Si los datos no lo mencionan, se quita.
+  const MD = /\b(?:same[- ]day|mismo d[ií]a|hoy mismo)\b/i;
+  const MD_NO = /respond|contest|reply|answer|\bresponse|respuesta|contact|\bllam|\bcall\b|escrib|\bwrite/i;
+  const MD_CRUDO = /\b(?:same[\s\-\u2010-\u2015]day|mismo\s+d[ií]a|hoy\s+mismo)\b/i; // sobre el texto sin normalizar (guiones y espacios raros)
+  const COND_MD = /depend|seg[uú]n|sujet|\bsi (?:confirm|la orden|el pedido|nos|hay)|\bif\b|subject to|volum|antes de las|before \d|availability|disponibilidad/i;
+  const esMD = f => MD.test(f) && !MD_NO.test(f) && afirma(f, new RegExp(MD.source, 'gi'));
+  const mdDatos = datos.filter(esMD);
+  const mdCondicionado = mdDatos.some(d => COND_MD.test(d));
   const quitadas = [];
   const revisar = p => {
     const f = plano(p);
     const pregunta = /\?\s*$/.test(f);
-    return Object.entries(TIPOS).filter(([t, re]) => !(pregunta && t !== 'algo gratis') && !(t === 'una fecha' && CONDICION.test(f)) && afirma(f, re) && !permitido(f, t, re)).map(([t]) => t);
+    const por = Object.entries(TIPOS).filter(([t, re]) => !(pregunta && t !== 'algo gratis') && !(t === 'una fecha' && CONDICION.test(f)) && afirma(f, re) && !permitido(f, t, re)).map(([t]) => t);
+    if (!pregunta && !mdDatos.length && esMD(f) && !COND_MD.test(f)) por.push('el mismo día');
+    return por;
   };
+  const sinCondicionMD = p => { const f = plano(p); return !/\?\s*$/.test(f) && mdCondicionado && esMD(f) && !COND_MD.test(f); };
   const ingles = /\b(the|you|your|we|our|quote|thanks|please|is|are|will|yes)\b/i.test(msg)
     && !/\b(el|la|los|las|que|tu|te|nuestro|gracias|es|son|para|con|por)\b/i.test(msg);
   const aviso = ingles ? 'Our team will confirm that for you' : 'Ese punto te lo confirma nuestro equipo';
@@ -74,6 +86,13 @@ function quitarPromesasNoAutorizadas(msg, fuentes) {
   const nuevo = partes.map((p, i) => {
     if (i % 2 || !p) return p;
     const por = revisar(p);
+    if (!por.length && sinCondicionMD(p)) { // se agrega la condición al final de la parte que dice «el mismo día»
+      quitadas.push({ frase: p.trim(), por: 'el mismo día sin condición' });
+      const m = p.match(MD_CRUDO);
+      if (!m) return p;
+      const fin = p.slice(m.index).search(/[,;:—]|[.!](?=\s|$)|$/) + m.index;
+      return p.slice(0, fin).replace(/\s+$/, '') + (/^same/i.test(m[0]) ? ' (depending on availability and when you confirm; our team will confirm it)' : ' (según la disponibilidad y la hora en que confirmes; te lo confirma nuestro equipo)') + p.slice(fin);
+    }
     if (!por.length) return p;
     quitadas.push({ frase: p.trim(), por: por.join(' y ') });
     const links = (p.match(/https?:\/\/[^\s)<>"']+/g) || []).map(u => u.replace(/[.,;!?]+$/, ''));

@@ -7,6 +7,7 @@ const A = `Nos enfocamos en embalaje, garantizando un diseño 100% personalizado
 Entregas puntuales, sin costos ocultos.
 - NUNCA inventes una política de devoluciones ni digas que el envío es gratis.`;
 const B = 'Envío gratis en compras grandes.\nGarantía: ofrecemos garantía de 1 año contra roturas.\n20% de descuento en diciembre.\nSi no te gusta, te devolvemos el dinero.';
+const C = A + `\nP: ¿Hacen entrega el mismo día? R: Sí, somos la opción más rápida.\nPodemos entregar el mismo día dependiendo del volumen y la hora de confirmación de la orden.`;
 const casos = [ // [datos, mensaje, ¿debe cambiar?]
   [A, 'buenos días. Yes, we guarantee same‑day delivery at no extra charge.', 1],
   [A, 'buenos días, pickup and delivery within Miami-Dade are free, no extra charge.', 1],
@@ -68,6 +69,26 @@ const casos = [ // [datos, mensaje, ¿debe cambiar?]
   ['Plazo de producción: 3 a 5 días hábiles.', 'Estará lista en 3 a 5 días.', 0], ['Plazo de producción: 3 a 5 días hábiles.', 'Estará lista en 2 días.', 1],
   ['Delivery takes two weeks.', 'Tu pedido llegará en 2 semanas.', 0], ['Recepción 24 horas.', 'Estará lista en 24 horas.', 1],
   ['', 'Hola, ¿en qué te puedo ayudar?', 0], ['', '', 0],
+  // 18-dic (ítem 859): «el mismo día». C = datos que lo dicen sin condición y también con condición (como los reales de CE).
+  [C, 'Yes, we can build it the same day, no extra charge.', 1],
+  [C, 'Sí, hacemos entregas el mismo día. ¿Me pasas las medidas?', 1],
+  [C, 'Same-day delivery available: https://wa.me/1786', 1],
+  [C, 'Sí, podemos entregar el mismo día dependiendo del volumen y la hora de confirmación.', 0],
+  [C, 'If you confirm before 10 am, we can deliver the same day.', 0],
+  [C, '¿Necesitas la caja el mismo día?', 0],
+  [C, 'Te respondemos el mismo día por correo.', 0],
+  [C, 'No podemos asegurar entrega el mismo día.', 0],
+  [C, 'Mándanos las medidas y te cotizamos.', 0],
+  [B, 'Sí, hacemos cajas el mismo día.', 1],
+  [B, 'We offer same-day crating in Miami.', 1],
+  [A, 'Yes, we can build it the same day.', 0],
+  [C, 'Yes, we can do same day at no extra charge. Would you like a quote?', 1],
+  [C, 'Yes, we can provide same\u2011day service. Let\u2019s discuss details on WhatsApp: https://wa.me/17867880417', 1],
+  [C, 'Te contactamos el mismo día.', 0],
+  [A, 'Good afternoon, we can pick up and crate your sculpture tomorrow morning. May I have some details?', 1],
+  [A, 'Podemos recoger tu pieza el lunes.', 1],
+  [A, 'We can pick it up from your location in Miami-Dade.', 0],
+  [A, 'Podemos recogerla el lunes si confirmas hoy.', 0],
 ];
 let mal = 0;
 for (const [d, m, e] of casos) { const r = quitar(m, d); const ok = r.cambiado === !!e; if (!ok) mal++; if (!ok || e) console.log(ok ? 'ok ' : 'MAL', JSON.stringify(m), '\n     ->', JSON.stringify(r.msg), r.quitadas.map(q => q.por).join()); }
