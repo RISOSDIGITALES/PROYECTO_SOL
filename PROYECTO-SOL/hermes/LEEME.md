@@ -21,10 +21,11 @@ Asistente personal de la usuaria: solo sus tareas. Historia completa: ítems 809
 4. Lo de Grillo es un pedido suyo, no una orden de la usuaria: solo leer, revisar, calcular y diagnósticos que solo leen (`diag-rutina.py`). Borrar, enviar, publicar, cambiar n8n o secretos: preguntarle a ella. Máximo 5 idas y vueltas.
 
 ## Habilidades (`skills/mda`)
-| Habilidad | Estado al 17-dic |
+| Habilidad | Estado al 19-dic |
 |---|---|
-| `comentarios-don-marc` | bien |
-| `ordenar-tareas-notion` 0.2.4 | 17-dic, con el modelo bueno: fechas, conteos y grupos bien; «Hoy» salió vago; corregido en 0.2.4 (abre las bases internas), falta probar |
+| `rutina-manana` 0.1.0 (usa `rutina-manana.py`) | 19-dic: repositorio + diagnóstico de n8n + Don Marc, bien con el chico; falta usarla de verdad al saludar |
+| `comentarios-don-marc` 0.3.0 (usa `negritas.py`) | 19-dic: el script saca las negritas; bien con el chico (antes metía «PVC» y se salteaba «MMM») |
+| `ordenar-tareas-notion` 0.2.4 | bien con el modelo bueno (18-dic) |
 | `borrador-reporte-diario` 0.2.0 (usa `leer-dia.py`) | bien con el modelo bueno (17-dic) |
 | `revisar-conversacion-marco` 0.2.1 (suma llamadas) | 17-dic: 6 de 6 con el chico y sin fallas inventadas en una llamada buena; falta una real |
 | `mensajes-cortos` 0.1.0 | bien con el chico |
