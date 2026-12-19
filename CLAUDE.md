@@ -653,6 +653,16 @@ El reporte se escribe en primera persona, en tono conversacional, siguiendo el o
 
 ---
 
+### 2026-12-19 (Sábado)
+
+Arranqué con la rutina: cero errores y los comentarios de Don Marc del DEC18. Hice el cambio que pidió: en vez de «trabajamos rápido», la respuesta de Crating Express sobre la entrega el mismo día ahora dice «Sí, entregamos a tiempo, según el volumen y la hora de confirmación de la orden». Le dejé esa condición para que los agentes no prometan puntualidad sin más, y probé que el control sigue frenando frases como «llegará a tiempo».
+
+Después seguí con Grillo: ahora, cuando lo saludo, hace solo la rutina de la mañana. Revisa que todo esté al día, corre el diagnóstico de los agentes, separa lo que hay que mirar de lo normal y lee los comentarios de Don Marc del día anterior, ordenados en vistos buenos, reacciones y pedidos. Lo probé tres veces con la entrada del DEC18: en la primera se confundió con algunas marcas, así que le armé una herramienta que las separa sola, y en la tercera salió bien. Falta usarlo de verdad el lunes.
+
+Después llegó lo urgente: la tarjeta de Navidad para todos los clientes de Crating Express. Tomé la lista de Thanksgiving y le sumé los correos de cratingexpress02 que me reenvié; salieron 25 contactos nuevos, 133 en total. Dejé listo un mensaje corto en español e inglés con la tarjeta, para enviarlo desde el Gmail de la empresa con copia oculta. Todo quedó subido.
+
+---
+
 ### 2026-12-17 (Jueves)
 
 Arranqué con la rutina: cero errores y los comentarios de Don Marc del DEC16, que dejó todo aprobado y sin preguntas. La mayor parte del día fue para que los agentes no prometan lo que la empresa no puede asegurar. Los probé con la IA real, sin enviar nada a nadie, y aparecieron frases como «podemos tener la caja lista para el viernes» o «tu carga llegará segura y a tiempo». Ahora Marco, Sales AI y Community AI cambian esa parte por un aviso de que la fecha la confirma el equipo, y Content AI y Reels AI la corrigen antes de guardar el post; salvo Marco, que es de Crating Express, vale para todas las empresas de G54. También corregí en Facebook un post ya publicado que garantizaba la entrega el mismo día, y me queda uno parecido en Instagram. Además, Ideas AI buscaba tendencias pensando solo en carga y ahora las busca según el rubro de cada empresa.
