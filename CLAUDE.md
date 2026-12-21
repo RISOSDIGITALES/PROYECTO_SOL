@@ -645,6 +645,16 @@ El reporte se escribe en primera persona, en tono conversacional, siguiendo el o
 
 ---
 
+### 2026-12-21 (Lunes)
+
+Arranqué con la rutina: cero errores en los agentes y el vigía de modelos avisó solo de la voz de Marco, que se apaga el JAN14. En los comentarios de Don Marc del DEC19 vi que no está de acuerdo con la frase «Sí, entregamos a tiempo, según el volumen y la hora de confirmación de la orden», así que no la toqué: la vemos en directo y después la cambio.
+
+Después llegó el pedido de la tarjeta de Navidad de Orison para los compañeros del complejo. Abrí el Gmail de OMS dentro de Claude, buscamos los correos de cada uno y la mandé con un saludo a seis personas, y a una le pedí que la reenvíe a los que no tienen correo. Al primero la tarjeta le salió como adjunto en vez de dentro del correo; se lo reenvié bien y desde ahí todos salieron con la imagen en el cuerpo. Me quedan dos: uno ya tiene el correo listo como borrador y el otro todavía no tiene correo.
+
+Por último empecé con Paperclip: leí las páginas que armó Don Marc sobre la organización de MDA con un agente gerente y los primeros puestos, y probé instalarlo en mi PC. La descarga pesa más de 1 GB y tardó más de una hora; quedó instalado pero no arranca desde Claude porque corre como administrador, así que hay que abrirlo desde una PowerShell normal. Después tuve una reunión de dos horas con Don Marc donde vimos más detalles de Paperclip, que anoto mañana para seguir. Todo quedó subido.
+
+---
+
 ### 2026-12-19 (Sábado)
 
 Arranqué con la rutina: cero errores y los comentarios de Don Marc del DEC18. Hice el cambio que pidió: en vez de «trabajamos rápido», la respuesta de Crating Express sobre la entrega el mismo día ahora dice «Sí, entregamos a tiempo, según el volumen y la hora de confirmación de la orden». Le dejé esa condición para que los agentes no prometan puntualidad sin más, y probé que el control sigue frenando frases como «llegará a tiempo».
@@ -662,15 +672,5 @@ Arranqué con la rutina: cero errores y los comentarios de Don Marc del DEC16, q
 Al revisar los modelos de IA encontré que el generador de imágenes de G54 no funcionaba desde el DEC01, porque OpenAI retiró el modelo que usaba; lo cambié por uno nuevo y ya genera, aunque falta probarlo desde el panel. La voz de Marco usa otro modelo que se apaga el JAN14: ya elegí el reemplazo y conversó bien en simulaciones, pero lo dejo para cuando pueda hacer una llamada de prueba, a más tardar la primera semana de enero. El vigía de los lunes ahora avisa con la fecha de apagado, para que esto no vuelva a pasar sin que nos enteremos. En Bubble también actualicé los modelos de OpenAI que se van a apagar.
 
 Con Grillo salió la primera prueba válida de ordenar mis tareas: leyó bien las 16, con sus fechas, pero fue vago en lo que tocaba hacer hoy. Lo ajusté y al repetirla Google se saturó a mitad de camino y contestó el modelo chico, así que la repito mañana temprano. El reporte del día y la revisión de llamadas le salieron bien. Todo quedó subido.
-
----
-
-### 2026-12-16 (Miércoles)
-
-Arranqué con la rutina: cero errores, la cola de posts vacía y los comentarios de Don Marc del 15, que aprobó todo sin dejar preguntas y sobre Grillo escribió que le maravilla aún más y que su propio Claude lo sorprendió con el contenido nuevo de G54. Cerré lo que había quedado a medias: que Community AI conteste en el idioma del comentario y no siempre en español, y de paso tapé un hueco del control de promesas, que dejaba pasar un «servicio a domicilio sin cargo» que la empresa no ofrece. También subí a dos minutos la espera de los conectores para que el de n8n cargue al abrir la app, que dos días seguidos se quedaba sin tiempo.
-
-El grueso del día fue la prueba de saturación que pediste: en vez de inundar los sitios de verdad, que habría molestado a Meta, a Groq y a clientes reales sin mostrar nada útil, les tiré a los agentes y a Bubble entradas enormes y maliciosas contra el código vivo, acá en la máquina y sin enviar un solo mensaje. Las trabas de ayer aguantaron todo, incluso cien mil caracteres de golpe. Aparecieron cuatro fallas, todas de código viejo que ya estaba ahí: un filtro de Community que dejaba pasar enlaces con terminaciones raras, otro que tardaba veintidós segundos con un texto gigante, un agente que reventaba si la IA devolvía un número en vez de texto, y en Bubble una función de limpieza de registros que se trababa casi un minuto y medio con un texto enorme. Las cuatro quedaron corregidas y las volví a probar; para confirmar que no rompí nada corrí las baterías completas de los dos proyectos, que pasaron todas, y para eso prendí un momento la base de datos de Bubble, que después apagué.
-
-Todo quedó subido, G54 y Bubble cada uno a su repositorio, y el uso semanal está en 20 %. La prueba de Grillo para ordenar tareas la intenté de nuevo pero no valió: Google estaba saturado y contestó el modelo chico, que se equivocó en las fechas, así que queda para otro día con el modelo bueno. Al final me preguntaste por el enlace del Nomify en el servidor de Orison: es nomina.orison.us, la versión en Express y MariaDB que mantiene el ingeniero, no el Netlify viejo.
 
 ---
