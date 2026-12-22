@@ -1,46 +1,87 @@
 ---
 name: dam-checklist
-description: Checklist de Digital Asset Management (activos digitales) por proyecto. Usar cuando pidan "revisá los activos de <proyecto>", "checklist de assets", "auditoría DAM", o antes de usar/publicar un logo, imagen, video, voz, música, personaje o prompt de un negocio (Crating Express, Orison, G54, un cliente). Revisa la base de Notion «Assets/Activos Digitales» punto por punto y entrega un semáforo con lo que falta. Solo lee: no cambia nada en Notion sin el sí de la persona.
+description: Sistema de Administración de Activos Digitales (Digital Asset Strategy & Planning). Usar cuando entra un negocio nuevo (proyecto de MDA o cliente de Growth54) y hay que decidir qué activos digitales necesita, o cuando piden "plan de activos", "checklist de activos digitales", "DAM", "qué cuentas y accesos hay que crear" o "auditá los activos de <negocio>". Pide 9 datos fijos, arma un plan de 1 página en 3 prioridades usando solo el Catálogo Permitido, y deja el checklist de creación para WaltD. No crea cuentas ni gasta: todo pasa por aprobación humana.
 ---
 
-# Checklist DAM (activos digitales)
+# Sistema de Administración de Activos Digitales
 
-Pedido de Don Marc (Notion, DEC21): «Crea una Skill (Claude) que funcione como un check list para Digital Asset Management». Borrador 0.1.0 (DEC22).
+Diseño de Don Marc (Notion, «Automatización de MDA › Agentes por construir», DEC21). Versión 0.2.1 (DEC22): corregida tras una prueba con Crating Express y Orison Managua.
+Rol: **agente atómico** con salida fija y aprobación humana. Dueño técnico: **WaltD** (mantiene el catálogo y crea/asegura los activos). Usuario: **RISOS / Growth54** (lo corre con cada negocio nuevo).
 
-## Fuente de datos
+Archivo de apoyo: `catalogo-permitido.md` (en esta carpeta). Leerlo siempre antes del paso 2.
 
-Base de Notion **«Assets/Activos Digitales»** — data source `collection://31cf43e6-295a-8030-b319-000ba356ce11`
-(página `31cf43e6-295a-8088-ab26-cdc5eeec1b52`, dentro de Backup & Seguridad).
+## Paso 1 — Entrada fija (9 datos)
 
-Campos: `Nombre`, `PROYECTO` (CRATING EXPRESS, ORISON, CLIENTE, PERSONAL, OTRO), `TIPO DE ASSENT` (IMAGEN, VIDEO, VOZ, Musica de Fondo, PERSONAJE, MODELO/LoRA, TEXTO/PROMPT, Sinificados), `USO PRINCIPAL` (BRANDING, MARKETING, CONTENIDO REDES, WEB/SEO, EXPERIMENTAL), `Estado` (ACTIVO, EN PRUEBA, ARCHIVADO), `SENSIBILIDAD` (CONFIDENCIAL, Discrecion Solo Invitados), `MODELO IA`, `SEED/ID`, `Archivos y multimedia`, `CREACIÓN`, `Actualización`, `Notas`.
+Pedir, en una sola pregunta, los que falten:
 
-Si no hay acceso a Notion, pedir que peguen la lista de activos (o una exportación) y seguir igual.
+1. Industria
+2. Productos o servicios principales
+3. Público (a quién le vende)
+4. Ubicación (ciudad/país y zona que atiende)
+5. B2B, B2C o ambos
+6. Cómo vende: local físico, a domicilio, online (uno o varios)
+7. Objetivos de los próximos 90 días
+8. Presupuesto mensual para herramientas y pauta (aunque sea «cero»)
+9. Necesidades operativas (quién atiende, horarios, idiomas, equipo disponible)
 
-## Pasos
+Si el negocio ya existe en G54, tomar del perfil de empresa lo que haya y preguntar el resto **todo en una sola pregunta**, junto con la confirmación de lo tomado. Un dato cortado o dudoso cuenta como faltante.
+**Datos críticos: ubicación, cómo vende y presupuesto.** Sin ellos, DETENERSE: no hay plan. Los demás pueden quedar como [SIN DATO]; el plan sale igual y lo dice en «Datos usados».
 
-1. **Alcance.** Qué proyecto (o todos). Si no lo dicen, preguntar una sola vez.
-2. **Leer la base** filtrando por `PROYECTO`. Contar filas por tipo y estado.
-3. **Checklist por activo** (cada punto: ✅ cumple · ⚠️ incompleto · ❌ falta):
-   1. **Identificado:** nombre claro y único (sin «final2», «nuevo», «copia»).
-   2. **Clasificado y coherente:** tiene `PROYECTO`, `TIPO DE ASSENT` y `USO PRINCIPAL`, y el tipo cuadra con el `MODELO IA` (un generador de video o avatar no produce «Musica de Fondo»; si no cuadra, ⚠️ «revisar tipo o modelo»).
-   3. **Archivo presente:** `Archivos y multimedia` tiene el archivo o un enlace que abre (Drive, Notion). Sin archivo, el registro no sirve.
-   4. **Versión vigente:** `Estado` puesto. Si hay dos ACTIVO del mismo tipo y uso (dos logos activos), marcar posible duplicado.
-   5. **Fechas:** `CREACIÓN` puesta; `Actualización` en los últimos 12 meses para lo ACTIVO de BRANDING/MARKETING (si no, ⚠️ «revisar si sigue vigente»).
-   6. **Origen y derechos:** en `Notas`, de dónde salió y si se puede usar comercialmente (propio, generado con IA, comprado con licencia, banco de imágenes). Imagen de banco o música sin licencia anotada = ❌. Nada de imitar marcas ni personajes ajenos.
-   7. **Trazabilidad IA** (solo IMAGEN, VIDEO, VOZ, PERSONAJE, MODELO/LoRA generados con IA): `MODELO IA` y `SEED/ID` (o el prompt en `Notas`) para poder regenerarlo igual.
-   8. **Sensibilidad:** si el activo es interno, borrador o tiene datos de clientes, `SENSIBILIDAD` puesta. Nunca claves ni tokens en la base: si aparecen, ❌ grave y avisar de inmediato (sin copiarlos en la respuesta).
-   9. **Respaldo:** en `Notas` o en el enlace, al menos una segunda copia (Drive + repo, o Drive + disco). Una sola copia = ⚠️.
-4. **Huecos del proyecto** (lo que *no* está en la base y debería): logo principal y variantes, paleta y tipografías, fotos reales de producto/taller, voz o personaje del agente (si tiene), música de fondo con licencia, plantillas de posts, textos base (descripción, propuesta de valor). Listar solo lo que falta, sin inventar que existe.
+## Paso 2 — Cruce con el Catálogo Permitido
 
-## Entrega
+- Solo recomendar activos del catálogo (por su ID, A01…A19). Nada de inventar plataformas.
+- Aplicar las reglas de cruce del catálogo. Si dos reglas chocan, gana la más frugal; si se pasa del tope de Prioridad 1, usar «Si Prioridad 1 pasa de 8 activos» del catálogo.
+- Lo que el negocio ya tiene funcionando (por los datos o lo que diga la persona) va con «Ya existe — verificar» en su prioridad, no cuenta para el tope, y sus dependencias se marcan para revisar en el Paso 5 (por ejemplo, WhatsApp ya activo → revisar que A06 exista y tenga dueño = correo maestro).
+- Lo que el negocio necesite y no esté en el catálogo va en una línea aparte: «Fuera del catálogo — consultar a WaltD».
 
-- Una tabla corta por proyecto: activo · tipo · semáforo · qué falta (una línea).
-- Arriba, el total: «N activos · X ✅ · Y ⚠️ · Z ❌», y los ❌ graves primero (derechos, claves, sin archivo).
-- Al final, máximo 5 acciones concretas en orden («subir el logo vectorial de CE a la fila X», «anotar la licencia de MARC THE PACKER»).
-- Si la base tiene pocas filas, decirlo claro: el resultado vale tanto como lo cargado.
+## Paso 3 — Plan de 1 página (salida fija)
 
-## Reglas
+```
+PLAN DE ACTIVOS DIGITALES — <negocio> — <fecha MMMDD>
+Datos usados: <los 9, en una línea cada uno>
 
-- Solo lectura. Proponer los cambios en Notion y hacerlos únicamente con el sí de la persona.
-- No abrir ni copiar archivos marcados CONFIDENCIAL fuera de Notion.
+PRIORIDAD 1 — Obligatorios (Día 1): sin esto no se puede operar ni medir
+| ID | Activo | Por qué (1 línea, ligada a los datos) | Dueño / administrador | Accesos a crear | Costo |
+
+PRIORIDAD 2 — Crecimiento (Mes 1–3)
+| … mismas columnas … |
+
+PRIORIDAD 3 — Futuros / en pausa
+| … mismas columnas … | + «cuándo retomarlo»
+
+Fuera del catálogo: <o «ninguno»>
+Costo mensual estimado de Prioridad 1: <categorías, sin cifras inventadas>
+Pendiente de aprobación por: <una persona con nombre: Sol, Silvia o Walter>
+```
+
+Reglas de la salida:
+- El dueño de cada activo es el **negocio** (correo maestro), nunca una persona del equipo. Administradores: el responsable del negocio + WaltD (los dos, cuando el activo pide «2 administradores»).
+- Costos solo como Gratis / Bajo / Medio-Alto, con «[VERIFICAR PRECIO VIGENTE]» en lo pago.
+- Máximo 8 activos en Prioridad 1. Si salen más, el plan está mal: recortar.
+
+## Paso 4 — Checklist de creación y registro (solo después de la aprobación)
+
+Cuando una persona (Sol, Silvia o Walter) aprueba el plan, generar el checklist para WaltD en este orden de creación: A01 → A16 → A02 → A03 / A04 → A06 → redes (A07 a A12) → A13 / A14 → el resto. Lo que «Ya existe» no se crea: va al final como «verificar».
+
+```
+[ ] A01 Correo maestro — creado · 2FA activo · recuperación puesta · guardado en LastPass
+[ ] A16 Bóveda LastPass — carpeta del negocio · acceso de emergencia definido
+[ ] …
+```
+
+Por cada activo, 4 casillas: **creado**, **dueño = correo maestro**, **guardado en LastPass**, **registrado en Notion** (base «Assets/Activos Digitales», o el registro que use el proyecto).
+El registro en Notion lo hace la automatización o la persona: la skill solo lo propone, no escribe sin el sí.
+
+## Paso 5 (opcional) — Auditoría de lo que ya existe
+
+Si el negocio ya tiene activos (por ejemplo, Crating Express), antes del plan revisar el registro existente y marcar cada activo con ✅ cumple · ⚠️ incompleto · ❌ falta, en estos puntos:
+nombre claro · clasificado (proyecto, tipo, uso, y el tipo cuadra con el modelo de IA) · archivo o enlace que abre · estado vigente (sin duplicados activos) · fechas · origen y derechos de uso comercial · trazabilidad IA (modelo, semilla o prompt) · sensibilidad marcada · segunda copia.
+Lo que ya existe y cumple se marca «Ya existe» en el plan en vez de recomendarse de nuevo.
+Si aparecen claves o tokens en el registro: ❌ grave, avisar de inmediato y no copiarlos en la respuesta.
+
+## Frenos (no negociables)
+
+- No crea cuentas, no compra, no publica, no escribe en Notion ni en G54 sin el sí de una persona.
+- No da cifras de precios ni promete resultados.
+- Nada de inversiones personales: fuera de alcance.
 - En español, fechas en formato EE. UU. (DEC22).
