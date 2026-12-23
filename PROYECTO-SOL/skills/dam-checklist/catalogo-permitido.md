@@ -9,7 +9,7 @@ Costo (una sola categoría por activo): **Gratis**, **Bajo** (pago chico, mensua
 | A01 | Correo maestro del negocio | Dueño de todas las cuentas; se crea **antes** que cualquier otra cosa | Gratis | Usuario, contraseña, 2FA y correo/teléfono de recuperación |
 | A02 | Dominio | Nombre propio en la web y en el correo | Bajo | Registrador, renovación automática, fecha de vencimiento |
 | A03 | Hosting y sitio web | Donde se cierra la venta y se posiciona (SEO/AEO/GEO) | Bajo | Panel del hosting, administrador del sitio, respaldos |
-| A04 | Correo corporativo (@dominio) | Confianza en ventas B2B | Bajo | Cuentas por persona, alias de ventas |
+| A04 | Correo corporativo (@dominio) | Confianza en ventas B2B. En proyectos de MDA va dentro del Google Workspace de MDA (regla 13) | Bajo (Gratis si son alias en el Workspace de MDA) | Cuentas por persona, alias de ventas; en MDA, dominio alias o secundario y unidad organizativa del proyecto |
 | A05 | Google Business Profile | Aparecer en Google y Maps si hay local o zona de servicio | Gratis | Propietario = correo maestro; administradores aparte |
 | A06 | Meta Business Suite (administrador comercial) | Dueño de la página de Facebook, Instagram y WhatsApp | Gratis | Propietario = correo maestro; 2 administradores mínimo |
 | A07 | Página de Facebook | Presencia y reseñas | Gratis | Vinculada a A06 |
@@ -21,15 +21,20 @@ Costo (una sola categoría por activo): **Gratis**, **Bajo** (pago chico, mensua
 | A13 | Google Analytics + Tag Manager | Medir visitas y conversiones | Gratis | Propietario = correo maestro |
 | A14 | Google Search Console | Ver cómo Google indexa el sitio | Gratis | Verificación del dominio |
 | A15 | CRM + WhatsApp Engine (G54) | Registrar cada contacto y su etapa, y responder con IA | Medio | Usuarios por persona |
-| A16 | LastPass (bóveda del negocio) | Guardar todos los accesos y la «caja negra» | Bajo | Carpeta compartida con WaltD y acceso de emergencia |
+| A16 | LastPass (bóveda del negocio) | Guardar todos los accesos y la «caja negra» | Bajo (Gratis si es una carpeta del LastPass de MDA) | Carpeta compartida con WaltD y acceso de emergencia; en proyectos de MDA, carpeta dentro del LastPass de MDA |
 | A17 | Kit de marca | Logo (vectorial y PNG), paleta, tipografías, fotos reales | Gratis (si es propio) | Carpeta en Drive con dueño = correo maestro |
 | A18 | Respaldo de archivos | Segunda copia de A17 y del sitio | Gratis / Bajo | Drive o nube aparte, prueba de restauración mensual |
 | A19 | Pauta pagada (Meta Ads / Google Ads) | Acelerar cuando lo orgánico ya funciona | Medio/Alto | Cuenta publicitaria en A06 / Google; tope de gasto |
 | A20 | Perfiles en agencias de viaje online (Booking, Airbnb, Expedia) — *propuesto, a confirmar por WaltD* | Hospedaje: la mayor parte de las reservas entra por ahí | Gratis (cobran comisión por reserva) | Extranet de cada una, dueño = correo maestro |
 | A21 | Motor de reservas en el sitio — *propuesto, a confirmar por WaltD* | Hospedaje: reservas directas sin comisión | Bajo | Panel del motor, conexión con A03 |
 | A22 | Perfil en TripAdvisor — *propuesto, a confirmar por WaltD* | Hospedaje y turismo: reseñas | Gratis | Propietario = correo maestro |
+| A23 | Bing Places | Aparecer en Bing Maps y Copilot (base común de Don Marc para EE. UU.) | Gratis | Propietario = correo maestro; se puede importar desde A05 |
+| A24 | Apple Business Connect | Aparecer en Apple Maps y Siri (base común para EE. UU.) | Gratis | Propietario = correo maestro |
+| A25 | Bing Webmaster Tools | Medir el sitio en Bing, la fuente de Copilot (base común para EE. UU.) | Gratis | Se puede importar desde A14 |
+| A26 | Yelp, BBB y Foursquare | Reseñas y confianza local en EE. UU. (base común) | Gratis el perfil básico; la acreditación de BBB es paga | Perfiles reclamados con el correo maestro; mismo nombre, dirección y teléfono en todos |
+| A27 | Directorios industriales y B2B | Fabricantes y servicios industriales: que los encuentren compradores de empresas | Según el directorio | Lista definida con WaltD; dueño = correo maestro |
 
-## Reglas de cruce (de las notas de Don Marc; 8 a 11 sumadas el DEC22 tras la primera prueba)
+## Reglas de cruce (de las notas de Don Marc; 8 a 11 sumadas el DEC22 tras la primera prueba; 12 a 15, el DEC23 con su exportación nueva)
 
 1. **Siempre Prioridad 1:** A01, A16 y A17. Sin correo maestro, bóveda y marca, nada de lo demás tiene dueño claro.
 2. **Local físico o zona de servicio (en cualquier país)** → A05 es Prioridad 1.
@@ -42,7 +47,11 @@ Costo (una sola categoría por activo): **Gratis**, **Bajo** (pago chico, mensua
 9. **Dependencias:** si A03 o A04 están en el plan, A02 va en la misma prioridad o antes. Si hay una red social, A06 va en la misma prioridad o antes.
 10. **Seguimiento de contactos:** si vende por chat o es B2B con cotizaciones → A15 Prioridad 2 (Prioridad 1 si ya usa G54). A18 siempre Prioridad 2.
 11. **Hospedaje o turismo** → A20 Prioridad 1; A21 y A22 Prioridad 2.
+12. **Opera en EE. UU.** → A23, A24 y A25 Prioridad 1 (gratis); A26 Prioridad 2. Si A05 está en el plan, A23 y A24 van en la misma prioridad.
+13. **Proyecto de MDA** (no cliente de Growth54) → política de MDA por 5 años: el correo va en el Google Workspace de MDA (mdarthur.com), con el dominio del proyecto como alias o dominio secundario; nunca una suscripción nueva sin autorización expresa. A16 va como carpeta del LastPass de MDA. Con eso, A04 y A16 suelen costar cero.
+14. **Fabricante o servicio industrial B2B** → A27 y A11 (procesos y demostraciones) Prioridad 2.
+15. **Propiedad legal:** cada activo lleva la entidad legal dueña del negocio (en MDA, una de sus entidades de Florida). Si no se sabe cuál, el plan la marca como pregunta abierta; nunca se inventa.
 
 ## Si Prioridad 1 pasa de 8 activos
 
-Quedan en Prioridad 1, en este orden, hasta llenar 8: regla 1 → dependencias (regla 9) → reglas que permiten **operar o cobrar** (2, 6, 11, 4) → reglas de **crecer** (3, 10). Lo que no entra baja a Prioridad 2 con la nota «bajó por el tope». Los activos que ya existen no cuentan para el tope.
+Quedan en Prioridad 1, en este orden, hasta llenar 8: regla 1 → dependencias (regla 9) → reglas que permiten **operar o cobrar** (2, 6, 11, 4) → reglas de **crecer** (3, 12, 10). Lo que no entra baja a Prioridad 2 con la nota «bajó por el tope». Los activos que ya existen no cuentan para el tope.

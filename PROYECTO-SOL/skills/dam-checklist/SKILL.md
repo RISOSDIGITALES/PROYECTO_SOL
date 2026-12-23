@@ -5,7 +5,7 @@ description: Sistema de Administración de Activos Digitales (Digital Asset Stra
 
 # Sistema de Administración de Activos Digitales
 
-Diseño de Don Marc (Notion, «Automatización de MDA › Agentes por construir», DEC21). Versión 0.2.1 (DEC22): corregida tras una prueba con Crating Express y Orison Managua.
+Diseño de Don Marc (Notion, «Automatización de MDA › Agentes por construir», DEC21). Versión 0.3.0 (DEC23): suma la base común para EE. UU., la política de Google Workspace y LastPass de MDA y la entidad legal dueña (exportación de Notion del DEC23). La 0.2.1 (DEC22) se corrigió tras una prueba con Crating Express y Orison Managua.
 Rol: **agente atómico** con salida fija y aprobación humana. Dueño técnico: **WaltD** (mantiene el catálogo y crea/asegura los activos). Usuario: **RISOS / Growth54** (lo corre con cada negocio nuevo).
 
 Archivo de apoyo: `catalogo-permitido.md` (en esta carpeta). Leerlo siempre antes del paso 2.
@@ -29,7 +29,7 @@ Si el negocio ya existe en G54, tomar del perfil de empresa lo que haya y pregun
 
 ## Paso 2 — Cruce con el Catálogo Permitido
 
-- Solo recomendar activos del catálogo (por su ID, A01…A19). Nada de inventar plataformas.
+- Solo recomendar activos del catálogo (por su ID, A01…A27). Nada de inventar plataformas.
 - Aplicar las reglas de cruce del catálogo. Si dos reglas chocan, gana la más frugal; si se pasa del tope de Prioridad 1, usar «Si Prioridad 1 pasa de 8 activos» del catálogo.
 - Lo que el negocio ya tiene funcionando (por los datos o lo que diga la persona) va con «Ya existe — verificar» en su prioridad, no cuenta para el tope, y sus dependencias se marcan para revisar en el Paso 5 (por ejemplo, WhatsApp ya activo → revisar que A06 exista y tenga dueño = correo maestro).
 - Lo que el negocio necesite y no esté en el catálogo va en una línea aparte: «Fuera del catálogo — consultar a WaltD».
@@ -51,17 +51,18 @@ PRIORIDAD 3 — Futuros / en pausa
 
 Fuera del catálogo: <o «ninguno»>
 Costo mensual estimado de Prioridad 1: <categorías, sin cifras inventadas>
+Entidad legal dueña: <nombre, o «falta confirmar»>
 Pendiente de aprobación por: <una persona con nombre: Sol, Silvia o Walter>
 ```
 
 Reglas de la salida:
-- El dueño de cada activo es el **negocio** (correo maestro), nunca una persona del equipo. Administradores: el responsable del negocio + WaltD (los dos, cuando el activo pide «2 administradores»).
+- El dueño de cada activo es el **negocio**: su entidad legal (regla 15) y, en cada cuenta, el correo maestro; nunca una persona del equipo. Administradores: el responsable del negocio + WaltD (los dos, cuando el activo pide «2 administradores»).
 - Costos solo como Gratis / Bajo / Medio-Alto, con «[VERIFICAR PRECIO VIGENTE]» en lo pago.
 - Máximo 8 activos en Prioridad 1. Si salen más, el plan está mal: recortar.
 
 ## Paso 4 — Checklist de creación y registro (solo después de la aprobación)
 
-Cuando una persona (Sol, Silvia o Walter) aprueba el plan, generar el checklist para WaltD en este orden de creación: A01 → A16 → A02 → A03 / A04 → A06 → redes (A07 a A12) → A13 / A14 → el resto. Lo que «Ya existe» no se crea: va al final como «verificar».
+Cuando una persona (Sol, Silvia o Walter) aprueba el plan, generar el checklist para WaltD en este orden de creación: A01 → A16 → A02 → A03 / A04 → A06 → redes (A07 a A12) → A13 / A14 → A23 / A24 / A25 → el resto. Lo que «Ya existe» no se crea: va al final como «verificar».
 
 ```
 [ ] A01 Correo maestro — creado · 2FA activo · recuperación puesta · guardado en LastPass
