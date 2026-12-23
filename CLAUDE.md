@@ -662,6 +662,16 @@ El reporte se escribe en primera persona, en tono conversacional, siguiendo el o
 
 ---
 
+### 2026-12-23 (Miércoles)
+
+Arranqué con la rutina: cero errores en los agentes y, en los comentarios del DEC22, Don Marc aprobó el texto de entrega del correo de Lea y pidió ver hoy la skill de activos. Probé la skill con los datos reales de Crating Express: casi todo lo saqué de las instrucciones de Marco y del sitio, y solo tuve que preguntar el presupuesto, que por ahora es cero. El plan salió con pocos activos nuevos y dejó a la vista dos detalles: el sitio muestra un Gmail y Marco da otro, y la dirección de LinkedIn tiene un error.
+
+Después levanté Paperclip en mi PC. No arrancaba porque su base de datos se niega a correr con permisos de administrador; lo vi en mi propia PowerShell y lo resolví levantando la base por separado. Con eso importé el paquete de MDA-Ops: quedó la empresa con sus tres agentes en pausa, para que no gasten, y decidí trabajar así: mi Paperclip como banco de pruebas y la versión oficial en la nube, que se sube después. Antes de seguir repasé completa la estructura que quiere Don Marc, para entenderla bien.
+
+Con la exportación nueva de Notion, que suma la guía para diseñar automatizaciones y las páginas de activos de WaltD, actualicé el plan de Crating Express: el correo pasa al Google Workspace de MDA como alias, LastPass va como carpeta del de MDA, cada activo lleva su entidad legal y sumé plataformas gratis como Bing Places y Apple Business Connect, así que la Prioridad 1 puede costar cero. Pasé lo mismo al catálogo de la skill, que quedó en la versión 0.3.0. Me falta saber qué entidad legal es dueña de Crating Express, y quiero preguntarle a Don Marc dónde llevamos el control, porque las páginas proponen tres lugares distintos: Paperclip, una app propia y Google Sheets. Lo dejé aquí por tiempo; todo quedó subido.
+
+---
+
 ### 2026-12-22 (Martes)
 
 Arranqué con la rutina: cero errores y los comentarios de Don Marc del DEC21. Después hice un examen completo: n8n sin un solo error en 30 días y Bubble sin nada pendiente que se pueda hacer gratis; lo único raro es que Marco no recibió mensajes de WhatsApp en dos semanas y que en redes no publicamos desde el DEC04. Con lo que acordamos en la reunión, cambié la respuesta sobre la entrega el mismo día por el texto del correo de Lea: «Con la confirmación (el pago), la orden se entrega usualmente al día siguiente o lo más pronto posible». Lo pasé también a la propuesta de valor, la descripción, el objetivo, la estrategia de redes y las instrucciones del chat de Crating Express, para que todo diga lo mismo, y probé que el control sigue frenando promesas como «garantizamos la entrega al día siguiente».
@@ -682,12 +692,3 @@ Por último empecé con Paperclip: leí las páginas que armó Don Marc sobre la
 
 ---
 
-### 2026-12-19 (Sábado)
-
-Arranqué con la rutina: cero errores y los comentarios de Don Marc del DEC18. Hice el cambio que pidió: en vez de «trabajamos rápido», la respuesta de Crating Express sobre la entrega el mismo día ahora dice «Sí, entregamos a tiempo, según el volumen y la hora de confirmación de la orden». Le dejé esa condición para que los agentes no prometan puntualidad sin más, y probé que el control sigue frenando frases como «llegará a tiempo».
-
-Después seguí con Grillo: ahora, cuando lo saludo, hace solo la rutina de la mañana. Revisa que todo esté al día, corre el diagnóstico de los agentes, separa lo que hay que mirar de lo normal y lee los comentarios de Don Marc del día anterior, ordenados en vistos buenos, reacciones y pedidos. Lo probé tres veces con la entrada del DEC18: en la primera se confundió con algunas marcas, así que le armé una herramienta que las separa sola, y en la tercera salió bien. Falta usarlo de verdad el lunes.
-
-Después llegó lo urgente: la tarjeta de Navidad para todos los clientes de Crating Express. Tomé la lista de Thanksgiving y le sumé los correos de cratingexpress02 que me reenvié; salieron 25 contactos nuevos, 133 en total. Dejé listo un mensaje corto en español e inglés con la tarjeta, para enviarlo desde el Gmail de la empresa con copia oculta. Todo quedó subido.
-
----
