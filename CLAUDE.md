@@ -648,6 +648,16 @@ El reporte se escribe en primera persona, en tono conversacional, siguiendo el o
 
 ---
 
+### 2026-12-24 (Jueves)
+
+Arranqué con la rutina: cero errores en los agentes; las ejecuciones de Marco eran solo su revisión de cada hora. En los comentarios del DEC23, Don Marc aprobó todo lo de Paperclip y el plan de activos de Crating Express, y me avisó que todavía está subiendo los detalles de MDA, WaltD, ISX y RISOS, y que está disponible para aclarar lo que haga falta.
+
+Después volví a probar la skill de activos, como me había quedado pendiente. La probé en dos rondas con un agente aparte que no veía mis conclusiones, con Crating Express y con un cliente inventado de Growth54, un lavado de autos a domicilio en Orlando. La primera ronda encontró 21 huecos: con los mismos datos, dos personas podían armar planes distintos, porque había reglas que no decían a qué prioridad mandaban cada activo, faltaban definiciones como qué es «vender online» y el orden de creación estaba mal. Los corregí y en la segunda ronda el plan salió casi igual; esa ronda también mostró que, al meter en Prioridad 1 todo lo que ya existe, el plan de Crating Express se volvía de 18 filas, así que separé lo existente en un bloque aparte y el tope de 8 ahora cuenta solo lo nuevo. Quedó en la versión 0.3.1, también en el paquete de Paperclip.
+
+Lo que no decidí yo son temas de política: quién aprueba el plan según el tipo de negocio, si WaltD administra las cuentas de clientes de Growth54, de quién es la cuenta del Workspace de MDA si el negocio cambia de dueño, el LastPass pago cuando el presupuesto es cero, si se suman al catálogo agenda, cobros, fidelización y línea de voz, y si un negocio B2B necesita TikTok. Se los dejo a Don Marc para verlos juntos. Todo quedó subido.
+
+---
+
 ### 2026-12-23 (Miércoles)
 
 Arranqué con la rutina: cero errores en los agentes y, en los comentarios del DEC22, Don Marc aprobó el texto de entrega del correo de Lea y pidió ver hoy la skill de activos. Probé la skill con los datos reales de Crating Express: casi todo lo saqué de las instrucciones de Marco y del sitio, y solo tuve que preguntar el presupuesto, que por ahora es cero. El plan salió con pocos activos nuevos y dejó a la vista dos detalles: el sitio muestra un Gmail y Marco da otro, y la dirección de LinkedIn tiene un error.
@@ -665,16 +675,6 @@ Arranqué con la rutina: cero errores y los comentarios de Don Marc del DEC21. D
 Después armé la skill de Digital Asset Management. La primera versión revisaba los activos que ya existen, pero al leer las páginas de Paperclip vi que lo que Don Marc diseñó es un planificador: recibe 9 datos del negocio y arma el plan de activos en tres prioridades, con el checklist para WaltD. La rehice así y la probé con Crating Express y Orison usando un agente aparte, que encontró 10 huecos que ya corregí; para la prueba real me faltan 6 datos de CE. También averigüé lo del caza fallas: la skill más famosa es de seguridad ofensiva y no nos sirve, y para revisar nuestro código ya tenemos la de Claude.
 
 Por último, con el contexto de Paperclip armé el paquete de MDA-Ops para que Walter lo cargue en Contabo: las Reglas de MDA, el Asistente de Dirección, el Preparador Legal y el agente de Activos Digitales, con el formato que pide Paperclip. Lo dejé fuera de GitHub porque tiene datos internos. Intenté levantar Paperclip en mi PC para probar el paquete, pero no arranca desde una ventana de administrador; mañana lo pruebo desde una PowerShell normal. Todo quedó subido.
-
----
-
-### 2026-12-21 (Lunes)
-
-Arranqué con la rutina: cero errores en los agentes y el vigía de modelos avisó solo de la voz de Marco, que se apaga el JAN14. En los comentarios de Don Marc del DEC19 vi que no está de acuerdo con la frase «Sí, entregamos a tiempo, según el volumen y la hora de confirmación de la orden», así que no la toqué: la vemos en directo y después la cambio.
-
-Después llegó el pedido de la tarjeta de Navidad de Orison para los compañeros del complejo. Abrí el Gmail de OMS dentro de Claude, buscamos los correos de cada uno y la mandé con un saludo a seis personas, y a una le pedí que la reenvíe a los que no tienen correo. Al primero la tarjeta le salió como adjunto en vez de dentro del correo; se lo reenvié bien y desde ahí todos salieron con la imagen en el cuerpo. Me quedan dos: uno ya tiene el correo listo como borrador y el otro todavía no tiene correo.
-
-Por último empecé con Paperclip: leí las páginas que armó Don Marc sobre la organización de MDA con un agente gerente y los primeros puestos, y probé instalarlo en mi PC. La descarga pesa más de 1 GB y tardó más de una hora; quedó instalado pero no arranca desde Claude porque corre como administrador, así que hay que abrirlo desde una PowerShell normal. Después tuve una reunión de dos horas con Don Marc donde vimos más detalles de Paperclip, que anoto mañana para seguir. Todo quedó subido.
 
 ---
 
