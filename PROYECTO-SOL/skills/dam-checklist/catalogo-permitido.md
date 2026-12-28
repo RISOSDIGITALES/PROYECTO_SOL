@@ -4,7 +4,7 @@ La skill **solo** recomienda activos de esta lista. Si un negocio necesita algo 
 
 Costo (una sola categoría por activo): **Gratis**, **Bajo** (pago chico, mensual o anual) o **Medio-Alto**. Las condiciones (por ejemplo, «gratis si es alias») van entre paréntesis, nunca como segunda categoría. Los precios cambian: la skill nunca da cifras exactas; escribe la categoría y «[VERIFICAR PRECIO VIGENTE]» si es pago.
 
-| ID | Activo | Para qué | Costo | Accesos que hay que crear y guardar en LastPass |
+| ID | Activo | Para qué | Costo | Accesos que hay que crear y guardar en la bóveda (A16) |
 |---|---|---|---|---|
 | A01 | Correo maestro del negocio | Dueño de todas las cuentas; se crea **antes** que cualquier otra cosa. En proyectos de MDA es una cuenta o alias del Google Workspace de MDA (regla 13): un Gmail suelto no vale como A01, aunque exista | Gratis (Bajo si hace falta un usuario nuevo de Workspace [VERIFICAR PRECIO VIGENTE]) | Usuario, contraseña, 2FA y correo/teléfono de recuperación |
 | A02 | Dominio | Nombre propio en la web y en el correo | Bajo | Registrador, renovación automática, fecha de vencimiento |
@@ -21,7 +21,7 @@ Costo (una sola categoría por activo): **Gratis**, **Bajo** (pago chico, mensua
 | A13 | Google Analytics + Tag Manager | Medir visitas y conversiones | Gratis | Propietario = correo maestro |
 | A14 | Google Search Console | Ver cómo Google indexa el sitio | Gratis | Verificación del dominio |
 | A15 | CRM + WhatsApp Engine (G54) | Registrar cada contacto y su etapa, y responder con IA | Medio-Alto | Usuarios por persona |
-| A16 | LastPass (bóveda del negocio) | Guardar todos los accesos y la «caja negra» | Bajo (Gratis si es una carpeta del LastPass de MDA) | Carpeta compartida con WaltD y acceso de emergencia; en proyectos de MDA, carpeta dentro del LastPass de MDA |
+| A16 | Bóveda de contraseñas del negocio | Guardar todos los accesos y la «caja negra» | Gratis (nunca una suscripción paga de LastPass: decisión de Don Marc, DEC28) | En proyectos de MDA, carpeta dentro de la bóveda que MDA ya tiene (su LastPass actual), sin pagar nada nuevo. En clientes de Growth54, un gestor gratis que permita compartir con WaltD (por ejemplo, Bitwarden en su plan gratis) [CONFIRMAR CON WALTD]. Siempre compartida con WaltD y con acceso de emergencia |
 | A17 | Kit de marca | Logo (vectorial y PNG), paleta, tipografías, fotos reales | Gratis (Bajo si hay que diseñarlo [VERIFICAR PRECIO VIGENTE]) | Carpeta en Drive con dueño = correo maestro |
 | A18 | Respaldo de archivos | Segunda copia de A17 y del sitio | Gratis (Bajo si pasa el espacio gratis) | Drive o nube aparte, prueba de restauración mensual |
 | A19 | Pauta pagada (Meta Ads / Google Ads) | Acelerar cuando lo orgánico ya funciona | Medio-Alto | Cuenta publicitaria en A06 / Google; tope de gasto |
@@ -50,7 +50,7 @@ Costo (una sola categoría por activo): **Gratis**, **Bajo** (pago chico, mensua
 10. **Seguimiento de contactos:** si vende por chat o es B2B con cotizaciones → A15 Prioridad 2 (Prioridad 1 si ya usa G54). A18 siempre Prioridad 2.
 11. **Hospedaje o turismo** → A20 Prioridad 1; A21 y A22 Prioridad 2.
 12. **Opera en EE. UU.** → A23 y A24 van en la misma prioridad que A05 (si A05 no está, Prioridad 2); A25 en la misma prioridad que A14 (si no hay sitio, no entra); A26 Prioridad 2.
-13. **Proyecto de MDA** (no cliente de Growth54) → política de MDA por 5 años: el correo va en el Google Workspace de MDA (mdarthur.com), con el dominio del proyecto como alias o dominio secundario; nunca una suscripción nueva sin autorización expresa. A16 va como carpeta del LastPass de MDA. Con eso, A04 y A16 suelen costar cero.
+13. **Proyecto de MDA** (no cliente de Growth54) → política de MDA por 5 años: el correo va en el Google Workspace de MDA (mdarthur.com), con el dominio del proyecto como alias o dominio secundario; nunca una suscripción nueva sin autorización expresa. A16 va como carpeta en la bóveda que MDA ya tiene. Con eso, A04 y A16 suelen costar cero.
 14. **Fabricante o servicio industrial B2B** → A27 y A11 (procesos y demostraciones) Prioridad 2.
 15. **Propiedad legal:** cada activo lleva la entidad legal dueña del negocio (en MDA, una de sus entidades de Florida). Si no se sabe cuál, el plan la marca como pregunta abierta; nunca se inventa.
 

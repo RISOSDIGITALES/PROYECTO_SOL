@@ -5,7 +5,7 @@ description: Sistema de Administración de Activos Digitales (Digital Asset Stra
 
 # Sistema de Administración de Activos Digitales
 
-Diseño de Don Marc (Notion, «Automatización de MDA › Agentes por construir», DEC21). Versión 0.3.1 (DEC24): redacción precisada tras una segunda prueba con Crating Express y un cliente ficticio de G54, para que dos personas con los mismos datos armen el mismo plan. La 0.3.0 (DEC23) sumó la base común para EE. UU., la política de Google Workspace y LastPass de MDA y la entidad legal dueña (exportación de Notion del DEC23). La 0.2.1 (DEC22) se corrigió tras una prueba con Crating Express y Orison Managua.
+Diseño de Don Marc (Notion, «Automatización de MDA › Agentes por construir», DEC21). Versión 0.3.2 (DEC28): la bóveda (A16) nunca es una suscripción paga de LastPass, decisión de Don Marc del DEC28; en MDA va en la bóveda que MDA ya tiene. La 0.3.1 (DEC24) precisó la redacción precisada tras una segunda prueba con Crating Express y un cliente ficticio de G54, para que dos personas con los mismos datos armen el mismo plan. La 0.3.0 (DEC23) sumó la base común para EE. UU., la política de Google Workspace y LastPass de MDA y la entidad legal dueña (exportación de Notion del DEC23). La 0.2.1 (DEC22) se corrigió tras una prueba con Crating Express y Orison Managua.
 Rol: **agente atómico** con salida fija y aprobación humana. Dueño técnico: **WaltD** (mantiene el catálogo y crea/asegura los activos). Usuario: **RISOS / Growth54** (lo corre con cada negocio nuevo).
 
 Archivo de apoyo: `catalogo-permitido.md` (en esta carpeta). Leerlo siempre antes del paso 2.
@@ -32,7 +32,7 @@ Si el negocio ya existe en G54, tomar del perfil de empresa lo que haya y pregun
 ## Paso 1b — Auditoría de lo que ya existe (obligatoria si el negocio ya opera)
 
 Si el negocio ya tiene activos (por ejemplo, Crating Express), antes del plan revisar el registro existente (o, si no hay registro, lo que diga la persona) y marcar cada activo con ✅ cumple · ⚠️ incompleto · ❌ falta.
-**Cuentas** (redes, dominio, correo, perfiles, herramientas): dueño = correo maestro · 2 administradores · 2FA activo · guardada en LastPass. Si el dueño hoy es otra cuenta, anotar la tarea «transferir propiedad a A01».
+**Cuentas** (redes, dominio, correo, perfiles, herramientas): dueño = correo maestro · 2 administradores · 2FA activo · guardada en la bóveda (A16). Si el dueño hoy es otra cuenta, anotar la tarea «transferir propiedad a A01».
 **Archivos** (logos, fotos, videos, música, piezas hechas con IA): nombre claro · clasificado (proyecto, tipo, uso, y el tipo cuadra con el modelo de IA) · archivo o enlace que abre · estado vigente (sin duplicados activos) · fechas · origen y derechos de uso comercial · trazabilidad IA (modelo, semilla o prompt) · sensibilidad marcada · segunda copia.
 Todo lo que existe, cumpla o no, se marca «Ya existe — verificar» en el plan (con sus ⚠️) en vez de recomendarse de nuevo. Lo que no se puede confirmar (no hay registro ni la persona lo sabe) se marca «Verificar si existe».
 Si aparecen claves o tokens en el registro: ❌ grave, avisar de inmediato y no copiarlos en la respuesta.
@@ -77,13 +77,13 @@ Reglas de la salida:
 
 ## Paso 4 — Checklist de creación y registro (solo después de la aprobación)
 
-Cuando una persona (Sol, Silvia o Walter) aprueba el plan, generar el checklist para WaltD en este orden de creación: A01 → A16 → A17 → A02 → A03 / A04 → A06 → redes (A07 a A12) → A05 → A23 / A24 (importando de A05) → A13 / A14 → A25 (importando de A14) → el resto. A01 se anota en LastPass apenas existe A16. Lo que «Ya existe» no se crea: va al final como «verificar», con su tarea «transferir propiedad a A01» si la tiene.
+Cuando una persona (Sol, Silvia o Walter) aprueba el plan, generar el checklist para WaltD en este orden de creación: A01 → A16 → A17 → A02 → A03 / A04 → A06 → redes (A07 a A12) → A05 → A23 / A24 (importando de A05) → A13 / A14 → A25 (importando de A14) → el resto. A01 se anota en la bóveda apenas existe A16. Lo que «Ya existe» no se crea: va al final como «verificar», con su tarea «transferir propiedad a A01» si la tiene.
 
-Por cada activo, 4 casillas fijas: **creado**, **dueño = correo maestro** (en A01: dueño = entidad legal), **guardado en LastPass**, **registrado en Notion** (base «Assets/Activos Digitales», o el registro que use el proyecto); y en la misma línea, lo extra que pida su columna «Accesos» del catálogo.
+Por cada activo, 4 casillas fijas: **creado**, **dueño = correo maestro** (en A01: dueño = entidad legal), **guardado en la bóveda (A16)**, **registrado en Notion** (base «Assets/Activos Digitales», o el registro que use el proyecto); y en la misma línea, lo extra que pida su columna «Accesos» del catálogo.
 
 ```
-[ ] A01 Correo maestro — creado · dueño = entidad legal · guardado en LastPass · registrado en Notion · extra: 2FA, recuperación
-[ ] A16 Bóveda LastPass — creado · dueño = correo maestro · guardado en LastPass · registrado en Notion · extra: carpeta con WaltD, acceso de emergencia
+[ ] A01 Correo maestro — creado · dueño = entidad legal · guardado en la bóveda · registrado en Notion · extra: 2FA, recuperación
+[ ] A16 Bóveda de contraseñas — creado · dueño = correo maestro · guardado en la bóveda · registrado en Notion · extra: carpeta con WaltD, acceso de emergencia
 [ ] …
 ```
 El registro en Notion lo hace la automatización o la persona: la skill solo lo propone, no escribe sin el sí.
