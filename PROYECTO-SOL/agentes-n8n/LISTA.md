@@ -18,6 +18,7 @@ los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` 
 | 👁️ Vigía G54 — Supervisor RRSS | `zTm4tMOV9vMfUDnG` | sí | 2026-11-18 | [vigia-g54-supervisor-rrss.json](g54-plataforma/vigia-g54-supervisor-rrss.json) |
 | 💬 Sales AI — Motor de Conversación G54 | `otycsrxrMEMuxuwD` | sí | 2026-12-18 | [sales-ai-motor-de-conversacion-g54.json](g54-plataforma/sales-ai-motor-de-conversacion-g54.json) |
 | 📊 Analytics AI Semanal — G54 | `EX9K1AZwKeouSJ9G` | sí | 2026-12-10 | [analytics-ai-semanal-g54.json](g54-plataforma/analytics-ai-semanal-g54.json) |
+| 📞 Marco Voz — Consultar cliente (herramienta VAPI) | `StmltJSMNxXpgb6h` | sí | 2026-12-28 | [marco-voz-consultar-cliente-herramienta-vapi.json](g54-plataforma/marco-voz-consultar-cliente-herramienta-vapi.json) |
 | 📢 Distribution AI — RRSS G54 v1.0 | `IRCoya91PKPjpT1T` | sí | 2026-12-10 | [distribution-ai-rrss-g54-v1-0.json](g54-plataforma/distribution-ai-rrss-g54-v1-0.json) |
 | 📤 WA Reply — Respuesta manual desde G54 | `2dat4nEoi8x8iLb2` | sí | 2026-11-17 | [wa-reply-respuesta-manual-desde-g54.json](g54-plataforma/wa-reply-respuesta-manual-desde-g54.json) |
 | 📧 Camila G54 — Nurture & Outreach | `fahn0L68z5czTocE` | sí | 2026-11-25 | [camila-g54-nurture-outreach.json](g54-plataforma/camila-g54-nurture-outreach.json) |
@@ -48,7 +49,7 @@ los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` 
 | Marco CE — 03 Generador IA | `J8qbKOF7t4GnhRDT` | sí | 2026-12-28 | [marco-ce-03-generador-ia.json](marco-crating-express/marco-ce-03-generador-ia.json) |
 | Marco CE — 05 Guardar Lead | `PqbfMghL0E7xKflC` | sí | 2026-11-17 | [marco-ce-05-guardar-lead.json](marco-crating-express/marco-ce-05-guardar-lead.json) |
 | Marco CE — 06 Procesador de Medios | `5GU89AeWsBZ86FWa` | sí | 2026-11-17 | [marco-ce-06-procesador-de-medios.json](marco-crating-express/marco-ce-06-procesador-de-medios.json) |
-| 📞 CE Voice Agent — Marco (Fusionado) | `FYKfTJBfgwsMpJV7` | sí | 2026-12-17 | [ce-voice-agent-marco-fusionado.json](marco-crating-express/ce-voice-agent-marco-fusionado.json) |
+| 📞 CE Voice Agent — Marco (Fusionado) | `FYKfTJBfgwsMpJV7` | sí | 2026-12-28 | [ce-voice-agent-marco-fusionado.json](marco-crating-express/ce-voice-agent-marco-fusionado.json) |
 | 📞→💬 VAPI → WhatsApp Handoff | `6UWT1GHKZVvCDcc6` | sí | 2026-12-17 | [vapi-whatsapp-handoff.json](marco-crating-express/vapi-whatsapp-handoff.json) |
 | 🖼️ Marco — Media Proxy (G54) | `OMZLwErubDaiGgO7` | sí | 2026-11-17 | [marco-media-proxy-g54.json](marco-crating-express/marco-media-proxy-g54.json) |
 

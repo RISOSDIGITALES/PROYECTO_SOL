@@ -2,7 +2,7 @@
   "id": "FYKfTJBfgwsMpJV7",
   "name": "📞 CE Voice Agent — Marco (Fusionado)",
   "active": true,
-  "updatedAt": "2026-12-17T17:02:28.775Z",
+  "updatedAt": "2026-12-28T17:31:17.589Z",
   "tags": [
     {
       "id": "2CrVJWitAB77MgTJ",
@@ -172,7 +172,7 @@
         400
       ],
       "parameters": {
-        "jsCode": "const data = $input.first().json;\n\nconst transcript = data.transcript || '';\nconst noTranscript = !transcript || transcript.length < 20;\n\nconst prompt = `Extract lead information from this phone call transcript. Return ONLY valid JSON with these fields:\n- nombre: caller's name if mentioned, else \"\"\n- empresa: company name if mentioned, else \"\"\n- interes: one of \"cotizacion\", \"informacion\", \"urgente\", \"no_interesado\", \"otro\"\n- notas: 1-2 sentence summary of what the caller needed in Spanish\n- como_nos_conocio: the caller's own answer when asked how they heard about / found Crating Express (short, in their words, original language), else \"\"\n\nTranscript:\n${transcript.slice(0, 2000)}\n\nReturn only JSON, no explanation.`;\n\nreturn [{ json: { ...data, prompt, noTranscript } }];"
+        "jsCode": "const data = $input.first().json;\n\nconst transcript = data.transcript || '';\nconst noTranscript = !transcript || transcript.length < 20;\n\nconst prompt = `Extract lead information from this phone call transcript. Return ONLY valid JSON with these fields:\n- nombre: caller's name if mentioned, else \"\"\n- empresa: company name if mentioned, else \"\"\n- interes: one of \"cotizacion\", \"informacion\", \"urgente\", \"no_interesado\", \"otro\"\n- notas: 1-2 sentence summary of what the caller needed in Spanish\n- pide_asesor: true if the caller asked to talk to a person, an advisor, a specialist or a salesperson, or asked to close / confirm the purchase; else false\n- como_nos_conocio: the caller's own answer when asked how they heard about / found Crating Express (short, in their words, original language), else \"\"\n\nTranscript:\n${transcript.slice(0, 2000)}\n\nReturn only JSON, no explanation.`;\n\nreturn [{ json: { ...data, prompt, noTranscript } }];"
       }
     },
     {
@@ -225,7 +225,7 @@
         400
       ],
       "parameters": {
-        "jsCode": "const ctx = $('🔧 Preparar Prompt Extracción').item.json;\n\nconst clasifMap = { cotizacion: 'caliente', urgente: 'caliente', informacion: 'tibio', no_interesado: 'frio', otro: 'frio', sin_transcript: 'frio' };\nfunction calcPhone(raw) {\n  const s = raw && raw !== 'unknown' ? String(raw) : '';\n  return s ? (s.startsWith('+') ? s : '+' + s) : ('vapi_' + Date.now());\n}\n\nif (ctx.noTranscript) {\n  return [{ json: { ...ctx, nombre: '', empresa: '', interes: 'sin_transcript', notas: '', phoneFormatted: calcPhone(ctx.callerPhone), clasificacionVoice: clasifMap['sin_transcript'] } }];\n}\n\nlet extracted = { nombre: '', empresa: '', interes: 'otro', notas: '' };\ntry {\n  const raw = $input.item.json;\n  const text = raw.choices?.[0]?.message?.content || '{}';\n  const jsonMatch = text.match(/\\{[\\s\\S]*\\}/);\n  if (jsonMatch) extracted = JSON.parse(jsonMatch[0]);\n} catch (e) {}\n\n// DEC05: cómo nos conoció (misma clasificación que Marco por WhatsApp, ítem 740)\nconst cnc = String(extracted.como_nos_conocio || '').trim().slice(0, 120);\nconst cn = cnc.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();\nconst cncCanal = !cnc ? '' : /google|maps|internet|busq|search|buscando|web|pagina|sitio|online/.test(cn) ? 'google'\n  : /forward|agencia|agente de carga|freight|shipping|logistic|naviera|transitario/.test(cn) ? 'forwarder'\n  : /facebook|instagram|linkedin|tiktok|redes|social|\\bfb\\b|\\big\\b/.test(cn) ? 'redes'\n  : /recomend|referi|refer|amig|conocid|famil|colega|friend|word of mouth/.test(cn) ? 'recomendación'\n  : /ya (soy|era|he|habia|trabaje)|cliente|antes|again|before|repeat|previous/.test(cn) ? 'cliente que vuelve'\n  : 'otro';\nextracted.como_nos_conocio = cnc;\nreturn [{ json: { ...ctx, ...extracted, como_nos_conocio_canal: cncCanal, phoneFormatted: calcPhone(ctx.callerPhone), clasificacionVoice: clasifMap[extracted.interes] || 'frio' } }];"
+        "jsCode": "const ctx = $('🔧 Preparar Prompt Extracción').item.json;\n\nconst clasifMap = { cotizacion: 'caliente', urgente: 'caliente', informacion: 'tibio', no_interesado: 'frio', otro: 'frio', sin_transcript: 'frio' };\nfunction calcPhone(raw) {\n  const s = raw && raw !== 'unknown' ? String(raw) : '';\n  return s ? (s.startsWith('+') ? s : '+' + s) : ('vapi_' + Date.now());\n}\n\nif (ctx.noTranscript) {\n  return [{ json: { ...ctx, nombre: '', empresa: '', interes: 'sin_transcript', notas: '', phoneFormatted: calcPhone(ctx.callerPhone), clasificacionVoice: clasifMap['sin_transcript'] } }];\n}\n\nlet extracted = { nombre: '', empresa: '', interes: 'otro', notas: '' };\ntry {\n  const raw = $input.item.json;\n  const text = raw.choices?.[0]?.message?.content || '{}';\n  const jsonMatch = text.match(/\\{[\\s\\S]*\\}/);\n  if (jsonMatch) extracted = JSON.parse(jsonMatch[0]);\n} catch (e) {}\n\n// DEC05: cómo nos conoció (misma clasificación que Marco por WhatsApp, ítem 740)\nconst cnc = String(extracted.como_nos_conocio || '').trim().slice(0, 120);\nconst cn = cnc.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();\nconst cncCanal = !cnc ? '' : /google|maps|internet|busq|search|buscando|web|pagina|sitio|online/.test(cn) ? 'google'\n  : /forward|agencia|agente de carga|freight|shipping|logistic|naviera|transitario/.test(cn) ? 'forwarder'\n  : /facebook|instagram|linkedin|tiktok|redes|social|\\bfb\\b|\\big\\b/.test(cn) ? 'redes'\n  : /recomend|referi|refer|amig|conocid|famil|colega|friend|word of mouth/.test(cn) ? 'recomendación'\n  : /ya (soy|era|he|habia|trabaje)|cliente|antes|again|before|repeat|previous/.test(cn) ? 'cliente que vuelve'\n  : 'otro';\nextracted.como_nos_conocio = cnc;\nextracted.pide_asesor = extracted.pide_asesor === true || extracted.pide_asesor === 'true';\nreturn [{ json: { ...ctx, ...extracted, como_nos_conocio_canal: cncCanal, phoneFormatted: calcPhone(ctx.callerPhone), clasificacionVoice: clasifMap[extracted.interes] || 'frio' } }];"
       }
     },
     {
@@ -667,6 +667,78 @@
       "parameters": {
         "jsCode": "const __httpConTope = (o) => this.helpers.httpRequest(Object.assign({ timeout: 120000 }, o)); // 17-nov: tope por defecto de 2 min si la llamada no trae uno\n// 16-nov (revisión, punto 8): G54 reemplaza notas y temperatura en cada guardado del trato.\n// El guardado anterior va sin esos dos campos; acá se completan solo si corresponde:\n// - notas: solo si el trato es nuevo (no pisa lo que escribió el vendedor ni las marcas de Camila);\n// - temperatura: solo si sube (un \"gracias\" después de aceptar no baja el trato de alto a bajo).\nconst pay = $('🔧 CRM: Preparar Payload (Voice)').item.json;\nconst resp = $json;\nconst deal = resp && resp.deal;\nif (!deal) return [{ json: resp }];\nconst rango = { bajo: 0, medio: 1, alto: 2 };\nconst extra = {};\nif (resp.created && pay.notas) extra.notas = pay.notas;\n// DEC05: trato nuevo por llamada → origen y etiqueta (G54 no tiene origen «teléfono»: la etiqueta lo distingue)\nif (resp.created) { extra.origen = 'whatsapp'; extra.tags = ['canal:llamada']; }\nif (pay.temperatura && (rango[pay.temperatura] ?? -1) > (rango[deal.temperatura] ?? -1)) extra.temperatura = pay.temperatura;\nif (!Object.keys(extra).length) return [{ json: resp }];\nconst { notas, temperatura, ...base } = pay;\ntry {\n  const r2 = await __httpConTope({\n    method: 'POST',\n    url: \"https://apigrowth.mdarthurdigital.com/api/agent/crm/leads\",\n    headers: { Authorization: \"Bearer REDACTED_G54_AGENT_TOKEN\", 'Content-Type': 'application/json', Accept: 'application/json' },\n    body: { ...base, ...extra }, json: true, timeout: 15000\n  });\n  return [{ json: r2 && r2.deal ? r2 : resp }];\n} catch (e) {\n  return [{ json: resp }];\n}\n"
       }
+    },
+    {
+      "id": "36f70a6f-8add-41e2-a2d5-a402176887e1",
+      "name": "🔀 ¿Pide asesor?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        660
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "5dd8c84a-9b32-4920-aab1-f96b12d0ae2b",
+              "leftValue": "={{ $json.pide_asesor }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c12c838a-d16e-48f5-bff0-bc3f605d1cee",
+      "name": "🧾 Preparar aviso (pide asesor)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        660
+      ],
+      "parameters": {
+        "jsCode": "// DEC28 (trato 306): por teléfono la clienta pidió «un asesor para concretar la venta» y no se le avisó a nadie.\n// Si en la llamada el cliente pide hablar con una persona o cerrar la compra, se le manda un correo al vendedor.\nconst px = $('🔍 Parsear Extracción').first().json;\nconst tel = String(px.phoneFormatted || px.callerPhone || '');\nlet emailVendedor = 'risosadmi@gmail.com';\nlet lead = null;\ntry {\n  const emp = await this.helpers.httpRequest({ method: 'GET', url: 'https://apigrowth.mdarthurdigital.com/api/n8n/companies/1', headers: { Authorization: 'Bearer ' }, json: true, timeout: 8000 });\n  const e = (emp.data || emp).emails || [];\n  if (e[0]) emailVendedor = e[0];\n} catch (e) {}\ntry {\n  const r = await this.helpers.httpRequest({ method: 'GET', url: 'https://apigrowth.mdarthurdigital.com/api/n8n/companies/1/wa/leads?phone=' + encodeURIComponent(tel), headers: { Authorization: 'Bearer ' }, json: true, timeout: 8000 });\n  lead = (r.data || [])[0] || null;\n} catch (e) {}\nconst d = (lead && lead.datos) || {};\nconst esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst nombre = d.nombre_cliente || px.nombre || (lead && lead.contact_name) || tel;\nconst digitos = tel.replace(/\\D/g, '');\nconst fmt = v => Number(v).toLocaleString('en-US', { minimumFractionDigits: Number(v) % 1 ? 2 : 0, maximumFractionDigits: 2 });\nconst cant = Math.max(1, parseInt(d.cantidad, 10) || 1);\nconst filas = [\n  ['👤', esc(nombre) + (px.empresa ? ' · ' + esc(px.empresa) : '')],\n  ['📞', esc(tel)],\n  d.correo_contacto ? ['✉️', esc(d.correo_contacto)] : null,\n  d.producto ? ['📦', esc(d.producto) + (d.medidas ? ' · ' + esc(d.medidas) : '') + ' · cantidad ' + cant] : null,\n  Number(d.precio_cotizado) > 0 ? ['💵', 'Estimado ya enviado: $' + fmt(d.precio_cotizado) + ' USD' + (cant > 1 ? ' por ' + cant + ' ($' + fmt(Math.round(d.precio_cotizado / cant * 100) / 100) + ' c/u)' : '')] : null,\n  px.notas ? ['📝', esc(px.notas)] : null,\n].filter(Boolean).map(([i, v]) => '<tr><td style=\"padding:8px 0;border-bottom:1px solid #e5e7eb;width:26px;vertical-align:top\">' + i + '</td><td style=\"padding:8px 0 8px 10px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#111827\">' + v + '</td></tr>').join('');\nconst turnos = String(px.transcript || '').split('\\n').filter(Boolean).map(l => {\n  const m = l.match(/^(AI|User):\\s*(.*)$/);\n  if (!m) return '';\n  return '<p style=\"margin:4px 0;font-size:13px;color:' + (m[1] === 'AI' ? '#6b7280' : '#111827') + '\"><b>' + (m[1] === 'AI' ? 'Marco' : 'Cliente') + ':</b> ' + esc(m[2]) + '</p>';\n}).join('');\nconst html = '<div style=\"font-family:Arial,sans-serif;max-width:560px;margin:0 auto\">'\n  + '<div style=\"background:#b91c1c;color:#fff;padding:14px 16px;border-radius:8px 8px 0 0;font-size:16px;font-weight:700\">📞 Pidió hablar con un asesor por teléfono</div>'\n  + '<div style=\"border:1px solid #e5e7eb;border-top:0;padding:12px 16px;border-radius:0 0 8px 8px\">'\n  + '<table style=\"width:100%;border-collapse:collapse\">' + filas + '</table>'\n  + (digitos ? '<p style=\"margin:14px 0\"><a href=\"https://wa.me/' + digitos + '\" style=\"background:#16a34a;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:700\">Escribirle por WhatsApp</a></p>' : '')\n  + '<p style=\"margin:12px 0 4px;font-size:13px;color:#6b7280\">La llamada (' + (px.duration || 0) + ' s):</p>' + turnos\n  + '</div></div>';\nreturn [{ json: { emailVendedor, asunto: '📞 Pide un asesor — ' + nombre, html } }];\n"
+      }
+    },
+    {
+      "id": "44fdaa90-8339-4cbd-bb3b-9a8becadf928",
+      "name": "📧 Avisar al vendedor (pide asesor)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "onError": "continueRegularOutput",
+      "position": [
+        2640,
+        660
+      ],
+      "parameters": {
+        "sendTo": "={{ $json.emailVendedor }}",
+        "subject": "={{ $json.asunto }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TESHSjzjMCpCxBBk",
+          "name": "Gmail account"
+        }
+      },
+      "webhookId": "d6fb6fef-79d4-46ee-bd3e-bdef82b83449"
     }
   ],
   "connections": {
@@ -777,6 +849,11 @@
         [
           {
             "node": "📋 G54: Datos Actuales del Lead (Voice)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "🔀 ¿Pide asesor?",
             "type": "main",
             "index": 0
           }
@@ -931,6 +1008,29 @@
         [
           {
             "node": "🔀 ¿Empresa CRM Correcta?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔀 ¿Pide asesor?": {
+      "main": [
+        [
+          {
+            "node": "🧾 Preparar aviso (pide asesor)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "🧾 Preparar aviso (pide asesor)": {
+      "main": [
+        [
+          {
+            "node": "📧 Avisar al vendedor (pide asesor)",
             "type": "main",
             "index": 0
           }

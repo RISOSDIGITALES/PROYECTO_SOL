@@ -1,0 +1,212 @@
+{
+  "id": "StmltJSMNxXpgb6h",
+  "name": "📞 Marco Voz — Consultar cliente (herramienta VAPI)",
+  "active": true,
+  "updatedAt": "2026-12-28T17:30:10.252Z",
+  "tags": [],
+  "settings": {
+    "errorWorkflow": "CKOju9JVnSMymfKv",
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "91a66728-1f59-412a-a045-f6da512e15f4",
+      "name": "🔔 Webhook herramienta VAPI",
+      "webhookId": "03fb4c24-83fd-4529-b6b9-1df765a0d937",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vapi-marco-cliente",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "5430db33-5075-441d-836b-fd1178db9b1b",
+      "name": "🔒 ¿Llamada autorizada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a3190314-8f59-4e2a-abbd-365d652efa6e",
+              "leftValue": "={{ (() => { const h = $json.headers || {}; const last = String(h['x-forwarded-for'] || '').split(',').pop().trim(); const interna = /^(10\\.|127\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.)/.test(last); const clave = String(h['x-webhook-key'] || ''); return interna || clave === 'REDACTED_N8N_WEBHOOK_KEY'; })() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e317faef-c7e8-4520-901a-f0537d27e672",
+      "name": "🔧 Leer pedido de VAPI",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "// Lee el pedido de herramienta que manda VAPI (tool-calls) y el número de quien llama.\nconst body = $input.first().json.body || {};\nconst msg = body.message || body;\nconst calls = msg.toolCallList || msg.toolCalls || (msg.toolWithToolCallList || []).map(t => t.toolCall) || [];\nconst tc = calls[0] || {};\nconst call = msg.call || {};\nlet tel = String(call.customer?.number || msg.customer?.number || body.customer?.number || '').trim();\nif (tel && !tel.startsWith('+')) tel = '+' + tel.replace(/\\D/g, '');\nreturn [{ json: { toolCallId: tc.id || null, telefono: tel || null } }];\n"
+      }
+    },
+    {
+      "id": "32003f85-be7e-4e09-bb77-2290d8b3e042",
+      "name": "📋 G54: Buscar cliente por número",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "position": [
+        660,
+        -100
+      ],
+      "parameters": {
+        "url": "=https://apigrowth.mdarthurdigital.com/api/n8n/companies/1/wa/leads?phone={{ encodeURIComponent($json.telefono || '') }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer "
+            }
+          ]
+        },
+        "options": {
+          "timeout": 4000
+        }
+      }
+    },
+    {
+      "id": "6e112543-19aa-4c9e-835e-26f40bc9fa91",
+      "name": "🧾 Armar resumen del cliente",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "// 📞 Marco Voz — arma el resumen del cliente para la herramienta de VAPI (DEC28, trato 306: la voz no sabía\n// nada del chat de WhatsApp y le volvió a pedir todos los datos a un cliente que ya tenía su estimado).\n// Sin IA: solo datos de G54. Nunca inventa precios: usa el del cotizador que ya se le dio al cliente.\nconst pedido = $('🔧 Leer pedido de VAPI').first().json;\nlet leads = [];\ntry { leads = $input.first().json.data || []; } catch (e) { leads = []; }\nconst lead = Array.isArray(leads) && leads.length ? leads[0] : null;\n\nlet result;\nif (!pedido.telefono) {\n  result = 'No se pudo leer el número de quien llama. Pide los datos normalmente.';\n} else if (!lead) {\n  result = 'No hay conversaciones anteriores con este número. Es un cliente nuevo: pide los datos normalmente.';\n} else {\n  const d = lead.datos || {};\n  const fmt = v => Number(v).toLocaleString('en-US', { minimumFractionDigits: Number(v) % 1 ? 2 : 0, maximumFractionDigits: 2 });\n  const cant = Math.max(1, parseInt(d.cantidad, 10) || 1);\n  const partes = [];\n  const nombre = d.nombre_cliente || lead.contact_name || '';\n  partes.push(`Cliente: ${nombre || 'sin nombre guardado'}${d.correo_contacto ? ` (correo ${d.correo_contacto})` : ''}.`);\n  const fechaUlt = String(lead.updated_at || '').slice(0, 10);\n  partes.push(`Ya habló con Crating Express${fechaUlt ? ` (último contacto ${fechaUlt})` : ''}.`);\n  if (d.producto || d.medidas) {\n    partes.push(`Pidió cotizar: ${d.producto || 'sin producto'}${d.medidas ? `, medidas ${d.medidas}` : ''}${d.tipo_cajon ? `, tipo ${String(d.tipo_cajon).replace(/_/g, ' ')}` : ''}, cantidad ${cant}${d.fecha ? `, para ${d.fecha}` : ''}.`);\n  }\n  if (Number(d.precio_cotizado) > 0) {\n    const tot = Number(d.precio_cotizado);\n    partes.push(cant > 1\n      ? `Estimado del cotizador ya enviado: $${fmt(tot)} USD en total por ${cant} cajones, es decir $${fmt(Math.round(tot / cant * 100) / 100)} USD cada uno. Si pregunta por uno solo de esas medidas, el estimado es $${fmt(Math.round(tot / cant * 100) / 100)} USD.`\n      : `Estimado del cotizador ya enviado: $${fmt(tot)} USD por 1 cajón.`);\n    partes.push('Es un estimado: el precio final lo confirma un especialista. No calcules ningún otro precio.');\n  }\n  if (d.cotizacion_enviada || d.vendedor_notificado) partes.push('Un especialista ya tiene el caso para mandarle la cotización formal por correo.');\n  const lineas = String(lead.historial || '').split('\\n')\n    .filter(l => /^(Cliente|User):/.test(l) && !/\\[Cliente envi/.test(l))\n    .map(l => l.replace(/^(Cliente|User):\\s*/, '').trim()).filter(Boolean).slice(-4);\n  if (lineas.length) partes.push(`Lo último que dijo: «${lineas.join('» / «')}».`);\n  result = partes.join(' ').slice(0, 1500);\n}\n\nconst toolCallId = pedido.toolCallId || 'sin-id';\nreturn [{ json: { results: [{ toolCallId, result }] } }];\n"
+      }
+    },
+    {
+      "id": "9563674d-9958-4e22-b0ef-8e5e8bce74d2",
+      "name": "✅ Responder a VAPI",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        -100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "0fd54eba-9ba0-422c-9eee-39b4104fef1f",
+      "name": "🚫 Responder 403",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"error\":\"forbidden\"}",
+        "options": {
+          "responseCode": 403
+        }
+      }
+    }
+  ],
+  "connections": {
+    "🔔 Webhook herramienta VAPI": {
+      "main": [
+        [
+          {
+            "node": "🔒 ¿Llamada autorizada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔒 ¿Llamada autorizada?": {
+      "main": [
+        [
+          {
+            "node": "🔧 Leer pedido de VAPI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🚫 Responder 403",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔧 Leer pedido de VAPI": {
+      "main": [
+        [
+          {
+            "node": "📋 G54: Buscar cliente por número",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📋 G54: Buscar cliente por número": {
+      "main": [
+        [
+          {
+            "node": "🧾 Armar resumen del cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Armar resumen del cliente": {
+      "main": [
+        [
+          {
+            "node": "✅ Responder a VAPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
