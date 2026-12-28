@@ -1,0 +1,204 @@
+{
+  "id": "zqzY6UDzgefWGkhv",
+  "name": "📧 Marco — Aviso único al vendedor",
+  "active": false,
+  "updatedAt": "2026-12-28T20:55:46.240Z",
+  "tags": [],
+  "settings": {
+    "errorWorkflow": "CKOju9JVnSMymfKv",
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "0d58b935-dc28-4d92-b809-da0e25251b99",
+      "name": "📥 Recibir pedido de aviso",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "06033bfa-4515-4f55-a8e6-b1c6038748b3",
+      "name": "🧾 Armar aviso único",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Why Code: arma un solo correo con todo el caso (datos, estimado, descuento, preguntas, fotos adjuntas,\n// conversación y enlaces). DEC28 (trato 306): el vendedor recibió 3 correos de la misma clienta en 4 minutos.\n// Lee todo de G54 al momento de enviar, así que siempre manda lo último que Marco guardó.\nconst inp = $input.first().json;\nconst telefono = String(inp.telefono || '').replace(/^\\+/, '');\nconst motivo = inp.motivo || (inp.tipoAccion === 'aviso_pendiente' ? 'fallback' : 'acepto');\nconst G = 'https://apigrowth.mdarthurdigital.com';\nconst AG = 'Bearer REDACTED_G54_AGENT_TOKEN';\nconst http = (o) => this.helpers.httpRequest(Object.assign({ json: true, timeout: 20000 }, o));\n\nlet lead = null;\ntry {\n  const r = await http({ url: G + '/api/n8n/companies/1/wa/leads?phone=' + encodeURIComponent('+' + telefono), headers: { Authorization: 'Bearer ' } });\n  lead = (r.data || [])[0] || null;\n} catch (e) {}\nconst dc = (lead && lead.datos) || {};\nconst av = dc.aviso || {};\nlet emailVendedor = 'risosadmi@gmail.com';\ntry {\n  const e = await http({ url: G + '/api/n8n/companies/1', headers: { Authorization: 'Bearer ' } });\n  const em = ((e.data || e).emails || [])[0];\n  if (em) emailVendedor = em;\n} catch (e) {}\n\n// Fotos y documentos: se descargan de WhatsApp y van adjuntos (WhatsApp los borra a los 30 días).\nconst archivos = (av.archivos || []).slice(0, 10);\nconst binary = {};\nconst adjuntos = [];\nconst estadoArchivo = {};\nif (archivos.length && !telefono.startsWith('tg_')) {\n  let token = null;\n  try {\n    const c = await http({ url: G + '/api/agent/wa/empresa-by-phone/1083260611538246', headers: { Authorization: AG } });\n    token = c.wa_access_token || (c.data && c.data.wa_access_token) || null;\n  } catch (e) {}\n  for (let i = 0; i < archivos.length; i++) {\n    const a = archivos[i];\n    if (!token || !a.id) { estadoArchivo[i] = 'no se pudo descargar'; continue; }\n    try {\n      const meta = await http({ url: 'https://graph.facebook.com/v18.0/' + a.id, headers: { Authorization: 'Bearer ' + token } });\n      const buf = await this.helpers.httpRequest({ url: meta.url, headers: { Authorization: 'Bearer ' + token }, encoding: 'arraybuffer', timeout: 30000 });\n      const mime = meta.mime_type || a.mime || 'application/octet-stream';\n      const ext = (mime.split('/')[1] || 'bin').split(';')[0].replace('jpeg', 'jpg');\n      const key = 'adjunto_' + i;\n      binary[key] = await this.helpers.prepareBinaryData(Buffer.from(buf), `${a.tipo === 'image' ? 'foto' : 'archivo'}-${i + 1}.${ext}`, mime);\n      adjuntos.push(key);\n      estadoArchivo[i] = 'adjunta';\n    } catch (e) { estadoArchivo[i] = 'no se pudo descargar'; }\n  }\n}\n\nconst esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst fmt = v => Number(v).toLocaleString('en-US', { minimumFractionDigits: Number(v) % 1 ? 2 : 0, maximumFractionDigits: 2 });\nconst nombre = dc.nombre_cliente || (lead && lead.contact_name) || ('+' + telefono);\nconst cant = Math.max(1, parseInt(dc.cantidad, 10) || 1);\nconst precio = Number(dc.precio_cotizado) || 0;\nconst tipos = { cajones_cerrados: 'Cajón cerrado', jaulas: 'Jaula', palets_medida: 'Palet a medida', cunas: 'Cuna', plataformas_contenedor: 'Plataforma para contenedor', embalaje_ferias: 'Embalaje para ferias', mayor: 'Al por mayor' };\nconst preguntas = (av.preguntas || []).filter(p => p && p.texto);\n\n// Qué tiene que hacer el vendedor\nconst motivos = [];\nif (motivo === 'consulta') motivos.push('💬 Hizo una consulta que Marco no supo contestar: respóndele.');\nif (av.acepto || motivo === 'acepto') motivos.push('🔥 Aceptó el estimado y pide la cotización formal por correo.');\nif (dc.precio_revision || motivo === 'precio_revision') motivos.push('🧮 El cotizador no pudo calcular estas medidas: hay que calcular el precio.');\nif (cant >= 2 && precio) motivos.push(`💲 Pide ${cant} unidades: decide el descuento por volumen (Marco le dio el precio de lista).`);\nif (preguntas.length && motivo !== 'consulta') motivos.push(`❓ Dejó ${preguntas.length === 1 ? 'una pregunta' : preguntas.length + ' preguntas'} que Marco no supo contestar.`);\nif (motivo === 'fallback') motivos.push('⏳ Dejó de escribir antes de terminar: este es todo lo que alcanzó a mandar.');\n\nconst fila = (i, k, v) => v ? `<tr><td style=\"padding:7px 0;border-bottom:1px solid #e5e7eb;width:24px;vertical-align:top\">${i}</td><td style=\"padding:7px 8px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-size:13px;width:110px;vertical-align:top\">${k}</td><td style=\"padding:7px 0;border-bottom:1px solid #e5e7eb;font-size:14px;color:#111827\">${v}</td></tr>` : '';\nconst filas = [\n  fila('👤', 'Cliente', esc(nombre) + (dc.empresa ? ' · ' + esc(dc.empresa) : '')),\n  fila('📞', 'WhatsApp', telefono.startsWith('tg_') ? 'Telegram' : '+' + esc(telefono)),\n  fila('✉️', 'Correo', esc(dc.correo_contacto)),\n  fila('📦', 'Producto', esc(dc.producto)),\n  fila('📐', 'Medidas', esc(dc.medidas)),\n  fila('🧱', 'Tipo', esc(tipos[dc.tipo_cajon] || dc.tipo_cajon)),\n  fila('🔢', 'Cantidad', dc.producto ? String(cant) : ''),\n  fila('🛡', 'Protección', dc.proteccion_extra === true || dc.proteccion_extra === 'true' ? 'Sí' + (dc.tipo_proteccion ? ' · ' + esc(dc.tipo_proteccion) : '') : (dc.proteccion_extra === false || dc.proteccion_extra === 'false' ? 'No' : '')),\n  fila('🗓', 'Para', esc(dc.fecha)),\n  fila('💵', 'Estimado', precio ? `$${fmt(precio)} USD${cant > 1 ? ` por ${cant} ($${fmt(Math.round(precio / cant * 100) / 100)} c/u)` : ''}` : ''),\n  fila('🧭', 'Nos conoció por', esc(dc.como_nos_conocio)),\n].join('');\n\nconst bloqueArchivos = archivos.length\n  ? `<h3 style=\"font-size:15px;margin:18px 0 6px\">📎 Fotos y archivos (${archivos.length})</h3>` + archivos.map((a, i) =>\n      `<p style=\"margin:4px 0;font-size:13px\"><b>${a.tipo === 'image' ? 'Foto' : 'Archivo'} ${i + 1}</b> (${estadoArchivo[i] || 'no adjunta'}): ${esc(a.desc || 'sin descripción')}</p>`).join('')\n  : '<p style=\"margin:14px 0 0;font-size:13px;color:#6b7280\">📎 No mandó fotos.</p>';\nconst bloquePreguntas = preguntas.length\n  ? '<h3 style=\"font-size:15px;margin:18px 0 6px\">❓ Preguntas sin contestar</h3>' + preguntas.map(p => `<p style=\"margin:4px 0;font-size:14px\">• ${esc(p.texto)}</p>`).join('')\n  : '';\nconst lineas = String((lead && lead.historial) || '').split('\\n').filter(Boolean).slice(-40);\nconst bloqueChat = lineas.length\n  ? '<h3 style=\"font-size:15px;margin:18px 0 6px\">🗨️ Conversación</h3><div style=\"background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:8px 12px\">' + lineas.map(l => {\n      const m = l.match(/^(Cliente|User|Marco|Bot|AI|Agente|Asistente)\\s*:\\s*(.*)$/i);\n      const quien = m ? (/^(cliente|user)$/i.test(m[1]) ? 'Cliente' : 'Marco') : '';\n      return `<p style=\"margin:3px 0;font-size:13px;color:${quien === 'Marco' ? '#6b7280' : '#111827'}\">${quien ? '<b>' + quien + ':</b> ' : ''}${esc(m ? m[2] : l)}</p>`;\n    }).join('') + '</div>'\n  : '';\nconst boton = (url, txt, color) => `<a href=\"${url}\" style=\"display:inline-block;background:${color};color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:700;font-size:14px;margin:0 8px 8px 0\">${txt}</a>`;\nconst botones = (telefono.startsWith('tg_') ? '' : boton('https://wa.me/' + telefono, 'Escribirle por WhatsApp', '#16a34a'))\n  + boton('https://growth.mdarthurdigital.com/admin/ventas/whatsapp', 'Ver la conversación en G54', '#1f2937')\n  + boton('https://growth.mdarthurdigital.com/admin/ventas/crm', 'Ver el trato en el CRM', '#4b5563');\nconst titulo = motivo === 'consulta' ? '💬 Consulta sin respuesta' : (motivo === 'fallback' ? '⏳ Caso pendiente' : (motivo === 'precio_revision' ? '🧮 Precio a calcular' : '🔥 Pedido listo para cotizar'));\nconst html = `<div style=\"font-family:Arial,sans-serif;max-width:600px;margin:0 auto\">`\n  + `<div style=\"background:#b91c1c;color:#fff;padding:14px 16px;border-radius:8px 8px 0 0;font-size:17px;font-weight:700\">${titulo} — ${esc(nombre)}</div>`\n  + `<div style=\"border:1px solid #e5e7eb;border-top:0;padding:14px 16px;border-radius:0 0 8px 8px\">`\n  + (motivos.length ? `<div style=\"background:#fff7ed;border:1px solid #fdba74;border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:14px;color:#7c2d12\">${motivos.map(esc).join('<br>')}</div>` : '')\n  + `<table style=\"width:100%;border-collapse:collapse\">${filas}</table>`\n  + bloquePreguntas + bloqueArchivos\n  + `<div style=\"margin:16px 0 4px\">${botones}</div>`\n  + `<p style=\"margin:0 0 8px;font-size:12px;color:#9ca3af\">En G54, busca a ${esc(nombre)} en la lista de WhatsApp (todavía no hay enlace directo a cada conversación).</p>`\n  + bloqueChat\n  + `</div></div>`;\nconst extraAsunto = (cant >= 2 && precio && motivo !== 'consulta') ? ` · 💲 ${cant} unidades` : '';\nreturn [{ json: { telefono, motivo, emailVendedor, asunto: `${titulo} — ${nombre}${extraAsunto}`, html, adjuntos: adjuntos.join(','), hayAdjuntos: adjuntos.length > 0, dc, motivos }, binary }];\n"
+      }
+    },
+    {
+      "id": "8c0101c8-e506-4859-adeb-28657a9f3e45",
+      "name": "🔀 ¿Lleva adjuntos?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "3d58fc57-5fd7-4cb3-aaa1-109c1c276316",
+              "leftValue": "={{ $json.hayAdjuntos }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "358ebd85-f7da-4a85-8338-0940ac3b8bb5",
+      "name": "📧 Enviar con adjuntos",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        -100
+      ],
+      "parameters": {
+        "sendTo": "={{ $json.emailVendedor }}",
+        "subject": "={{ $json.asunto }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "={{ $json.adjuntos }}"
+              }
+            ]
+          }
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TESHSjzjMCpCxBBk",
+          "name": "Gmail account"
+        }
+      },
+      "webhookId": "788e038b-7038-444d-a1c3-353cd881e635"
+    },
+    {
+      "id": "852f95c6-59aa-414e-a343-2c421b36e36b",
+      "name": "📧 Enviar sin adjuntos",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        100
+      ],
+      "parameters": {
+        "sendTo": "={{ $json.emailVendedor }}",
+        "subject": "={{ $json.asunto }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TESHSjzjMCpCxBBk",
+          "name": "Gmail account"
+        }
+      },
+      "webhookId": "d29fabc5-e013-4791-a136-655e7401d312"
+    },
+    {
+      "id": "adccd0ed-1e66-481d-b15d-8308880baab5",
+      "name": "💾 Marcar aviso enviado (G54)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Why Code: deja anotado en G54 que el aviso ya salió (para que el respaldo de cada hora no lo repita)\n// y suma una línea en la conversación. Lee de nuevo los datos para no pisar lo que Marco haya guardado mientras tanto.\nconst a = $('🧾 Armar aviso único').first().json;\nconst G = 'https://apigrowth.mdarthurdigital.com';\nconst http = (o) => this.helpers.httpRequest(Object.assign({ json: true, timeout: 20000 }, o));\nlet dc = a.dc || {};\ntry {\n  const r = await http({ url: G + '/api/n8n/companies/1/wa/leads?phone=' + encodeURIComponent('+' + a.telefono), headers: { Authorization: 'Bearer ' } });\n  const l = (r.data || [])[0];\n  if (l && l.datos) dc = l.datos;\n} catch (e) {}\nconst av = { ...(dc.aviso || {}) };\nconst ahora = new Date().toISOString();\nav.estado = 'enviado';\nav.enviado_en = ahora;\nav.preguntas_enviadas = [...(av.preguntas_enviadas || []), ...(av.preguntas || [])];\nav.preguntas = [];\nconst nuevo = { ...dc, aviso: av };\nif (a.motivo === 'fallback' && av.acepto) nuevo.vendedor_notificado = true;\ntry {\n  await http({ method: 'POST', url: G + '/api/agent/whatsapp/inbound', headers: { Authorization: 'Bearer REDACTED_G54_AGENT_TOKEN', 'Content-Type': 'application/json' },\n    body: { empresa_id: 1, phone: '+' + a.telefono, canal: String(a.telefono).startsWith('tg_') ? 'telegram' : 'whatsapp', datos_calificacion: nuevo,\n      messages: [{ rol: 'sys', contenido: '📧 Aviso enviado al vendedor: ' + (a.motivos || []).join(' ') }] } });\n} catch (e) {}\nreturn [{ json: { ok: true, telefono: a.telefono, motivo: a.motivo } }];\n"
+      }
+    }
+  ],
+  "connections": {
+    "📥 Recibir pedido de aviso": {
+      "main": [
+        [
+          {
+            "node": "🧾 Armar aviso único",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Armar aviso único": {
+      "main": [
+        [
+          {
+            "node": "🔀 ¿Lleva adjuntos?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔀 ¿Lleva adjuntos?": {
+      "main": [
+        [
+          {
+            "node": "📧 Enviar con adjuntos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "📧 Enviar sin adjuntos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📧 Enviar con adjuntos": {
+      "main": [
+        [
+          {
+            "node": "💾 Marcar aviso enviado (G54)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📧 Enviar sin adjuntos": {
+      "main": [
+        [
+          {
+            "node": "💾 Marcar aviso enviado (G54)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
