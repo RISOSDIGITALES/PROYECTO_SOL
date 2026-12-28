@@ -155,14 +155,15 @@
 <div class="header">
   <div class="header-inner">
     <div class="header-label">G54 Platform — Documento maestro para Walter</div>
-    <h1>Éxodo — Pendientes para el ingeniero · <span>al día DEC-11-2026</span></h1>
+    <h1>Éxodo — Pendientes para el ingeniero · <span>al día DEC-28-2026</span></h1>
     <p>Este enlace es fijo: siempre muestra la versión al día, no hace falta pedir uno nuevo. Este documento lista los pedidos abiertos por área — el historial de qué se confirmó resuelto y cuándo está abajo, plegado.</p>
     <div class="header-meta">
-      <div class="meta-item"><div class="dot"></div> 21 pedidos activos</div>
+      <div class="meta-item"><div class="dot"></div> 26 pedidos activos</div>
     </div>
     <details class="header-updates">
-      <summary>Historial de actualizaciones (53 entradas)</summary>
+      <summary>Historial de actualizaciones (54 entradas)</summary>
       <ul>
+        <li><strong class="upd-date">DEC28:</strong> <strong>5 pedidos nuevos en Conversaciones y CRM</strong>, después del primer cliente real que escribió y llamó a Marco: ver las fotos que manda el cliente (grandes, con zoom, para descargar y enviar por correo), ver la conversación en grande, un enlace directo a cada conversación para el correo al vendedor, las llamadas por turnos y con la grabación, y el trato del CRM con la cotización a la vista. Quedan 26 pedidos.</li>
         <li><strong class="upd-date">12-dic:</strong> TikTok: Content AI ya manda <code>copy_tiktok</code> en los posts de TikTok; se pide guardarlo y mostrarlo en el Editor. Siguen 21 pedidos.</li>
         <li><strong class="upd-date">11-dic:</strong> TikTok: el flujo de n8n ya está encendido, y se suma mostrar las métricas de TikTok en el panel, junto a las otras redes. Siguen 21 pedidos.</li>
         <li><strong class="upd-date">5-dic:</strong> <strong>1 pedido nuevo en Backend:</strong> el origen <code>telefono</code> en los tratos del CRM, para contar aparte las llamadas de Marco, y que al actualizar un trato se conserven su origen y sus etiquetas. Quedan 21 pedidos.</li>
@@ -226,6 +227,112 @@
 </div>
 
 <div class="container">
+
+  <!-- ============ CONVERSACIONES Y CRM — PRIMER CLIENTE REAL ============ -->
+  <div class="cat-header">
+    <span class="cat-icon">💬</span>
+    <span class="cat-title">Conversaciones y CRM — lo que mostró el primer cliente real (DEC28)</span>
+  </div>
+  <p class="item-why" style="margin-bottom:14px;"><strong>Contexto:</strong> el DEC28 una compradora de una empresa de Ecuador escribió por WhatsApp a Marco (Crating Express), mandó 7 fotos (la carga, una ficha con medidas y una foto de ejemplo), recibió un estimado y después llamó por teléfono para aclarar el precio. Es el trato 306 del CRM. Al revisarlo en el panel salieron estos 5 pedidos: el vendedor tiene que poder ver lo que mandó el cliente y retomar la conversación sin perder tiempo.</p>
+
+  <div class="item-card">
+    <div class="item-header">
+      <div><div class="item-title">Mostrar las fotos y archivos que manda el cliente, no solo su descripción</div><div class="item-where">Panel › WhatsApp › Conversación · <code>POST /api/agent/whatsapp/inbound</code></div></div>
+      <span class="badge nuevo">Nuevo · DEC28</span>
+    </div>
+    <div class="item-body">
+      <p class="item-why"><strong>Qué pasa:</strong> cuando el cliente manda una foto, en la conversación aparece un bloque largo de texto («[Cliente envió imagen] [Imagen recibida]: La imagen muestra…»), que es la descripción que arma la IA para Marco. El vendedor no ve la foto, y una foto con una ficha de medidas o un ejemplo de lo que quiere el cliente vale más que la descripción.</p>
+      <p class="item-why"><strong>Pedido:</strong></p>
+      <ol class="item-why">
+        <li>Aceptar en cada mensaje de <code>messages</code> los campos <code>tipo</code> (<code>texto</code>, <code>imagen</code>, <code>documento</code>, <code>audio</code>, <code>video</code>), <code>media_id</code>, <code>mime_type</code>, <code>nombre_archivo</code> y <code>descripcion_ia</code>.</li>
+        <li>Al recibir un mensaje con <code>media_id</code>, descargar el archivo de WhatsApp con el token de la empresa (<code>GET https://graph.facebook.com/v21.0/{media_id}</code> → <code>url</code> → descarga) y guardarlo en G54: WhatsApp borra los archivos a los 30 días.</li>
+        <li>En la conversación, mostrar la foto como miniatura dentro de la burbuja, y la descripción de la IA plegada debajo («Ver lo que entendió Marco»).</li>
+        <li>Al hacer clic en la miniatura: verla grande, con zoom, pasar a la foto anterior o siguiente de la misma conversación, descargarla y enviarla por correo (al vendedor o a otra dirección).</li>
+        <li>Lo mismo para PDF, Word y Excel: ícono con el nombre del archivo, abrir y descargar.</li>
+      </ol>
+      <p class="item-why">Apenas esté la ruta, Marco empieza a mandar estos campos en cada mensaje con archivo.</p>
+      <p class="item-why"><strong>Cómo se prueba:</strong> mandar una foto al WhatsApp de Crating Express; en la conversación del panel se ve la miniatura, se abre grande, se hace zoom, se descarga y se envía por correo. A los 31 días la foto se sigue viendo.</p>
+    </div>
+  </div>
+
+  <div class="item-card">
+    <div class="item-header">
+      <div><div class="item-title">Ver la conversación en grande</div><div class="item-where">Panel › WhatsApp › Conversación activa</div></div>
+      <span class="badge nuevo">Nuevo · DEC28</span>
+    </div>
+    <div class="item-body">
+      <p class="item-why"><strong>Qué pasa:</strong> la ventana de «Conversación activa» es chica; con 40 mensajes y 7 fotos hay que bajar mucho para leerla, y una llamada entera queda en una sola burbuja.</p>
+      <p class="item-why"><strong>Pedido:</strong></p>
+      <ol class="item-why">
+        <li>Un botón para abrir la conversación en grande: a pantalla completa o en una ventana flotante que se pueda mover y cerrar, sin salir de la pantalla donde se está.</li>
+        <li>En esa vista: fecha y hora de cada mensaje, separador por día, buscar dentro de la conversación y la opción de responder (igual que hoy).</li>
+        <li>Al lado o arriba, los datos del trato del CRM (ver el pedido del trato, abajo), para no cambiar de pantalla.</li>
+      </ol>
+      <p class="item-why"><strong>Cómo se prueba:</strong> abrir la conversación del trato 306 en grande, leerla completa con sus fotos y responder desde ahí.</p>
+    </div>
+  </div>
+
+  <div class="item-card">
+    <div class="item-header">
+      <div><div class="item-title">Enlace directo a cada conversación, para el correo al vendedor</div><div class="item-where">Panel · <code>POST /api/agent/whatsapp/inbound</code> (respuesta)</div></div>
+      <span class="badge nuevo">Nuevo · DEC28</span>
+    </div>
+    <div class="item-body">
+      <p class="item-why"><strong>Qué pasa:</strong> cuando un cliente acepta la cotización, Marco le manda un correo al vendedor con los datos y un botón para escribirle por WhatsApp. El vendedor no tiene cómo abrir la conversación completa en G54 desde ese correo: tiene que entrar al panel y buscarla.</p>
+      <p class="item-why"><strong>Pedido:</strong></p>
+      <ol class="item-why">
+        <li>Una dirección fija por conversación que la abra directo en el panel (por ejemplo, <code>https://growth.mdarthurdigital.com/admin/whatsapp/{id}</code>), y otra por trato del CRM. Si no hay sesión, pide entrar y después lleva a la conversación.</li>
+        <li>Que la respuesta de <code>POST /api/agent/whatsapp/inbound</code> devuelva <code>conversation_id</code>, <code>deal_id</code> y esas dos direcciones (<code>conversation_url</code>, <code>deal_url</code>).</li>
+      </ol>
+      <p class="item-why">Con eso, el correo al vendedor suma el botón «Ver la conversación en G54», junto al de WhatsApp.</p>
+      <p class="item-why"><strong>Cómo se prueba:</strong> llamar a <code>inbound</code> con un mensaje de prueba, abrir la <code>conversation_url</code> que devuelve, con y sin sesión, y llegar a esa conversación.</p>
+    </div>
+  </div>
+
+  <div class="item-card">
+    <div class="item-header">
+      <div><div class="item-title">Las llamadas de Marco, por turnos y con la grabación</div><div class="item-where">Panel › WhatsApp › Conversación · <code>POST /api/agent/whatsapp/inbound</code></div></div>
+      <span class="badge nuevo">Nuevo · DEC28</span>
+    </div>
+    <div class="item-body">
+      <p class="item-why"><strong>Qué pasa:</strong> la llamada del DEC28 (2 minutos) entró a la conversación como un solo mensaje con todo el texto («AI: … Usuario: … AI: …»). Se lee mal y no se puede escuchar.</p>
+      <p class="item-why"><strong>Pedido:</strong></p>
+      <ol class="item-why">
+        <li>Aceptar en <code>inbound</code> un bloque de llamada: <code>canal: "llamada"</code>, <code>duracion_seg</code>, <code>grabacion_url</code>, <code>resumen</code> y los turnos en <code>messages</code> (cliente y Marco, cada uno con su hora).</li>
+        <li>Guardar la grabación en G54 al recibirla (la dirección que da el proveedor de voz vence).</li>
+        <li>En la conversación, mostrarla como un bloque «📞 Llamada · 2 min», con el resumen, un reproductor y los turnos plegados, en el mismo hilo que los mensajes de WhatsApp de ese número.</li>
+      </ol>
+      <p class="item-why">Apenas esté, el agente de voz manda la llamada en este formato.</p>
+      <p class="item-why"><strong>Cómo se prueba:</strong> mandar una llamada de prueba a <code>inbound</code>; se ve el bloque, suena la grabación y los turnos se leen por separado.</p>
+    </div>
+  </div>
+
+  <div class="item-card">
+    <div class="item-header">
+      <div><div class="item-title">El trato del CRM, con la cotización a la vista</div><div class="item-where">Panel › CRM › Trato · <code>POST /api/agent/crm/leads</code></div></div>
+      <span class="badge nuevo">Nuevo · DEC28</span>
+    </div>
+    <div class="item-body">
+      <p class="item-why"><strong>Qué pasa:</strong> el trato 306 dice «Martínez», etapa «Nuevo», $897 y la nota «Lead generado/actualizado por Marco (WhatsApp CE)». No dice qué quiere el cliente, cuánto, ni qué falta para cerrar. El vendedor tiene que leer toda la conversación para saberlo.</p>
+      <p class="item-why"><strong>Así debería verse (con los datos reales del trato 306):</strong></p>
+      <ul class="item-why">
+        <li><strong>Contacto:</strong> Joselyn Ortiz · Compras, PUBLIMAGIC (Ecuador) · compras@publimagic.com.ec · +593 96 268 5303</li>
+        <li><strong>Pide:</strong> 1 cajón cerrado de madera para 2 plataformas hidráulicas de camión · 96 × 58 × 45 in · la carga está en la bodega de DSV en Miami · para entre el 28 y el 29</li>
+        <li><strong>Estimado:</strong> $448,50 por cajón (cotizador) · el cliente también preguntó por solo la base (palet a medida)</li>
+        <li><strong>Fotos:</strong> las 7 que mandó, en miniatura</li>
+        <li><strong>Próximo paso:</strong> mandar la cotización formal por correo y confirmar si va en un cajón o solo con la base · el cliente pidió hablar con un asesor</li>
+        <li><strong>Canales:</strong> WhatsApp (DEC28, 14:42) y llamada (DEC28, 15:36), con los enlaces a cada uno</li>
+      </ul>
+      <p class="item-why"><strong>Pedido:</strong></p>
+      <ol class="item-why">
+        <li>Aceptar en <code>POST /api/agent/crm/leads</code> un objeto <code>cotizacion</code> (<code>producto</code>, <code>tipo_caja</code>, <code>cantidad</code>, <code>largo</code>, <code>ancho</code>, <code>alto</code>, <code>unidad</code>, <code>precio_unitario</code>, <code>precio_total</code>, <code>fecha_requerida</code>, <code>ubicacion_carga</code>) y los campos <code>resumen</code> y <code>proximo_paso</code>.</li>
+        <li>En la ficha del trato, mostrar esos datos arriba, en el orden de la lista de arriba, con las fotos de la conversación y los enlaces a la conversación y a la llamada.</li>
+        <li>En la tarjeta del tablero, debajo del nombre: producto, cantidad y precio total.</li>
+      </ol>
+      <p class="item-why">La empresa del contacto ya está pedida aparte (pedido del 29-oct, «que los datos del CRM sean confiables»). Apenas esté la ruta, Marco y el agente de voz mandan estos datos y mueven el trato de etapa: «Propuesta» cuando sale el estimado y «Negociación» cuando el cliente pide el asesor.</p>
+      <p class="item-why"><strong>Cómo se prueba:</strong> mandar un trato de prueba con <code>cotizacion</code>, <code>resumen</code> y <code>proximo_paso</code>; la ficha y la tarjeta los muestran.</p>
+    </div>
+  </div>
 
   <!-- ============ MÉTRICAS RRSS — REGRESIÓN ============ -->
   <div class="cat-header">
