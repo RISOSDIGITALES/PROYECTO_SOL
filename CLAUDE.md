@@ -657,6 +657,16 @@ El reporte se escribe en primera persona, en tono conversacional, siguiendo el o
 
 ---
 
+### 2026-12-28 (Lunes)
+
+Arranqué con la rutina: cero errores en los agentes y, en los comentarios del DEC24, Don Marc aprobó la prueba de la skill de activos y decidió dos de las seis políticas: el cambio de dueño del Workspace no es prioridad y LastPass no se paga. Ajusté la skill a eso (versión 0.3.2, con una bóveda gratis) y me puse al día con un resumen de toda la semana.
+
+Después llegó lo más importante del día: el primer cliente real de punta a punta con Marco, una compradora de PUBLIMAGIC (Ecuador) que escribió por WhatsApp con siete fotos, recibió un estimado de $897 por dos cajones y llamó para aclarar el precio. Analicé la conversación paso a paso y encontré varias fallas: Marco le dijo que eran $897 por unidad cuando son $448,50 cada uno, contestó dos veces mensajes que Meta reenviaba, algunas fotos cayeron como «estado del pedido» y, por teléfono, la voz no sabía nada del chat, se presentaba en cada turno, se despidió en inglés y dictó mal el WhatsApp. Sumé al Éxodo cinco pedidos nuevos para el ingeniero (fotos que se puedan ver en grande y descargar, la conversación en grande, el enlace directo desde el correo, las llamadas por turnos y cómo debe verse el trato en el CRM) y corregí a Marco por WhatsApp: ahora responde a Meta al instante, recotiza si el cliente cambia la cantidad y muestra el precio por unidad. Lo mismo de responder a Meta al instante lo pasé al motor de ventas de G54.
+
+Con la voz dejé lista la parte de n8n (Marco puede consultar lo que ya habló el cliente y avisa al vendedor si piden un asesor), pero las instrucciones nuevas en VAPI esperan una clave nueva, porque la actual da error. Por último, como la misma clienta generó tres correos al vendedor en cuatro minutos, rehice el aviso: Marco junta todo mientras la cotización está abierta, pide fotos si no hay y manda un solo correo con los datos, el estimado, el descuento, las preguntas pendientes, las fotos adjuntas y los enlaces a WhatsApp y G54. Lo probé en local; falta verlo con el próximo cliente real. Todo quedó subido.
+
+---
+
 ### 2026-12-24 (Jueves)
 
 Arranqué con la rutina: cero errores en los agentes; las ejecuciones de Marco eran solo su revisión de cada hora. En los comentarios del DEC23, Don Marc aprobó todo lo de Paperclip y el plan de activos de Crating Express, y me avisó que todavía está subiendo los detalles de MDA, WaltD, ISX y RISOS, y que está disponible para aclarar lo que haga falta.
@@ -677,13 +687,4 @@ Con la exportación nueva de Notion, que suma la guía para diseñar automatizac
 
 ---
 
-### 2026-12-22 (Martes)
-
-Arranqué con la rutina: cero errores y los comentarios de Don Marc del DEC21. Después hice un examen completo: n8n sin un solo error en 30 días y Bubble sin nada pendiente que se pueda hacer gratis; lo único raro es que Marco no recibió mensajes de WhatsApp en dos semanas y que en redes no publicamos desde el DEC04. Con lo que acordamos en la reunión, cambié la respuesta sobre la entrega el mismo día por el texto del correo de Lea: «Con la confirmación (el pago), la orden se entrega usualmente al día siguiente o lo más pronto posible». Lo pasé también a la propuesta de valor, la descripción, el objetivo, la estrategia de redes y las instrucciones del chat de Crating Express, para que todo diga lo mismo, y probé que el control sigue frenando promesas como «garantizamos la entrega al día siguiente».
-
-Después armé la skill de Digital Asset Management. La primera versión revisaba los activos que ya existen, pero al leer las páginas de Paperclip vi que lo que Don Marc diseñó es un planificador: recibe 9 datos del negocio y arma el plan de activos en tres prioridades, con el checklist para WaltD. La rehice así y la probé con Crating Express y Orison usando un agente aparte, que encontró 10 huecos que ya corregí; para la prueba real me faltan 6 datos de CE. También averigüé lo del caza fallas: la skill más famosa es de seguridad ofensiva y no nos sirve, y para revisar nuestro código ya tenemos la de Claude.
-
-Por último, con el contexto de Paperclip armé el paquete de MDA-Ops para que Walter lo cargue en Contabo: las Reglas de MDA, el Asistente de Dirección, el Preparador Legal y el agente de Activos Digitales, con el formato que pide Paperclip. Lo dejé fuera de GitHub porque tiene datos internos. Intenté levantar Paperclip en mi PC para probar el paquete, pero no arranca desde una ventana de administrador; mañana lo pruebo desde una PowerShell normal. Todo quedó subido.
-
----
 
