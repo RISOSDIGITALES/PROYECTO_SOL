@@ -97,7 +97,7 @@ Lo ya hecho o descartado de esta lista (y el detalle del sitio de CE, dado por t
 
 *Simulación del sitio de CE (5-dic, ítem 766):* https://claude.ai/artifact/44WwydED1EhbzJtvRZ7DU1 — 38 hallazgos; Don Marc pidió (5-dic) resolver lo posible (punto 4h).
 
-*Éxodo vigente (enlace fijo, volver a publicar en este mismo enlace con cada cambio):* https://claude.ai/artifact/PCmGqdkWUMXEFXqvNCUjTr
+*Éxodo vigente (enlace fijo, volver a publicar en este mismo enlace con cada cambio):* https://claude.ai/artifact/PCmGqdkWUMXEFXqvNCUjTr (privado, solo la usuaria). **Para el ingeniero, en línea y sin iniciar sesión (29-dic): https://exodo-g54.netlify.app** — con cada cambio al Éxodo, correr también `python PROYECTO-SOL/scripts/publicar-exodo.py`.
 
 *Lista para tachar de las tareas del ingeniero:* https://claude.ai/artifact/7SCtd5Eqqubm8CX5PA2unS
 
