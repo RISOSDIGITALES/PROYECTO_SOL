@@ -661,6 +661,16 @@ El reporte se escribe en primera persona, en tono conversacional, siguiendo el o
 
 ---
 
+### 2026-12-29 (Martes)
+
+Arranqué con la rutina: cero errores en los agentes y, en los comentarios del DEC28, Don Marc vio lo positivo del primer cliente real de Marco, pidió que mientras probamos al cliente le llegue un estimado y no una cotización, y quiso ver el Motor de Ventas de G54. Con eso ajusté a Marco: si el cliente cambia el tipo de cajón después del estimado, vuelve a calcular (en el caso de PUBLIMAGIC, solo la base daba $270 y no $897); el aviso al vendedor ahora lleva el logo y el nombre de Crating Express, dice «estimado por confirmar» y ya no habla de cotización ni de G54, y el descuento solo se menciona si el cliente pregunta. También le enseñé qué hacer cuando piden un tipo de cajón que no estimamos: le da las opciones, pide detalle y fotos y lo pasa al vendedor como pedido especial; probé el correo con fotos reales y llegaron las tres adjuntas.
+
+Con el Motor de Ventas hubo una confusión: armé una página sobre el agente de chat, pero lo que Don Marc quiere ver es el CRM del panel de G54, así que eso se lo muestro yo directamente; su pregunta de por qué «G54 cotiza» también ya la respondí. Después entré a la automatización de MDA con lo que bajé de Notion: los seis procesos elegidos, sus fichas y el catálogo de WaltD. Decidí empezar por DGO-01, el registro de activos, porque es la base que usan los demás, incluido DGO-13 de Google Business Profile, que Don Marc anotó para empezar; además, DGO-11 ya está casi hecho con la skill de activos. Me queda definir dónde vive el inventario (una hoja de Google o una base de datos) y qué es exactamente AGS, que el catálogo nombra como lo que supervisa todo.
+
+Entre lo demás, ordené la lista de reservas de Expedia del 16 al 30 de diciembre para el counter. Mañana sigo con la especificación de DGO-01, con Crating Express como primer caso. Todo quedó subido.
+
+---
+
 ### 2026-12-28 (Lunes)
 
 Arranqué con la rutina: cero errores en los agentes y, en los comentarios del DEC24, Don Marc aprobó la prueba de la skill de activos y decidió dos de las seis políticas: el cambio de dueño del Workspace no es prioridad y LastPass no se paga. Ajusté la skill a eso (versión 0.3.2, con una bóveda gratis) y me puse al día con un resumen de toda la semana.
@@ -678,17 +688,3 @@ Arranqué con la rutina: cero errores en los agentes; las ejecuciones de Marco e
 Después volví a probar la skill de activos, como me había quedado pendiente. La probé en dos rondas con un agente aparte que no veía mis conclusiones, con Crating Express y con un cliente inventado de Growth54, un lavado de autos a domicilio en Orlando. La primera ronda encontró 21 huecos: con los mismos datos, dos personas podían armar planes distintos, porque había reglas que no decían a qué prioridad mandaban cada activo, faltaban definiciones como qué es «vender online» y el orden de creación estaba mal. Los corregí y en la segunda ronda el plan salió casi igual; esa ronda también mostró que, al meter en Prioridad 1 todo lo que ya existe, el plan de Crating Express se volvía de 18 filas, así que separé lo existente en un bloque aparte y el tope de 8 ahora cuenta solo lo nuevo. Quedó en la versión 0.3.1, también en el paquete de Paperclip.
 
 Lo que no decidí yo son temas de política: quién aprueba el plan según el tipo de negocio, si WaltD administra las cuentas de clientes de Growth54, de quién es la cuenta del Workspace de MDA si el negocio cambia de dueño, el LastPass pago cuando el presupuesto es cero, si se suman al catálogo agenda, cobros, fidelización y línea de voz, y si un negocio B2B necesita TikTok. Se los dejo a Don Marc para verlos juntos. Todo quedó subido.
-
----
-
-### 2026-12-23 (Miércoles)
-
-Arranqué con la rutina: cero errores en los agentes y, en los comentarios del DEC22, Don Marc aprobó el texto de entrega del correo de Lea y pidió ver hoy la skill de activos. Probé la skill con los datos reales de Crating Express: casi todo lo saqué de las instrucciones de Marco y del sitio, y solo tuve que preguntar el presupuesto, que por ahora es cero. El plan salió con pocos activos nuevos y dejó a la vista dos detalles: el sitio muestra un Gmail y Marco da otro, y la dirección de LinkedIn tiene un error.
-
-Después levanté Paperclip en mi PC. No arrancaba porque su base de datos se niega a correr con permisos de administrador; lo vi en mi propia PowerShell y lo resolví levantando la base por separado. Con eso importé el paquete de MDA-Ops: quedó la empresa con sus tres agentes en pausa, para que no gasten, y decidí trabajar así: mi Paperclip como banco de pruebas y la versión oficial en la nube, que se sube después. Antes de seguir repasé completa la estructura que quiere Don Marc, para entenderla bien.
-
-Con la exportación nueva de Notion, que suma la guía para diseñar automatizaciones y las páginas de activos de WaltD, actualicé el plan de Crating Express: el correo pasa al Google Workspace de MDA como alias, LastPass va como carpeta del de MDA, cada activo lleva su entidad legal y sumé plataformas gratis como Bing Places y Apple Business Connect, así que la Prioridad 1 puede costar cero. Pasé lo mismo al catálogo de la skill, que quedó en la versión 0.3.0. Me falta saber qué entidad legal es dueña de Crating Express, y quiero preguntarle a Don Marc dónde llevamos el control, porque las páginas proponen tres lugares distintos: Paperclip, una app propia y Google Sheets. Lo dejé aquí por tiempo; todo quedó subido.
-
----
-
-
