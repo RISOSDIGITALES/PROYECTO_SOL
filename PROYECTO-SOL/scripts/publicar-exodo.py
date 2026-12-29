@@ -21,6 +21,8 @@ token = next(
 buf = io.BytesIO()
 with zipfile.ZipFile(buf, "w") as z:
     z.writestr("index.html", HTML.read_bytes())
+    # Sin esto, Netlify servía el sitio como texto plano (29-dic).
+    z.writestr("_headers", "/*\n  Content-Type: text/html; charset=UTF-8\n")
 req = urllib.request.Request(
     f"https://api.netlify.com/api/v1/sites/{SITIO}/deploys",
     data=buf.getvalue(),
