@@ -637,6 +637,8 @@ El reporte se escribe en primera persona, en tono conversacional, siguiendo el o
 
 898. **MDA: estructura hueca en el paquete de Paperclip** (2026-12-30), pedido de la usuaria. 20 nodos nuevos «vacíos, por construir» (misión, dueño, qué recibe y entrega, qué no hace) más los 3 agentes existentes colgados de su jefe con `reportsTo` (formato comprobado en el código de Paperclip 2026.1214.0; al importar, las revisiones periódicas quedan apagadas y el presupuesto en 0). Paquete `mda-ops-paquete-DEC30.zip` en `respaldos-locales/` (fuera de git). **Falta:** importarlo en el Paperclip local para verlo.
 
+899. **Marco cotiza con factor 28** (2026-12-30), orden de Don Marc (ítem 897) con el sí de la usuaria. `💰 API Cotizador` de WhatsApp (`zAhV8gEsXD8dCrXq`) y Telegram (`HaSG63Q9C2tGOLH3`) manda `factor_precio: 28`; producción sigue con 23 por defecto y la app web no cambia. Probado con el nodo real en un flujo temporal (borrado): 2 cajones 152×45×52 = $714 c/u ($586,50 con 23). Respaldos: `respaldos-locales/*-antes-factor28-2026-12-30.json`. **Falta:** Mónica (app del ingeniero) sigue con el factor del panel; sacar el 28 fijo cuando Don Marc entregue su lógica de precios.
+
 ## Error conocido
 
 `API Error: 400 messages: text content blocks must be non-empty` — ocurre en la interfaz web de Claude Code (no en n8n) cuando el historial de conversación tiene bloques de texto vacíos tras llamadas a herramientas. Es un bug de la plataforma. Si ocurre: iniciar nueva sesión; este archivo CLAUDE.md proporciona todo el contexto necesario automáticamente.
