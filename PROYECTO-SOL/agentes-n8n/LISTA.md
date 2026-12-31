@@ -1,4 +1,4 @@
-# Agentes de n8n — copia del 2026-12-30
+# Agentes de n8n — copia del 2026-12-31
 
 Generado con `python PROYECTO-SOL/scripts/exportar-agentes.py`. Secretos tapados (`REDACTED_...`);
 los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` ni `staticData`.
@@ -22,7 +22,7 @@ los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` 
 | 📢 Distribution AI — RRSS G54 v1.0 | `IRCoya91PKPjpT1T` | sí | 2026-12-10 | [distribution-ai-rrss-g54-v1-0.json](g54-plataforma/distribution-ai-rrss-g54-v1-0.json) |
 | 📤 WA Reply — Respuesta manual desde G54 | `2dat4nEoi8x8iLb2` | sí | 2026-11-17 | [wa-reply-respuesta-manual-desde-g54.json](g54-plataforma/wa-reply-respuesta-manual-desde-g54.json) |
 | 📧 Camila G54 — Nurture & Outreach | `fahn0L68z5czTocE` | sí | 2026-11-25 | [camila-g54-nurture-outreach.json](g54-plataforma/camila-g54-nurture-outreach.json) |
-| 📧 Marco — Aviso único al vendedor | `zqzY6UDzgefWGkhv` | sí | 2026-12-30 | [marco-aviso-unico-al-vendedor.json](g54-plataforma/marco-aviso-unico-al-vendedor.json) |
+| 📧 Marco — Aviso único al vendedor | `zqzY6UDzgefWGkhv` | sí | 2026-12-31 | [marco-aviso-unico-al-vendedor.json](g54-plataforma/marco-aviso-unico-al-vendedor.json) |
 | 📨 Seguimiento IA manual — G54 (wa_followup) | `E7axtRDYCL8AbtgO` | sí | 2026-11-17 | [seguimiento-ia-manual-g54-wa-followup.json](g54-plataforma/seguimiento-ia-manual-g54-wa-followup.json) |
 | 📲 Telegram Router — G54 | `ciz4AeS7LtVAXK1L` | sí | 2026-11-17 | [telegram-router-g54.json](g54-plataforma/telegram-router-g54.json) |
 | 🔄 LinkedIn — Renovar token (G54) | `JsLFysLfQIxGZN5f` | sí | 2026-11-17 | [linkedin-renovar-token-g54.json](g54-plataforma/linkedin-renovar-token-g54.json) |
@@ -43,8 +43,8 @@ los valores reales están en `.secrets.local.md` y en n8n. No incluye `pinData` 
 |---|---|---|---|---|
 | ?? CE Gmail Monitor - Detectar Respuestas de Leads | `cJZV7jcwlbFoW5qJ` | no | 2026-07-23 | [ce-gmail-monitor-detectar-respuestas-de-leads.json](marco-crating-express/ce-gmail-monitor-detectar-respuestas-de-leads.json) |
 | CE Cotizaciones — Formulario web → CRM G54 + aviso al vendedor | `FU8QG1BVmT4r5Kjw` | sí | 2026-12-05 | [ce-cotizaciones-formulario-web-crm-g54-aviso-al-vendedor.json](marco-crating-express/ce-cotizaciones-formulario-web-crm-g54-aviso-al-vendedor.json) |
-| CE Telegram Engine — Marco | `HaSG63Q9C2tGOLH3` | sí | 2026-12-30 | [ce-telegram-engine-marco.json](marco-crating-express/ce-telegram-engine-marco.json) |
-| CE WhatsApp Engine — Marco | `zAhV8gEsXD8dCrXq` | sí | 2026-12-30 | [ce-whatsapp-engine-marco.json](marco-crating-express/ce-whatsapp-engine-marco.json) |
+| CE Telegram Engine — Marco | `HaSG63Q9C2tGOLH3` | sí | 2026-12-31 | [ce-telegram-engine-marco.json](marco-crating-express/ce-telegram-engine-marco.json) |
+| CE WhatsApp Engine — Marco | `zAhV8gEsXD8dCrXq` | sí | 2026-12-31 | [ce-whatsapp-engine-marco.json](marco-crating-express/ce-whatsapp-engine-marco.json) |
 | Marco CE — 01 Clasificador | `1PXcg3dOQBt8hrrT` | sí | 2026-12-29 | [marco-ce-01-clasificador.json](marco-crating-express/marco-ce-01-clasificador.json) |
 | Marco CE — 02 Contexto y Lead | `s1Z7jKoFzy5x7XvC` | sí | 2026-12-29 | [marco-ce-02-contexto-y-lead.json](marco-crating-express/marco-ce-02-contexto-y-lead.json) |
 | Marco CE — 03 Generador IA | `J8qbKOF7t4GnhRDT` | sí | 2026-12-29 | [marco-ce-03-generador-ia.json](marco-crating-express/marco-ce-03-generador-ia.json) |
